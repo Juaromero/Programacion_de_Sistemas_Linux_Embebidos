@@ -3,30 +3,27 @@
 **WiLink: red urbana resiliente Wi-SUN para reportes de emergencia**
 Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas Linux embebido · Diciembre de 2026
 
-> **Pendiente:** completar con los integrantes, sus roles técnicos y sus aportes. En la [matriz de verificación](02_Matriz_verificacion_y_plan_de_pruebas.md) también hay que indicar quién implementó y quién probó cada función.
+Los integrantes declaran la participación y los aportes siguientes en el desarrollo del proyecto WiLink. El equipo está formado por **tres personas**.
+
+> **Pendiente:** definir los roles técnicos y completar las actividades y los aportes. En la [matriz de verificación](02_Matriz_verificacion_y_plan_de_pruebas.md) también hay que indicar quién implementó y quién probó cada función.
 
 ## Integrantes, roles y actividades
 
 | # | Integrante | C.C. | Rol técnico | Actividades principales |
 |---|---|---|---|---|
-| 1 | *Por definir* | | | |
-| 2 | *Por definir* | | | |
-| 3 | *Por definir* | | | |
-| 4 | Juan Pablo Vargas Córdoba | | *Por definir* | Firmware de los radios y montaje del centro de recepción (Pi 5 + HAT); software del centro y panel de Bomberos; pruebas de la malla |
+| 1 | Juan David Romero Calderón | 1122510542 | *Por definir* | *Por definir* |
+| 2 | Sebastián Tovar Jiménez | 1104939220 | *Por definir* | *Por definir* |
+| 3 | Juan Pablo Vargas Córdoba | 1076904755 | *Por definir* | *Por definir* |
 
 ## Aportes detallados
 
 Cada integrante cuenta con sus palabras lo que hizo.
 
-### *Integrante 1*
+### Juan David Romero Calderón
 
 *Pendiente.*
 
-### *Integrante 2*
-
-*Pendiente.*
-
-### *Integrante 3*
+### Sebastián Tovar Jiménez
 
 *Pendiente.*
 
