@@ -18,7 +18,7 @@ Repositorio de la materia **Programación de sistemas Linux embebido** (Ingenier
 Programacion_de_Sistemas_Linux_Embebidos/
 ├── Proyecto_1/    (pendiente)
 ├── Proyecto_2_Osciloscopio/   Osciloscopio de 2 canales: ESP32-S3 + SPI + Raspberry Pi + dashboard
-└── Proyecto_3/    (pendiente)
+└── Proyecto_3_WiLink/         Red urbana resiliente Wi-SUN: Raspberry Pi 5/4 + radios EFR32FG25 + panel de Bomberos
 ```
 
 Cada proyecto contiene:
@@ -37,4 +37,4 @@ Cada proyecto contiene:
 |---|---|---|
 | [Proyecto_1](Proyecto_1/) | Por definir | Pendiente |
 | [Proyecto_2_Osciloscopio](Proyecto_2_Osciloscopio/) | **Sistema híbrido de adquisición analógica por SPI y dashboard embebido** (osciloscopio) | Terminado ([video](https://youtu.be/xypH554IGnA)) |
-| [Proyecto_3](Proyecto_3/) | Por definir | Pendiente |
+| [Proyecto_3_WiLink](Proyecto_3_WiLink/) | **WiLink: red urbana resiliente Wi-SUN para reportes de emergencia** (Raspberry Pi 5 + HAT Wi-SUN como Border Router, Raspberry Pi 4 como punto de acceso, panel web de Bomberos) | En desarrollo |

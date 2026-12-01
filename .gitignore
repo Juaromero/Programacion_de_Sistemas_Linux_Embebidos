@@ -17,13 +17,23 @@ Proyecto_2_Osciloscopio/Codigo/Software_RPi/tests/test_protocol
 *.fdb_latexmk
 # ...pero los logs de evidencia de pruebas sí se versionan
 !Proyecto_2_Osciloscopio/Documentos/Resultados_Pruebas/*.log
+!Proyecto_3_WiLink/Documentos/Resultados_Pruebas/*.log
 
 # Videos pesados (se publica un enlace en Proyecto_2_Osciloscopio/Video/README.md)
 Proyecto_2_Osciloscopio/Video/*.mp4
 Proyecto_2_Osciloscopio/Video/*.mov
 Proyecto_2_Osciloscopio/Video/*.mkv
 Proyecto_2_Osciloscopio/Video/*.avi
+Proyecto_3_WiLink/Video/*.mp4
+Proyecto_3_WiLink/Video/*.mov
+Proyecto_3_WiLink/Video/*.mkv
+Proyecto_3_WiLink/Video/*.avi
 
+# Proyecto 3: datos y secretos que no se versionan
+*.db
+*.key
+Proyecto_3_WiLink/Codigo/Firmware_EFR32FG25/**/autogen/
+Proyecto_3_WiLink/Codigo/Firmware_EFR32FG25/**/GNU*/
 
 # Sistema / editores
 .DS_Store
