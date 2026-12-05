@@ -9,11 +9,11 @@ Los integrantes declaran la participación y los aportes siguientes en el desarr
 
 ## Integrantes, roles y actividades
 
-| # | Integrante | C.C. | Rol técnico | Actividades principales |
-|---|---|---|---|---|
-| 1 | Juan David Romero Calderón | 1122510542 | *Por definir* | *Por definir* |
-| 2 | Sebastián Tovar Jiménez | 1104939220 | *Por definir* | *Por definir* |
-| 3 | Juan Pablo Vargas Córdoba | 1076904755 | *Por definir* | *Por definir* |
+| # | Integrante | Rol técnico | Actividades principales |
+|---|---|---|---|
+| 1 | Juan David Romero Calderón | *Por definir* | *Por definir* |
+| 2 | Sebastián Tovar Jiménez | *Por definir* | *Por definir* |
+| 3 | Juan Pablo Vargas Córdoba | *Por definir* | *Por definir* |
 
 ## Aportes detallados
 

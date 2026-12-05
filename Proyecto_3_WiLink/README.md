@@ -37,11 +37,11 @@ flowchart LR
 
 ## Integrantes
 
-| # | Integrante | C.C. | Rol técnico |
-|---|---|---|---|
-| 1 | Juan David Romero Calderón | 1122510542 | *Por definir* |
-| 2 | Sebastián Tovar Jiménez | 1104939220 | *Por definir* |
-| 3 | Juan Pablo Vargas Córdoba | 1076904755 | *Por definir* |
+| # | Integrante | Rol técnico |
+|---|---|---|
+| 1 | Juan David Romero Calderón | *Por definir* |
+| 2 | Sebastián Tovar Jiménez | *Por definir* |
+| 3 | Juan Pablo Vargas Córdoba | *Por definir* |
 
 Actividades de cada uno en la [declaración de participación](Documentos/04_Declaracion_participacion.md).
 
