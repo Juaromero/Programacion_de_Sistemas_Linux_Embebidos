@@ -59,7 +59,7 @@ El kit es a la vez Border Router y programador:
 
 > Cerrar cualquier `commander rtt connect` antes de programar: bloquea el J-Link y puede dejar el chip a medio grabar (se recupera con `commander device recover`).
 
-> Pendiente: subir las imágenes `.s37` y los proyectos a [`Codigo/Firmware_EFR32FG25/`](Codigo/Firmware_EFR32FG25/).
+> Imágenes `.s37` (con `SHA256SUMS`) y proyectos de Simplicity Studio en [`Codigo/Firmware_EFR32FG25/`](Codigo/Firmware_EFR32FG25/).
 
 ---
 
@@ -114,7 +114,7 @@ rcp_trace = mac
 
 Copiar el contenido de [`Codigo/Centro_PC/`](Codigo/Centro_PC/) en una carpeta del PC (por ejemplo `~/centro/`).
 
-> Pendiente: script de instalación y servicios `systemd` (cpcd → wsbrd → centro.py).
+> Servicios `systemd` de `cpcd` y `wsbrd`: ver [`Codigo/Configuracion/`](Codigo/Configuracion/) (`sudo systemctl start wisun-borderrouter` arranca cpcd y luego wsbrd). Pendiente: servicio para `centro.py` y script de instalación.
 
 ---
 

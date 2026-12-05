@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WILINK · Centro</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <span class="logo">WILINK</span>
+    <span class="lugar-centro">Centro de recepción<br><small>Bomberos Manizales, Estación Fundadores</small></span>
+  </div>
+  <div class="barra-der">
+    <span id="enlace" class="enlace" role="status">Conectando…</span>
+    <button id="sonido" class="sonido" type="button" aria-pressed="false">Activar sonido</button>
+    <time id="reloj" class="reloj-barra">--:--:--</time>
+  </div>
+</header>
+
+<main class="tablero">
+  <section class="principal">
+    <div id="aviso-faltantes"></div>
+
+    <h1 class="titulo-sin-ver">Emergencias sin ver <span id="n-sin-ver" class="contador">0</span></h1>
+    <div id="sin-ver" class="sin-ver" aria-live="polite"></div>
+
+    <h2 class="titulo-vistos">Ya vistas <small id="n-vistos"></small></h2>
+    <ul id="vistos" class="vistos"></ul>
+  </section>
+
+  <aside class="lateral">
+    <section class="bloque">
+      <h2>Personas a salvo <span id="n-salvo" class="cuenta-lat">0</span></h2>
+      <input type="search" id="buscar-salvo" placeholder="Buscar nombre o lugar" aria-label="Buscar persona a salvo">
+      <ul id="lista-salvo" class="lista-salvo"></ul>
+    </section>
+
+    <section class="bloque">
+      <h2>Radios en la red</h2>
+      <ul id="radios" class="radios"><li class="vacio-chico">Consultando la red…</li></ul>
+      <p class="nota-bloque" id="nota-radios"></p>
+    </section>
+
+    <details class="bloque mensajes">
+      <summary><h2>Otros mensajes de radio <span id="n-libres" class="cuenta-lat">0</span></h2></summary>
+      <p class="nota-bloque">Pruebas o reportes que llegaron con error.</p>
+      <ul id="libres" class="libres"></ul>
+    </details>
+  </aside>
+</main>
+
+<dialog id="dlg-pin" class="dialogo">
+  <form method="dialog" id="form-pin">
+    <h2>PIN del centro</h2>
+    <p class="dlg-texto">El panel muestra datos de personas. Escribe el PIN para verlo.</p>
+    <label for="pin-campo">PIN</label>
+    <input id="pin-campo" type="password" inputmode="numeric" autocomplete="off">
+    <div class="dlg-botones"><button value="ok" type="submit" class="boton">Entrar</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

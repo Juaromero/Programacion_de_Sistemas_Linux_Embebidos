@@ -1,0 +1,124 @@
+"""Estado de la red Wi-SUN: radios que conoce wsbrd (D-Bus) y cuáles responden AHORA (ping cada 60 s)."""
+
+import json
+import subprocess
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+# Últimos 4 caracteres del ID del radio -> nombre (igual que en wisun_nodos.py)
+NOMBRES = {
+    "2361": "Centro (PC + kit)",
+    "d0df": "Repetidor 1",
+    "d117": "Repetidor 2",
+    "d0de": "Punto de acceso (Juan David)",
+}
+PREFIJO = "fd12:3456::"
+BUS = ["busctl", "--system", "--json=short", "get-property", "com.silabs.Wisun.BorderRouter",
+       "/com/silabs/Wisun/BorderRouter", "com.silabs.Wisun.BorderRouter"]
+
+
+# wsbrd recuerda radios que ya no están (no guarda cuándo los escuchó por última vez).
+# Para saber quién está encendido AHORA se le hace ping a cada radio, como mucho una vez por minuto
+# (la red es lenta y el panel consulta cada 5 s).
+REVISAR_CADA_SEG = 60
+_vivos = {}                     # ip -> (hora de la revisión, ms o None)
+_cerrojo = threading.Lock()
+
+
+def _ping(ip):
+    r = subprocess.run(["ping", "-6", "-c", "3", "-i", "0.5", "-W", "3", ip], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    for linea in r.stdout.splitlines():
+        if "min/avg/max" in linea:
+            return round(float(linea.split("=")[1].split("/")[1]))
+    return 0
+
+
+def _revisar(ips):
+    ahora = time.time()
+    with _cerrojo:
+        viejos = [ip for ip in ips if ahora - _vivos.get(ip, (0, None))[0] > REVISAR_CADA_SEG]
+        if viejos:
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                for ip, ms in zip(viejos, ex.map(_ping, viejos)):
+                    _vivos[ip] = (time.time(), ms)
+        return {ip: _vivos[ip] for ip in ips}
+
+
+def _leer(prop):
+    r = subprocess.run(BUS + [prop], capture_output=True, text=True, timeout=5)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip() or "wsbrd no responde")
+    return json.loads(r.stdout)["data"]
+
+
+def _hex(mac):
+    return "".join("%02x" % x for x in mac)
+
+
+def _iid(mac):
+    b = list(mac)
+    b[0] ^= 0x02
+    return bytes(b)
+
+
+def leer():
+    """Devuelve {"radios": [...]} o {"error": "..."} si wsbrd no está disponible."""
+    try:
+        nodos = _leer("Nodes")
+    except Exception as e:                                  # wsbrd apagado, sin permisos, etc.
+        return {"error": f"No se pudo leer la red de wsbrd: {e}"}
+    try:
+        grafo = _leer("RoutingGraph")
+    except Exception:
+        grafo = []
+
+    por_iid = {_iid(m): m for m, _ in nodos}
+    padre = {}
+    for ip, _lfn, padres in grafo:
+        hijo = por_iid.get(bytes(ip[8:]))
+        if hijo is not None and padres:
+            padre[_hex(hijo)] = por_iid.get(bytes(padres[0][8:]))
+    br = next((m for m, p in nodos if p.get("node_role", {}).get("data") == 0
+               or p.get("is_border_router", {}).get("data")), None)
+
+    radios = []
+    for mac, p in nodos:
+        v = lambda k: p.get(k, {}).get("data")
+        ident = _hex(mac)[-4:]
+        iid = _iid(mac)
+        ip = PREFIJO + ":".join("%x" % (iid[i] << 8 | iid[i + 1]) for i in range(0, 8, 2))
+        es_br = mac == br
+        saltos, actual, vistos = 0, mac, set()
+        while _hex(actual) in padre and _hex(actual) not in vistos and padre[_hex(actual)] is not None:
+            vistos.add(_hex(actual))
+            actual = padre[_hex(actual)]
+            saltos += 1
+        pa = padre.get(_hex(mac))
+        if es_br:
+            ruta = ""
+        elif pa is None or pa == br:
+            ruta = "directo al centro" if (pa == br or v("is_neighbor")) else "desconocida"
+        else:
+            ruta = "vía " + NOMBRES.get(_hex(pa)[-4:], "…" + _hex(pa)[-4:])
+        radios.append({
+            "id": ident,
+            "nombre": NOMBRES.get(ident, "Sin nombre (…%s)" % ident),
+            "papel": "Centro" if es_br else {1: "Router", 2: "LFN"}.get(v("node_role"), "Router"),
+            "autenticado": True if es_br else bool(v("is_authenticated")),
+            "ruta": ruta,
+            "saltos": saltos if not es_br else 0,
+            "senal": v("rsl"),
+            "ip": ip,
+        })
+    estado = _revisar([r["ip"] for r in radios if r["papel"] != "Centro"])
+    for r in radios:
+        if r["papel"] == "Centro":
+            r["en_linea"], r["ping_ms"], r["revisado"] = True, None, time.time()
+        else:
+            r["revisado"], r["ping_ms"] = estado[r["ip"]]
+            r["en_linea"] = r["ping_ms"] is not None
+    radios.sort(key=lambda r: (r["papel"] != "Centro", not r["en_linea"], r["nombre"]))
+    return {"radios": radios}

@@ -42,3 +42,17 @@ desktop.ini
 .vscode/
 .idea/
 __pycache__/
+
+# Proyecto 3 (WiLink): datos locales, secretos y archivos generados
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+binding.key
+*.pem
+gt.env
+*.bak-*
+Proyecto_3_WiLink/Codigo/Firmware_EFR32FG25/*/autogen/
+Proyecto_3_WiLink/Codigo/Firmware_EFR32FG25/*/cmake_gcc/
+Proyecto_3_WiLink/Codigo/Scripts/mediciones/

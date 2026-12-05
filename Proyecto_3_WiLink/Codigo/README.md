@@ -1,13 +1,11 @@
 # Código fuente — Proyecto 3: WiLink
 
-> **Pendiente:** subir los códigos. Esta es la organización prevista.
-
 | Carpeta | Contenido | Dónde corre |
 |---|---|---|
-| [`Firmware_EFR32FG25/`](Firmware_EFR32FG25/) | Proyectos de Simplicity Studio (`.slcp`, `config/`, `main.c`, `app*.c/.h`) e imágenes `.s37` con `SHA256SUMS` | Radio del kit (BRD4270B) y módulos WS8858FLS |
-| [`Centro_PC/`](Centro_PC/) | `centro.py`, `receptor.py`, `formato.py`, `almacen.py`, `red.py`, `panel.html`, `ver.py`, `probar.py` | PC con Linux del centro de mando |
-| [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/) | Portal cautivo `RED-EMERGENCIA-GT01` y cola de reportes | Raspberry Pi 4 |
-| [`Configuracion/`](Configuracion/) | `cpcd.conf`, `wsbrd.conf`, fragmento de `config.txt` de la Pi 4, servicios `systemd` | PC del centro / Raspberry Pi 4 |
-| [`Scripts/`](Scripts/) | `wisun_nodos.py`, `medir_alcance.py` y utilidades de bring-up, factory reset e instrumentación | PC del centro |
+| [`Firmware_EFR32FG25/`](Firmware_EFR32FG25/) | Proyectos de Simplicity Studio (`centro_rcp_kit`, `nodo_socket`) e imágenes `.s37` con `SHA256SUMS` | Radio del kit (BRD4270B) y módulos WS8858FLS |
+| [`Centro_PC/`](Centro_PC/) | `centro.py` (receptor UDP + panel web), `formato.py`, `almacen.py`, `red.py`, `receptor.py`, `ver.py`, `probar.py` y el panel `web/` | PC con Linux del centro de mando |
+| [`Configuracion/`](Configuracion/) | `cpcd.conf`, `wsbrd.conf` y servicios `systemd` (`cpcd.service` + complemento de `wisun-borderrouter.service`) | PC del centro |
+| [`Scripts/`](Scripts/) | `wisun_nodos.py`, `revisar.sh`, `tiempo_union.py`, `medir_alcance.py` | PC del centro |
+| [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/) | Portal y cola del punto de encuentro | Raspberry Pi 4 — *pendiente de subir* |
 
-**No se versionan:** `reportes.db`, `/root/.cpcd/binding.key`, llaves privadas, contraseñas ni las carpetas `autogen/` y `build/` de Simplicity Studio.
+**No se versionan:** `reportes.db`, `/root/.cpcd/binding.key`, llaves privadas, contraseñas ni las carpetas `autogen/`, `cmake_gcc/` y `build/` de Simplicity Studio (se regeneran desde el `.slcp`).

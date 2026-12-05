@@ -63,7 +63,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
 | **Descripción del sistema** | [Documento 1](Documentos/01_Especificacion_tecnica_y_arquitectura.md) (secciones 1, 2 y 6) · [Documento 3: protocolo](Documentos/03_Protocolo_Punto_Centro.md) | Borrador |
 | **Análisis de requerimientos** | [Documento 1, sección 3](Documentos/01_Especificacion_tecnica_y_arquitectura.md#3-requerimientos-y-restricciones) | Borrador |
 | **Matriz de verificación** (pruebas unitarias y de integración, incluidas las de bring-up y factory reset, con quién implementa y quién prueba) | [Documento 2](Documentos/02_Matriz_verificacion_y_plan_de_pruebas.md) · [guía de ejecución](Documentos/Guia_ejecucion_pruebas.md) · [evidencias](Documentos/Resultados_Pruebas/) | Borrador |
-| **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Pendiente subir los códigos |
+| **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Subidos: firmware, centro, configuración y scripts. Pendiente: código del punto de acceso (Pi 4) |
 | **Reporte de roles, actividades y aportes** | [Documento 4](Documentos/04_Declaracion_participacion.md) | Pendiente |
 | **Declaración de uso de IA** (momentos, mecanismos, propósitos, chats y verificación) | [Documento 5](Documentos/05_Declaracion_uso_IA.md) · [Documento 6: registro de conversaciones](Documentos/06_Registro_conversaciones.md) | Borrador |
 | **Video explicativo** | [Video/](Video/) | Pendiente |
@@ -90,8 +90,8 @@ Proyecto_3_WiLink/
 │   ├── Firmware_EFR32FG25/    Proyectos de Simplicity Studio (RCP del kit y nodo SoC Socket)
 │   ├── Centro_PC/             Software del centro de recepción (receptor, base de datos, panel)
 │   ├── Punto_Acceso_RPi4/     Portal y cola del punto de encuentro
-│   ├── Configuracion/         cpcd.conf, wsbrd.conf y config.txt de la Pi 4
-│   └── Scripts/               Utilidades (wisun_nodos.py, medir_alcance.py)
+│   ├── Configuracion/         cpcd.conf, wsbrd.conf y servicios systemd
+│   └── Scripts/               wisun_nodos.py, revisar.sh, tiempo_union.py, medir_alcance.py
 ├── Documentos/
 │   ├── 01 … 06 *.md           Documentos del proyecto (Markdown)
 │   ├── Guia_ejecucion_pruebas.md
@@ -111,7 +111,7 @@ Proyecto_3_WiLink/
 | Autoprueba del programa del punto (`mesh-selftest.sh`) | 26/26 OK (4-dic-2026) |
 | Multisalto por el repetidor d0df | Parcial: el punto siguió eligiendo el enlace directo con el centro (4-dic). Verificado en V1 (21-nov) |
 | Unión de nodos, UDP centro → nodo, panel (estados, red) | Verificado en V1 (Pi 5, 20 y 21-nov). **Por repetir en V2** |
-| Servicios `systemd` del centro (arranque autónomo) | Pendiente. En el punto ya existen `gt-backend` y `gt-mesh` (por verificar el arranque) |
+| Servicios `systemd` del centro (arranque autónomo) | `cpcd` y `wsbrd` con servicio (`Codigo/Configuracion/`); `centro.py` todavía a mano. En el punto ya existen `gt-backend` y `gt-mesh` (por verificar el arranque) |
 | Bring-up, factory reset, sensado, instrumentación soft, carcasa | Pendiente |
 | Alcance, potencia de transmisión, consumo | No medido (`medir_alcance.py` listo) |
 
