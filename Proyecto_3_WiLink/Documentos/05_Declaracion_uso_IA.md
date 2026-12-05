@@ -9,7 +9,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 |---|---|
 | Asistente | Claude (Anthropic). *Pendiente: confirmar los modelos usados en cada sesión* |
 | Herramienta | **Claude Code**, con acceso a archivos, terminal, SSH a las Raspberry Pi y Simplicity Commander |
-| Periodo | Del 19 de noviembre al 1 de diciembre de 2026 |
+| Periodo | Del 19 de noviembre al 5 de diciembre de 2026 |
 | Usuario | Integrante responsable del repositorio |
 
 ## 2. Momentos y propósitos en los que se usó la IA
@@ -25,6 +25,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 | 24–25-nov | Organización e informe | Organizó los archivos, buscó proveedores, redactó el informe IEEE y correos | Revisar y enviar |
 | 1-dic | Repositorio | Creó la estructura y los documentos de este proyecto a partir del historial | Revisar y completar |
 | 4-dic | Arquitectura V2 | Actualizó los documentos al nuevo centro de mando (kit FG25-PK6011A + PC con Linux), a partir de la descripción de la arquitectura verificada por el equipo | Decidir el cambio (la Raspberry Pi 5 no era del equipo), montar el kit y verificar que la red funciona |
+| 5-dic | Repositorio: códigos y revisión | Revisó el repositorio; copió al repositorio el firmware, el software del centro, la configuración y los scripts, retirando archivos generados y rutas personales; escribió el README de `Codigo/` y corrigió inconsistencias de la documentación (por ejemplo, la ruta `/api/historial`, que el centro V2 no tiene); generó las partes de Fritzing | Pedir y revisar los cambios, decidir qué subir y aprobar la subida a `main` |
 
 ## 3. Cómo se verificó el resultado
 

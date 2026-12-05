@@ -469,13 +469,12 @@ Es la prueba más importante del video.
 
 El panel actual tiene dos listas: **"Emergencias sin ver"** y **"Ya vistas"**. Cada reporte se atiende con el botón **"Visto"**.
 
-**Pasos:** en el panel, marcar como visto el reporte de IT-06. Debe pasar de "Emergencias sin ver" a "Ya vistas". Después guardar el historial:
+**Pasos:** en el panel, marcar como visto el reporte de IT-06. Debe pasar de "Emergencias sin ver" a "Ya vistas", y en la terminal de `centro.py` debe salir `CR-… VISTO en el centro`. Después guardar el historial de cambios, que queda en la tabla `historial` de `reportes.db`. El panel no tiene una ruta `/api/historial`, así que se lee directamente de la base. Ejecutarlo desde `Codigo/Centro_PC`:
 ```bash
-curl -s http://localhost:8080/api/historial | tee ~/evidencias/IT-07_historial.json
+python3 -c "import sqlite3,time; c=sqlite3.connect('reportes.db'); [print(time.strftime('%F %T',time.localtime(r[5])),'CR-%04d'%r[0],r[1],'->',r[2],r[3],r[4]) for r in c.execute('SELECT n,estado_antes,estado_nuevo,por,nota,en FROM historial ORDER BY id')]" | tee ~/evidencias/IT-07_historial.txt
 ```
-Si `centro.py` se arrancó con `--pin`, agregar el PIN: `curl -s -H "X-PIN: <pin>" http://localhost:8080/api/historial`. **No** dejar el PIN escrito en ningún registro.
-**Guardar:** capturas antes y después de marcarlo, y el JSON del historial.
-**Aprobada si:** el cambio queda en el historial con la hora.
+**Guardar:** capturas antes y después de marcarlo, el registro de `centro.py` y `IT-07_historial.txt`.
+**Aprobada si:** el historial tiene una línea `CR-… nuevo -> visto` con la hora del clic.
 
 ### IT-08 — Estado de la red en el panel
 

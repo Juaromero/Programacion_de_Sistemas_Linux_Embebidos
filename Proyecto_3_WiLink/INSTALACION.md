@@ -216,7 +216,7 @@ Los comandos se escriben desde la carpeta `Proyecto_3_WiLink` del repositorio.
 | `wisun get wisun` | Consola del radio | Estado de unión |
 | `wisun udp_client` / `socket_write` / `socket_read` | Consola del radio | Enviar y leer UDP |
 | `echo hola \| nc -6 -u -w 10 <ipv6-del-radio> 1234` | PC del centro | Probar un radio con su servidor de eco UDP |
-| `GET /api/estado`, `/api/historial`, `/api/red`; `POST /api/reportes/<n>/estado` | Panel | API del centro |
+| `GET /api/estado`, `/api/red`, `/api/eventos`; `POST /api/reportes/<n>/estado` (`{"estado": "visto"}` o `"nuevo"`) | Panel | API del centro (con `--pin`, cabecera `X-PIN`) |
 
 ---
 

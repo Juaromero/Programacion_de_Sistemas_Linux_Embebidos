@@ -32,6 +32,7 @@ Herramienta: Claude Code. Los mensajes del usuario se transcriben **literalmente
 | 25-nov-2026 | Informe IEEE para el Gateway IoT |
 | 1-dic-2026 | Estructura de este repositorio |
 | 4-dic-2026 | Plan de pruebas y cambio a la arquitectura V2 (kit FG25-PK6011A + PC) |
+| 5-dic-2026 | Partes de Fritzing, revisión del repositorio, subida de los códigos y README de `Codigo/` |
 
 > **Pendiente:** incorporar las transcripciones de cada sesión con la plantilla anterior.
 

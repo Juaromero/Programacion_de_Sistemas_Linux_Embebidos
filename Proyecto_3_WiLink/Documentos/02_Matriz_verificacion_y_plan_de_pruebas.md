@@ -73,7 +73,7 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | IT-06 | RF-06 | Celular → portal `RED-EMERGENCIA-GT01` → Pi 4 → malla → centro → `OK\|LANUBIA\|turno\|CR-NNNN` → `synced` | Portal, base de la Pi, panel | | | ✅ NUBIA-000007 → CR-0007 en ~72 s (4-dic) | *pendiente* |
 | IT-12 | RF-06, RF-07 | Reintentos con enlace débil: el punto reenvía el texto idéntico hasta recibir `OK` y el centro no duplica | Registro de `gt-mesh`, columna `recepciones` del centro | | | ✅ 7/7 confirmados; NUBIA-000005 llegó 2 veces → mismo CR-0004 (4-dic) | *pendiente* |
 | IT-13 | RNF-02 | Arranque autónomo del punto: al encender la Pi 4, `gt-backend` y `gt-mesh` arrancan solos y el portal responde | `systemctl`, `journalctl` | | | ⏳ Pendiente | |
-| IT-07 | RF-08 | Marcar un reporte como **visto** en el panel: pasa de "Emergencias sin ver" a "Ya vistas" y queda en el historial | Navegador + `GET /api/historial` | | | ⏳ Por repetir (en V1 se probó el panel anterior, con más estados) | |
+| IT-07 | RF-08 | Marcar un reporte como **visto** en el panel: pasa de "Emergencias sin ver" a "Ya vistas" y queda en el historial | Navegador, registro de `centro.py`, tabla `historial` de `reportes.db` | | | ⏳ Por repetir (en V1 se probó el panel anterior, con más estados) | |
 | IT-08 | RF-09 | El panel muestra solo los radios en línea (ping cada 60 s) | Panel, bloque "Radios en la red" | | | ⏳ Por repetir (✅ en V1) | |
 | IT-09 | RF-10 | Panel desde otro equipo de la red local del centro, sin internet | Celular o portátil | | | ⏳ Pendiente | |
 | IT-10 | RNF-02 | Arranque autónomo con `systemd` (cpcd → wsbrd → centro.py) y reinicio ante fallas | `systemctl`, `journalctl` | | | ⏳ Pendiente | |
