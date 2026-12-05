@@ -1,4 +1,4 @@
-# Software del centro de recepción (Raspberry Pi 5)
+# Software del centro de recepción (PC con Linux)
 
 > Pendiente de subir.
 

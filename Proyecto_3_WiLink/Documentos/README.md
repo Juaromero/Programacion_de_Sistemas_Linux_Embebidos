@@ -13,6 +13,8 @@ Todos los documentos están en Markdown y se leen directamente en GitHub (tablas
 
 Las instrucciones de montaje, bring-up, uso y factory reset están en [`../INSTALACION.md`](../INSTALACION.md).
 
+La [guía de ejecución de las pruebas](Guia_ejecucion_pruebas.md) explica qué hacer y qué guardar en cada prueba de la matriz.
+
 Otra carpeta:
 
 - [`Resultados_Pruebas/`](Resultados_Pruebas/): evidencia de cada prueba ejecutada, nombrada con el identificador de la matriz.

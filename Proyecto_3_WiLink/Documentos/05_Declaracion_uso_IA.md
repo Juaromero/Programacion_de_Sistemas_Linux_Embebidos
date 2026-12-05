@@ -8,7 +8,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 | Campo | Valor |
 |---|---|
 | Asistente | Claude (Anthropic). *Pendiente: confirmar los modelos usados en cada sesión* |
-| Herramienta | **Claude Code**, con acceso a archivos, terminal, SSH a la Raspberry Pi 5 y Simplicity Commander |
+| Herramienta | **Claude Code**, con acceso a archivos, terminal, SSH a las Raspberry Pi y Simplicity Commander |
 | Periodo | Del 19 de noviembre al 1 de diciembre de 2026 |
 | Usuario | Integrante responsable del repositorio |
 
@@ -24,6 +24,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 | 21-nov | Pitch de la hackatón | Guion, diapositivas, presupuesto y referencias | Revisar y presentar |
 | 24–25-nov | Organización e informe | Organizó los archivos, buscó proveedores, redactó el informe IEEE y correos | Revisar y enviar |
 | 1-dic | Repositorio | Creó la estructura y los documentos de este proyecto a partir del historial | Revisar y completar |
+| 4-dic | Arquitectura V2 | Actualizó los documentos al nuevo centro de mando (kit FG25-PK6011A + PC con Linux), a partir de la descripción de la arquitectura verificada por el equipo | Decidir el cambio (la Raspberry Pi 5 no era del equipo), montar el kit y verificar que la red funciona |
 
 ## 3. Cómo se verificó el resultado
 

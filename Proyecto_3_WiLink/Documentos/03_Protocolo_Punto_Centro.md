@@ -13,8 +13,8 @@ Este documento define cómo se comunican la Raspberry Pi 4 del punto de encuentr
 |---|---|---|
 | Pi 4 ↔ radio del punto | UART3 (`/dev/ttyAMA3`) | 115200 baudios, 8N1, sin control de flujo, comandos de texto terminados en `\r\n` |
 | Radio ↔ radio | Wi-SUN FAN 1.1 | 902–928 MHz, FSK a 50 kbps, salto de frecuencia, AES, 6LoWPAN / IPv6 / RPL |
-| Radio del centro ↔ Pi 5 | UART4 (`/dev/ttyAMA4`) | 115200 baudios sin control de flujo, protocolo CPC cifrado (ECDH) |
-| Transporte | UDP sobre IPv6 | Destino `fd12:3456::da7a:3bff:fe3d:ca11`, puerto **1234** |
+| Radio del centro (kit) ↔ PC | USB → VCOM del J-Link (`/dev/serial/by-id/…`) | UART a 921600 baudios con RTS/CTS, protocolo CPC cifrado (ECDH) |
+| Transporte | UDP sobre IPv6 | Destino `fd12:3456::b635:22ff:fe98:2361` (centro, ID …2361), puerto **1234** |
 
 ## 3. Comandos de la consola del SoC Socket
 
