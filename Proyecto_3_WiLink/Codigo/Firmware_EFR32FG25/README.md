@@ -13,7 +13,7 @@ SDK: Simplicity SDK 2026.6.2 · Simplicity Studio 6. Para compilar: importar la 
 |---|---|---|
 | `wisun_rcp_centro.s37` | 4-dic-2026 | RCP del centro V2 (compilada de `centro_rcp_kit/`) |
 | `nodo_socket.s37` | 4-dic-2026 | SoC Socket compilado de `nodo_socket/`, con `SL_CLI_INPUT_BUFFER_SIZE = 256` |
-| `nodo_soc_socket_uart.s37` | 20-nov-2026 | SoC Socket anterior (CLI de 128 bytes), la que tienen grabada los módulos según la documentación |
-| `centro_rcp_hat.s37` | 20-nov-2026 | *Histórico:* RCP de la HAT de la Raspberry Pi 5 (V1, ya no se usa) |
+| `nodo_soc_socket_uart.s37` | 20-nov-2026 | *Histórico:* SoC Socket anterior (consola de 128 caracteres). Ya no está grabada en ningún radio: d0de, d0df y d117 tienen `nodo_socket.s37` |
+| `centro_rcp_hat.s37` | 20-nov-2026 | *Histórico:* RCP de la HAT de la Raspberry Pi 5 (V1, ya no se usa; en V2 el centro es el PC con Linux + kit) |
 
 Comprobar una imagen: `sha256sum -c SHA256SUMS` dentro de `imagenes/`.

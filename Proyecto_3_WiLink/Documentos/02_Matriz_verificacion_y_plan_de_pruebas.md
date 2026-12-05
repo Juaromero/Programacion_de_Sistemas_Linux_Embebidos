@@ -15,7 +15,7 @@ La matriz verifica la **arquitectura V2**: kit FG25-PK6011A como Border Router R
 Las pruebas se ejecutan por capas, sin pasar a la capa siguiente hasta aprobar la anterior:
 
 1. **Radios aislados:** programación y verificación del firmware, identificación (ID), consola del SoC Socket.
-2. **Enlace host ↔ microcontrolador:** USB/UART + CPC en el centro; consola UART en la Raspberry Pi 4 del punto.
+2. **Enlace computador ↔ microcontrolador:** USB/UART + CPC entre el PC con Linux y el kit en el centro; consola UART entre la Raspberry Pi 4 y su radio en el punto.
 3. **Red Wi-SUN:** Border Router listo, unión de nodos, ping, UDP en los dos sentidos, multisalto y recuperación.
 4. **Software del centro:** formatos, duplicados, prioridades, base de datos y API, con el simulador `probar.py` y sin radios.
 5. **Integración de extremo a extremo:** portal del punto → malla → centro → confirmación → panel.
@@ -49,7 +49,7 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | ID | Requerimiento | Prueba | Herramienta | Implementa | Prueba | Estado V2 | Evidencia |
 |---|---|---|---|---|---|---|---|
 | UT-RF-01 | — | Grabar y verificar `wisun_rcp_centro.s37` en el kit (ID …2361) | Commander | | | ⏳ Por documentar | |
-| UT-RF-02 | — | Grabar y verificar `nodo_soc_socket_uart.s37` en los WS8858FLS (d0de, d0df) | Commander | | | ⏳ Por documentar | |
+| UT-RF-02 | — | Grabar y verificar `nodo_socket.s37` en los WS8858FLS (d0de, d0df, d117) | Commander | | | ⏳ Por documentar | |
 | UT-RF-03 | RF-03 | Consola del SoC Socket: `wisun get wisun` → `Operational (5)` | Consola UART | | | ⏳ Por repetir (✅ en V1) | |
 | UT-SBC-01 | RF-02 | El PC ve el kit por una ruta fija (`/dev/serial/by-id/…`) | `ls`, `journalctl -k` | | | ⏳ Por documentar | |
 | UT-SBC-02 | RF-02 | `cpcd` conecta con el RCP a 921600 con RTS/CTS | Registro de cpcd | | | ✅ Funcionando (4-dic) | *pendiente* |
@@ -73,8 +73,8 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | IT-06 | RF-06 | Celular → portal `RED-EMERGENCIA-GT01` → Pi 4 → malla → centro → `OK\|LANUBIA\|turno\|CR-NNNN` → `synced` | Portal, base de la Pi, panel | | | ✅ NUBIA-000007 → CR-0007 en ~72 s (4-dic) | *pendiente* |
 | IT-12 | RF-06, RF-07 | Reintentos con enlace débil: el punto reenvía el texto idéntico hasta recibir `OK` y el centro no duplica | Registro de `gt-mesh`, columna `recepciones` del centro | | | ✅ 7/7 confirmados; NUBIA-000005 llegó 2 veces → mismo CR-0004 (4-dic) | *pendiente* |
 | IT-13 | RNF-02 | Arranque autónomo del punto: al encender la Pi 4, `gt-backend` y `gt-mesh` arrancan solos y el portal responde | `systemctl`, `journalctl` | | | ⏳ Pendiente | |
-| IT-07 | RF-08 | Cambios de estado desde el panel (verificar → despachar → en sitio → atendido) | Navegador + `GET /api/historial` | | | ⏳ Por repetir (✅ en V1) | |
-| IT-08 | RF-09 | El panel muestra solo los radios en línea (ping cada 60 s) | Panel, pestaña Red | | | ⏳ Por repetir (✅ en V1) | |
+| IT-07 | RF-08 | Marcar un reporte como **visto** en el panel: pasa de "Emergencias sin ver" a "Ya vistas" y queda en el historial | Navegador + `GET /api/historial` | | | ⏳ Por repetir (en V1 se probó el panel anterior, con más estados) | |
+| IT-08 | RF-09 | El panel muestra solo los radios en línea (ping cada 60 s) | Panel, bloque "Radios en la red" | | | ⏳ Por repetir (✅ en V1) | |
 | IT-09 | RF-10 | Panel desde otro equipo de la red local del centro, sin internet | Celular o portátil | | | ⏳ Pendiente | |
 | IT-10 | RNF-02 | Arranque autónomo con `systemd` (cpcd → wsbrd → centro.py) y reinicio ante fallas | `systemctl`, `journalctl` | | | ⏳ Pendiente | |
 | IT-11 | RNF-05 | Desconexión y reconexión del USB del kit: la red vuelve sola | `journalctl`, `wisun_nodos.py` | | | ⏳ Pendiente | |
@@ -87,12 +87,12 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | IS-02 | RF-14 | **Instrumentación:** uso del canal (bytes de `tun0`, puertos en uso) | `ip -s link`, `ss` | | | ⏳ Pendiente | |
 | IS-03 | RF-14 | **Instrumentación:** acceso a periféricos (VCOM del kit, UART3 de la Pi 4) | `strace`, `lsof` / `systemtap` | | | ⏳ Pendiente | |
 | IS-04 | RF-14 | Fugas de memoria en `cpcd` | `valgrind` | | | ⏳ Pendiente | |
-| RB-01 | RF-06, RF-07 | Corte del centro con 3 reportes en PENDIENTE en el punto: al volver, llegan todos y sin duplicados | Log de `centro.py`, `ver.py` | | | ⏳ Pendiente | |
-| RB-02 | RF-03, RF-04 | Reinicio del radio del punto: el punto vuelve a abrir el socket y el siguiente reporte llega | Log del programa del punto | | | ⏳ Pendiente | |
-| RB-03 | RF-05 | Reporte con un detalle de 120 caracteres: se corta de forma predecible y el centro no falla | Log de `centro.py`, panel | | | ⏳ Pendiente | |
-| RB-04 | RF-05, RNF-04 | Mensajes mal formados (`LANUBIA\|abc`, vacío, binario): `ERR` o mensajes libres, sin caídas | Log de `centro.py` | | | ⏳ Pendiente | |
-| RB-05 | RF-07 | Ráfaga de 20 reportes en 1 minuto: llegan todos, sin avisos falsos de turnos faltantes | Log de `centro.py`, `ver.py` | | | ⏳ Pendiente | |
-| RB-06 | RNF-02, RNF-05 | Estabilidad: 1 hora con un reporte por minuto (60 de 60) y memoria estable | Log de `centro.py`, `top`, `/proc` | | | ⏳ Pendiente | |
+| RB-01 | RF-06, RF-07 | Corte del centro con 3 reportes en cola en el punto: al volver, llegan todos y sin duplicados | Registro de `centro.py`, `ver.py`, registro de `gt-mesh` | | | ⏳ Pendiente | |
+| RB-02 | RF-03, RF-04 | Reinicio del radio del punto: el punto vuelve a abrir el socket y el siguiente reporte llega | Registro de `gt-mesh` | | | ⏳ Pendiente | |
+| RB-03 | RF-05 | Reporte con un detalle de 120 caracteres: se corta de forma predecible y el centro no falla | Registro de `centro.py`, panel | | | ⏳ Pendiente | |
+| RB-04 | RF-05, RNF-04 | Mensajes mal formados (`LANUBIA\|abc`, vacío, binario): `ERR` o mensajes libres, sin caídas | Registro de `centro.py` | | | ⏳ Pendiente | |
+| RB-05 | RF-07 | Ráfaga de 20 reportes en 1 minuto: llegan todos, sin avisos falsos de turnos faltantes | Registro de `centro.py`, `ver.py` | | | ⏳ Pendiente | |
+| RB-06 | RNF-02, RNF-05 | Estabilidad: 1 hora con un reporte por minuto (60 de 60) y memoria estable | Registro de `centro.py`, `top`, `/proc` | | | ⏳ Pendiente | |
 | ME-01 | — | Señal (RSSI) y pérdida según la distancia, con y sin línea de vista | `medir_alcance.py`, registro de wsbrd | | | ⏳ Datos parciales (4-dic, sección 5.4) | |
 | ME-02 | — | Latencia a 1 y 2 saltos (`ping -c 100`) | `ping` | | | ⏳ Pendiente | |
 | ME-03 | RNF-05 | Tiempo de unión de un nodo y de recuperación de RPL (3 repeticiones cada uno) | Cronómetro, registro de wsbrd | | | ⏳ 1 medición: punto `Operational` en 82–108 s (4-dic) | |
@@ -112,7 +112,7 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | UT-RF-01/02 | `commander device info` (comprobar los últimos 4 caracteres del ID) → `commander flash` → `commander verify`. Para los módulos, retirar antes la BRD4270B | Verificación exitosa en el radio correcto |
 | UT-RF-03 | Abrir la consola a 115200 y ejecutar `wisun get wisun` | `join_state = Operational (5)` |
 
-### 3.2 Enlace host ↔ radio
+### 3.2 Enlace computador ↔ radio
 
 | ID | Procedimiento | Criterio de aceptación |
 |---|---|---|
@@ -120,7 +120,7 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 | UT-SBC-02 | `sudo cpcd --conf /usr/local/etc/cpcd.conf` | Muestra la versión CPC/APP del secundario, sin errores de E/S |
 | UT-SBC-03 | `sudo cpcd --conf … --bind ecdh` | `Binding successful` |
 | UT-SBC-04 | `sudo wsbrd -F /etc/wsbrd.conf`, luego `ip -br addr show tun0` | `Wi-SUN Border Router is ready` y `tun0` con la dirección del centro |
-| UT-SBC-05 | Consola UART3 de la Pi 4 con el radio del punto | El radio responde a `wisun get wisun` |
+| UT-SBC-05 | Consola UART3 de la Pi 4 con el radio del punto (con `gt-mesh` detenido) | El radio responde a `wisun get wisun` |
 
 ### 3.3 Software del centro
 
@@ -138,13 +138,13 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 |---|---|---|
 | IT-01 | Encender un nodo con el centro listo | `wsbrd` registra EAPOL, DHCP y DAO; `wisun_nodos.py` lo lista en 2 a 5 minutos |
 | IT-02 | `ping -c 100 fd12:3456::…` desde el PC del centro | Menos del 5 % de pérdida |
-| IT-03 | Enviar desde el centro al puerto 1234 del nodo | El nodo devuelve el eco |
+| IT-03 | Enviar desde el centro al puerto 1234 del nodo (`nc -6 -u`); el firmware `nodo_socket` trae un servidor de eco UDP en ese puerto | El nodo devuelve el mismo texto |
 | IT-04 | `wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 <reporte>` | El centro lo radica y responde `OK` |
 | IT-05 | Punto fuera del alcance directo del centro pero al alcance del repetidor; luego apagar el repetidor | Ruta vía el repetidor (2 saltos); al apagarlo, el punto busca otra ruta o queda sin conexión hasta volver a encenderlo |
 | IT-06 | Enviar un reporte desde un celular conectado a `RED-EMERGENCIA-GT01` | El reporte pasa a `synced` en la Pi con su radicado, y el panel del centro lo muestra |
 | IT-12 | Enviar varios reportes con el enlace débil y contrastar los intentos de la Pi con la columna `recepciones` del centro | Todos se confirman; ningún reporte se guarda dos veces |
 | IT-13 | Apagar y encender la Pi 4 | `gt-backend` y `gt-mesh` arrancan solos y el portal responde |
-| IT-11 | Desconectar el USB del kit 10 s y volver a conectarlo; arrancar de nuevo cpcd y wsbrd (o esperar a `systemd`) | Los nodos vuelven a unirse sin intervención en los radios |
+| IT-11 | Desconectar el USB del kit 10 s y volver a conectarlo; arrancar de nuevo la red con `sudo systemctl start wisun-borderrouter` | Los nodos vuelven a unirse sin intervención en los radios |
 
 ---
 
@@ -217,7 +217,7 @@ Antecedente: esta arquitectura ya no se usa, porque la Pi 5 no era del equipo.
 | Reportes confirmados | — | 7 de 7; 7 de 14 envíos con reintento |
 | Tiempo hasta la confirmación (celular) | — | ~72 s (NUBIA-000007) |
 
-**No medido todavía:** potencia de transmisión, alcance en metros, cobertura, throughput y consumo de energía.
+**No medido todavía:** potencia de transmisión, alcance en metros, cobertura, capacidad (reportes por minuto) y consumo de energía.
 
 ---
 
@@ -236,7 +236,7 @@ Antecedente: esta arquitectura ya no se usa, porque la Pi 5 no era del equipo.
 | 9 | V1 | Primer barrido de GPIO "sin conexión" | Prueba no concluyente | Nueva prueba controlada Pi ↔ SWD |
 | 10 | V1 | cpcd: `Failed to open key file` | No existía `/root/.cpcd` | `sudo mkdir -p /root/.cpcd` |
 | 11 | V1 | Señal débil (-89 a -101 dBm) | HAT sin antena | Antena en el u.FL |
-| 12 | Todas | Mensajes del punto cortados | CLI del Socket de 128 bytes | Mensajes cortos. Opción: recompilar con un `SL_CLI_INPUT_BUFFER_SIZE` mayor |
+| 12 | Todas | Mensajes del punto cortados | Consola del SoC Socket de 128 caracteres | Firmware `nodo_socket.s37` recompilado con `SL_CLI_INPUT_BUFFER_SIZE = 256` (4-dic), grabado en d0de, d0df y d117 |
 | 13 | Todas | Reportes del punto guardados como "mensajes libres" | El punto usa su propio formato (`\|`, T/C/S) | El centro acepta los dos formatos |
 | 14 | Todas | El punto reenviaba cada ~35 s | El centro no respondía | El centro responde `OK\|…\|CR-…` |
 | 15 | Todas | `Address already in use` | Otro `centro.py` seguía corriendo | Mensaje claro en el código; `sudo pkill -f centro.py` |

@@ -9,7 +9,7 @@ El centro acepta DOS formatos de reporte (texto UDP, puerto 1234):
 
    T = situación (T1..T6), C = cuántas personas (C1..C4, o C0 = sin dato),
    S = dónde ocurre: S1..S5 si el punto está en PUNTOS, o el sector como texto libre ('_' = espacio).
-   Por el límite de 127 caracteres de la consola del radio, el final puede llegar cortado:
+   Por el límite de la consola del radio (255 caracteres con nodo_socket), el final puede llegar cortado:
    referencia y detalle son opcionales y se aceptan incompletos.
 
 2) Formato corto (separado por ';'), con '_' en lugar de espacios:

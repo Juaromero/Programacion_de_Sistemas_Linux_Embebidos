@@ -699,9 +699,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: wisun_rcp_cpc
-other_file:
-- path: doc/readme_img0.png
-- path: doc/readme_img1.png
 configuration:
 - condition:
   - cpc_secondary

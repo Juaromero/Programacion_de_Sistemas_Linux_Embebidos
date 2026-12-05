@@ -17,7 +17,7 @@ Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT
 | Radio del centro (kit) ↔ PC | USB → VCOM del J-Link (`/dev/serial/by-id/…`) | UART a 921600 baudios con RTS/CTS, protocolo CPC cifrado (ECDH) |
 | Transporte | UDP sobre IPv6 | Destino `fd12:3456::b635:22ff:fe98:2361` (centro, ID …2361), puerto **1234** |
 
-## 3. Comandos de la consola del SoC Socket
+## 3. Comandos de la consola del radio (firmware `nodo_socket`)
 
 | Comando | Qué hace |
 |---|---|
@@ -31,7 +31,7 @@ Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT
 
 > ⚠️ **`wisun reset` borra la configuración del radio.** No usarlo para reiniciar el enlace.
 
-**Límite:** la consola acepta **127 caracteres por comando** (`SL_CLI_INPUT_BUFFER_SIZE = 128`). `wisun socket_write <id> <ipv6> 1234 ` ocupa unos 58, así que **quedan unos 68 caracteres para el mensaje**. Lo que sobra se corta. *Pendiente: el programa del punto pone un tope de 180 bytes al mensaje, mayor que lo que la consola admite; hay que comprobar qué pasa con un reporte largo (RB-03).*
+**Límite:** el firmware `nodo_socket.s37` (grabado en d0de, d0df y d117) acepta **255 caracteres por comando** (`SL_CLI_INPUT_BUFFER_SIZE = 256`). `wisun socket_write <id> <ipv6> 1234 ` ocupa unos 60, así que el punto limita el mensaje a **180 bytes** y cabe con margen. Con el firmware anterior (128 caracteres) solo cabían unos 68; por eso se recompiló. Lo que pase con un reporte muy largo se comprueba en RB-03.
 
 ## 4. Formato de los reportes
 
@@ -64,7 +64,7 @@ Reglas de texto: solo ASCII, sin `|`, `;`, `"` ni caracteres de control, y espac
 
 | Formato | Estructura | Ejemplo |
 |---|---|---|
-| Corto | `tipo;punto;turno;sector;detalle` | `S;LaNubia;20;ENA;Prueba_Unica` |
+| Corto | `tipo;punto;turno;ubicacion;nombre` | `S;LaNubia;20;ENA;Prueba_Unica` |
 | Texto libre | Cualquier otro | `Hola_centro` → se guarda en "mensajes libres" sin respuesta |
 
 ### 4.3 Códigos

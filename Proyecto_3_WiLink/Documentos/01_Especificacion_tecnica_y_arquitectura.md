@@ -21,14 +21,14 @@ El contexto del diseño es el escenario del sismo de magnitud 7,4 del 10 de agos
   - Punto de acceso: Raspberry Pi 4 + módulo WS8858FLS con firmware SoC Socket.
   - Repetidores: módulos WS8858FLS con batería.
   - Protocolo de reportes entre el punto y el centro, y panel web de Bomberos.
-- **No incluido en esta versión:** mediciones de alcance, potencia de transmisión, cobertura, throughput y consumo; certificados propios (se usan los de ejemplo de `wsbrd`); alimentación solar de los nodos.
+- **No incluido en esta versión:** mediciones de alcance, potencia de transmisión, cobertura, capacidad y consumo; certificados propios (se usan los de ejemplo de `wsbrd`); alimentación solar de los nodos.
 - **Piloto planteado:** UNAL sede La Nubia y luego el barrio La Enea (46 nodos solares en postes y 9 puntos, 5 de recepción y 4 de acceso, por ≈ $15 millones).
 
 ### 1.2 Diagrama de bloques del sistema
 
 ```mermaid
 flowchart LR
-    subgraph PUNTO["Punto de encuentro (parque La Enea)"]
+    subgraph PUNTO["Punto de encuentro GT01 «LaNubia»"]
         CEL["📱 Ciudadano"] -- Wi-Fi --> PORTAL["Raspberry Pi 4<br/>portal cautivo + cola SQLite"]
         PORTAL -- "UART3 · 115200 · sin RTS/CTS<br/>comandos de consola" --> NP["WS8858FLS d0de<br/>SoC Socket"]
     end
@@ -148,7 +148,7 @@ Los campos de la base de datos siguen el *Common Alerting Protocol* 1.2 (categor
 | RF-05 | El centro debe validar cada reporte, asignarle un radicado `CR-NNNN` y una prioridad, y guardarlo |
 | RF-06 | El centro debe confirmar cada reporte (`OK\|punto\|turno\|CR-NNNN`) para que el punto deje de reenviarlo |
 | RF-07 | El centro debe reconocer los reenvíos (duplicados) y avisar de turnos faltantes |
-| RF-08 | El panel web debe mostrar los reportes por prioridad y permitir cambiar su estado de atención |
+| RF-08 | El panel web debe mostrar los reportes por prioridad y permitir marcarlos como vistos |
 | RF-09 | El panel debe mostrar los radios conectados en ese momento y su ruta al centro |
 | RF-10 | El panel debe poder usarse sin internet, desde la red local del centro |
 | RF-11 | **Bring-up:** el sistema debe tener un procedimiento de configuración inicial documentado en un manual de usuario. *Por definir* |
@@ -172,7 +172,7 @@ Los campos de la base de datos siguen el *Common Alerting Protocol* 1.2 (categor
 
 | Restricción | Detalle |
 |---|---|
-| Longitud de comando | La consola del SoC Socket acepta **127 caracteres por comando** (`SL_CLI_INPUT_BUFFER_SIZE = 128`); quedan ~68 para el texto del reporte |
+| Longitud de comando | La consola del firmware `nodo_socket` acepta **255 caracteres por comando** (`SL_CLI_INPUT_BUFFER_SIZE = 256`). `wisun socket_write <id> <ipv6> 1234 ` ocupa ~60, así que el reporte se limita a 180 bytes |
 | Espacios | La consola separa los argumentos por espacios, así que el punto envía `_` y el centro los convierte en espacios |
 | Estabilidad del USB del kit | Si el USB se desconecta, `cpcd` termina con un error de E/S y `wsbrd` cae con él: toda la red se reinicia. No conectar nada a los pines del kit mientras funciona |
 | El kit tiene dos roles | El mismo kit es Border Router y programador. Para programar un módulo hay que detener la red y retirar la BRD4270B |
@@ -203,7 +203,7 @@ Los campos de la base de datos siguen el *Common Alerting Protocol* 1.2 (categor
 | **2361** | **Centro** (RCP del kit, BRD4270B) | `fd12:3456::b635:22ff:fe98:2361` |
 | **d0de** | **Radio del punto de acceso** (con la Raspberry Pi 4) | `fd12:3456::4e97:a1ff:fe68:d0de` |
 | **d0df** | **Repetidor 1** | `fd12:3456::4e97:a1ff:fe68:d0df` |
-| d117 | Módulo nuevo, papel por definir | — |
+| **d117** | **Repetidor 2** | `fd12:3456::4e97:a1ff:fe68:d117` |
 
 > Los IDs se parecen mucho: **comparar siempre los últimos 4 caracteres** antes de programar o borrar un radio.
 
@@ -214,10 +214,11 @@ Los campos de la base de datos siguen el *Common Alerting Protocol* 1.2 (categor
 | Imagen | Proyecto de Simplicity Studio | Configuración | Dónde va |
 |---|---|---|---|
 | `wisun_rcp_centro.s37` | `centro_rcp_kit` (plantilla *Wi-SUN – RCP*) | RCP + CPC ECDH, EUSART0 PA08/PA09/PA10/PA00, **921600 con RTS/CTS** (único cambio frente a la plantilla: 115200 → 921600) | Kit del centro (BRD4270B, …2361) |
-| `nodo_soc_socket_uart.s37` | `wisun_soc_socket` | SoC Socket, EUSART PA08 TX / PA09 RX, 115200, sin flujo; UDP 1234 (eco), TCP 4567; CLI de 128 bytes | Punto y repetidores (WS8858FLS) |
-| `centro_rcp_hat.s37` | `centro_hat_rcp` | RCP + CPC ECDH, PB00/PB01, 115200, sin flujo | HAT de la Pi 5 (V1, ya no se usa) |
+| `nodo_socket.s37` | `nodo_socket` (plantilla *Wi-SUN – SoC Socket*) | EUSART PA08 TX / PA09 RX, 115200, sin flujo; eco UDP 1234 y TCP 4567; **consola de 256 caracteres** | Punto (d0de) y repetidores (d0df, d117), WS8858FLS |
+| `nodo_soc_socket_uart.s37` | `wisun_soc_socket` | Igual, con consola de 128 caracteres | *Histórico:* ya no está grabada en ningún radio |
+| `centro_rcp_hat.s37` | `centro_hat_rcp` | RCP + CPC ECDH, PB00/PB01, 115200, sin flujo | *Histórico:* HAT de la Pi 5 (V1, ya no se usa) |
 
-Fuentes y configuración: [`Codigo/Firmware_EFR32FG25/`](../Codigo/Firmware_EFR32FG25/) *(pendiente de subir)*.
+Fuentes, configuración e imágenes: [`Codigo/Firmware_EFR32FG25/`](../Codigo/Firmware_EFR32FG25/).
 
 ---
 
@@ -242,8 +243,8 @@ sequenceDiagram
     C-->>N: OK|LANUBIA|20|CR-0012
     P->>N: wisun socket_read <id>
     N->>P: OK|LANUBIA|20|CR-0012
-    P->>P: Marca CONFIRMADO y deja de reenviar
-    C->>B: El panel se actualiza (cada 5 s) con alerta sonora si es crítico
+    P->>P: Marca el reporte como confirmado (synced) y deja de reenviar
+    C->>B: El panel se actualiza al instante, con alerta sonora si es crítico
 ```
 
 ### 6.2 Cómo se une un nodo
@@ -291,13 +292,14 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["Conectar el kit por USB al PC"] --> B["sudo cpcd --conf /usr/local/etc/cpcd.conf<br/>(abre el VCOM, enlace cifrado con el RCP)"]
-    B --> C{"Versión CPC/APP del secundario"}
-    C --> D["sudo wsbrd -F /etc/wsbrd.conf<br/>(anuncia la PAN, crea tun0)"]
+    A["Conectar el kit por USB al PC"] --> S["sudo systemctl start wisun-borderrouter"]
+    S --> B["Servicio cpcd<br/>(abre el puerto del kit, enlace cifrado con el RCP)"]
+    B --> C{"Versión CPC/APP del radio"}
+    C --> D["Servicio wisun-borderrouter: wsbrd<br/>(anuncia la PAN, crea tun0)"]
     D --> E{"Wi-SUN Border Router is ready"}
-    E --> F["centro.py: UDP 1234 + panel :8080"]
+    E --> F["python3 centro.py: UDP 1234 + panel :8080"]
     F --> G["Los radios se unen en 2–5 min<br/>EAPOL → DHCPv6 → RPL DAO"]
-    G --> H["Apagado en orden inverso:<br/>centro.py → wsbrd → cpcd"]
+    G --> H["Apagado en orden inverso: Ctrl+C en centro.py,<br/>luego sudo systemctl stop wisun-borderrouter cpcd"]
 ```
 
 > Pendiente: diagramas del bring-up y del factory reset cuando estén definidos.

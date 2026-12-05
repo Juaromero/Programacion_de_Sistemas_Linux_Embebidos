@@ -27,7 +27,9 @@ Conexiones detalladas en el [Documento 1, sección 1.4](Documentos/01_Especifica
 | Radio | Imagen |
 |---|---|
 | Kit del centro (BRD4270B, ID …2361) | `wisun_rcp_centro.s37` |
-| Punto y repetidores (WS8858FLS) | `nodo_soc_socket_uart.s37` |
+| Punto y repetidores (WS8858FLS d0de, d0df, d117) | `nodo_socket.s37` |
+
+Las imágenes están en [`Codigo/Firmware_EFR32FG25/imagenes/`](Codigo/Firmware_EFR32FG25/imagenes/); los comandos se ejecutan desde esa carpeta. Antes de programar, apagar la red: `sudo systemctl stop wisun-borderrouter cpcd`.
 
 ### 2.1 Programar el radio del kit
 
@@ -43,7 +45,7 @@ Después de reprogramar el radio del kit hay que **repetir la vinculación** de 
 
 El kit es a la vez Border Router y programador:
 
-1. Detener `wsbrd` y luego `cpcd` (la red se cae).
+1. Apagar la red (se cae para todos): `sudo systemctl stop wisun-borderrouter cpcd`. Cerrar el panel y `wisun_nodos.py`, que pueden volver a arrancarla.
 2. Desconectar el USB y **retirar la radio board BRD4270B**. Si se deja puesta, `commander` programa el radio del centro.
 3. Cablear el módulo: VDD → VRF, GND → GND, DIO → F0, CLK → F1, NRST → F4.
 4. Conectar el USB y **verificar el ID** (no debe terminar en 2361):
@@ -52,10 +54,10 @@ El kit es a la vez Border Router y programador:
    ```
 5. Programar y verificar:
    ```bash
-   commander flash  nodo_soc_socket_uart.s37 --serialno <serie-del-kit> --device EFR32FG25A221F1920IM56
-   commander verify nodo_soc_socket_uart.s37 --serialno <serie-del-kit> --device EFR32FG25A221F1920IM56
+   commander flash  nodo_socket.s37 --masserase --serialno <serie-del-kit> --device EFR32FG25A221F1920IM56
+   commander verify nodo_socket.s37 --serialno <serie-del-kit> --device EFR32FG25A221F1920IM56
    ```
-6. Desconectar, **volver a poner la BRD4270B** y arrancar `cpcd` → `wsbrd`.
+6. Desconectar, **volver a poner la BRD4270B**, conectar y arrancar la red: `sudo systemctl start wisun-borderrouter`.
 
 > Cerrar cualquier `commander rtt connect` antes de programar: bloquea el J-Link y puede dejar el chip a medio grabar (se recupera con `commander device recover`).
 
@@ -112,7 +114,7 @@ rcp_trace = mac
 
 ### 3.4 Programa del centro
 
-Copiar el contenido de [`Codigo/Centro_PC/`](Codigo/Centro_PC/) en una carpeta del PC (por ejemplo `~/centro/`).
+El programa del centro se corre directamente desde la carpeta [`Codigo/Centro_PC/`](Codigo/Centro_PC/) del repositorio clonado en el PC (ahí se crea `reportes.db`, que no se sube). No necesita `sudo`.
 
 > Servicios `systemd` de `cpcd` y `wsbrd`: ver [`Codigo/Configuracion/`](Codigo/Configuracion/) (`sudo systemctl start wisun-borderrouter` arranca cpcd y luego wsbrd). Pendiente: servicio para `centro.py` y script de instalación.
 
@@ -161,25 +163,28 @@ Punto **GT01 «LaNubia»**. *Pendiente:* subir su código a [`Codigo/Punto_Acces
 
 ### 6.1 Encender la red y el centro
 
+Los comandos se escriben desde la carpeta `Proyecto_3_WiLink` del repositorio.
+
 1. Conectar el kit (con antena) por USB al PC.
-2. **Terminal 1:** `sudo cpcd --conf /usr/local/etc/cpcd.conf` → esperar a que muestre la versión CPC/APP del secundario.
-3. **Terminal 2:** `sudo wsbrd -F /etc/wsbrd.conf` → esperar `Wi-SUN Border Router is ready`.
-4. Comprobar: `ip -br addr show tun0` (debe mostrar `fd12:3456::b635:22ff:fe98:2361/64`).
-5. Prender el repetidor y el punto de acceso. **Esperar de 2 a 5 minutos.**
-6. Revisar los radios: `sudo python3 wisun_nodos.py`.
-7. **Terminal 3:** `cd ~/centro && sudo python3 centro.py`.
-8. En el navegador: `http://<ip-del-PC>:8080` → "en línea" → activar el sonido.
-9. Probar con un reporte desde el portal `RED-EMERGENCIA-GT01`.
+2. Arrancar la red: `sudo systemctl start wisun-borderrouter` (arranca `cpcd` y luego `wsbrd`). Seguir los mensajes con `journalctl -u cpcd -u wisun-borderrouter -f` hasta ver `Wi-SUN Border Router is ready`.
+3. Comprobar: `ip -br addr show tun0` (debe mostrar `fd12:3456::b635:22ff:fe98:2361/64`).
+4. Prender los repetidores y el punto de acceso. **Esperar de 2 a 5 minutos.**
+5. Revisar los radios: `python3 Codigo/Scripts/wisun_nodos.py`.
+6. **Otra terminal:** `cd Codigo/Centro_PC && python3 centro.py`.
+7. En el navegador: `http://<ip-del-PC>:8080` → esperar "En vivo" → pulsar "Activar sonido".
+8. Probar con un reporte desde el portal `RED-EMERGENCIA-GT01`.
+9. Revisión rápida de todo: `bash Codigo/Scripts/revisar.sh`.
 
 ### 6.2 Panel de Bomberos
 
-- **Contadores:** críticas activas, activas en total, sin atender por más de 5 min, personas a salvo.
-- **Pestañas:** Emergencias (Verificar → Despachar → En sitio → Atendido, o Descartar), Personas a salvo (con buscador), Estado de la red, Historial y Mensajes libres.
-- **Alertas:** fila roja si un reporte lleva más de 5 minutos sin atender; parpadeo y pitido con los críticos nuevos; aviso de turnos faltantes.
+- **Emergencias sin ver:** los reportes nuevos, ordenados por prioridad, con el tiempo de espera de cada uno (ámbar a los 2 min y rojo a los 5 min). El botón **"Visto"** los pasa a **"Ya vistas"**.
+- **Barra lateral:** personas a salvo (con buscador), radios en la red (solo los que responden al ping) y otros mensajes de radio (pruebas o reportes con error).
+- **Alertas:** sonido con los reportes nuevos (hay que pulsar "Activar sonido" una vez) y aviso de turnos faltantes.
+- El panel se actualiza solo, sin recargar la página. Si se arrancó con `--pin`, pide el PIN.
 
 ### 6.3 Apagar
 
-`Ctrl+C` en este orden: centro → wsbrd → cpcd.
+`Ctrl+C` en la terminal de `centro.py` y luego `sudo systemctl stop wisun-borderrouter cpcd`.
 
 ### 6.4 Reglas
 
@@ -202,12 +207,15 @@ Punto **GT01 «LaNubia»**. *Pendiente:* subir su código a [`Codigo/Punto_Acces
 |---|---|---|
 | `ip -br addr show tun0` | PC del centro | Ver que la red está arriba |
 | `ping fd12:3456::…` | PC del centro | Comprobar un radio |
-| `sudo python3 wisun_nodos.py [--todos] [--sin-ping]` | PC del centro | Radios conectados, padre, saltos, señal e IPv6 |
-| `python3 medir_alcance.py` | PC del centro | Pruebas de alcance |
-| `python3 ver.py` | PC del centro, `~/centro` | Ver lo guardado desde la terminal |
-| `python3 probar.py` | PC del centro, `~/centro` | Simula un punto de acceso (11 mensajes) |
+| `sudo systemctl start wisun-borderrouter` / `sudo systemctl stop wisun-borderrouter cpcd` | PC del centro | Encender y apagar la red |
+| `python3 wisun_nodos.py [--todos] [--sin-ping]` | PC del centro, `Codigo/Scripts` | Radios conectados, padre, saltos, señal e IPv6 |
+| `bash revisar.sh` | PC del centro, `Codigo/Scripts` | Revisión rápida de la red, el receptor y el panel |
+| `sudo python3 medir_alcance.py [ipv6]` | PC del centro, `Codigo/Scripts` | Pruebas de alcance |
+| `python3 ver.py` | PC del centro, `Codigo/Centro_PC` | Ver lo guardado desde la terminal |
+| `python3 probar.py` | PC del centro, `Codigo/Centro_PC` | Simula un punto de acceso (11 mensajes) |
 | `wisun get wisun` | Consola del radio | Estado de unión |
 | `wisun udp_client` / `socket_write` / `socket_read` | Consola del radio | Enviar y leer UDP |
+| `echo hola \| nc -6 -u -w 10 <ipv6-del-radio> 1234` | PC del centro | Probar un radio con su servidor de eco UDP |
 | `GET /api/estado`, `/api/historial`, `/api/red`; `POST /api/reportes/<n>/estado` | Panel | API del centro |
 
 ---
@@ -216,14 +224,14 @@ Punto **GT01 «LaNubia»**. *Pendiente:* subir su código a [`Codigo/Punto_Acces
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `cpcd` termina con "I/O error" | El kit se desconectó del USB | Cambiar de puerto y no tocar los pines del kit. Revisar `journalctl -k \| grep "USB disconnect"` |
+| `cpcd` termina con "I/O error" | El kit se desconectó del USB | Cambiar de puerto y no tocar los pines del kit. Revisar `journalctl -k \| grep "USB disconnect"`. Al reconectar, `sudo systemctl start wisun-borderrouter` |
 | `cpcd` no conecta o falla la seguridad | La clave de vinculación del PC y la del radio son distintas | Repetir el binding (`--bind ecdh`). Si el radio se reprogramó, mover antes la clave vieja del PC |
 | `cpcd`: `Failed to open key file` | No existe `/root/.cpcd` | `sudo mkdir -p /root/.cpcd` |
 | `wsbrd`: `RPL storage out-of-date` | Estado guardado de una red anterior | Arrancar una vez con `wsbrd -D` |
 | `wsbrd` no arranca por falta de `/var/lib/wsbrd` | Falta la carpeta de estado | Crearla con dueño `wisun:wisun` |
 | El nodo nunca se une | Nombre, dominio, plan o PHY distintos, falta la antena, o la red se reinicia sin parar | Revisar la configuración del nodo y la estabilidad del USB |
 | La ruta de un nodo cambia o se pierde por minutos | RPL buscando un padre nuevo (por ejemplo, se apagó un repetidor) | Es normal en una malla: esperar a que se recupere |
-| Se programó el radio del centro por error | La BRD4270B seguía puesta | Volver a cargar `wisun_rcp_centro.s37` y repetir el binding |
-| `Address already in use` | Otro `centro.py` corriendo | `sudo pkill -f centro.py` |
-| El punto deja reportes en PENDIENTE | Su radio se está reautenticando | Esperar su `rpl-dao`; si sigue, revisar el socket |
-| Mensajes cortados | La consola del Socket admite 127 caracteres | Mensajes más cortos |
+| Se programó el radio del centro por error | La BRD4270B seguía puesta | Volver a cargar `wisun_rcp_centro.s37` y repetir la vinculación (`--bind ecdh`) |
+| `Address already in use` | Otro `centro.py` corriendo | `pkill -f centro.py` (con `sudo` si se arrancó con `sudo`) |
+| El punto deja reportes sin confirmar | Su radio se está reautenticando o el enlace está débil | Esperar: `gt-mesh` reintenta solo. Si sigue, revisar `journalctl -u gt-mesh` en la Pi |
+| Mensajes cortados | El radio tiene el firmware viejo (consola de 127 caracteres) | Grabar `nodo_socket.s37` (consola de 255 caracteres) |

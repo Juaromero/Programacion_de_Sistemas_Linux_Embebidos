@@ -1,216 +1,40 @@
-# Wi-SUN - SoC Socket
+# `nodo_socket` — radio del punto de acceso y de los repetidores WiLink
 
-## Table of Contents
+Firmware de los módulos **WS8858FLS** (EFR32FG25A221F1920IM56): el radio del **punto de acceso GT01 «LaNubia»** (d0de, conectado a la Raspberry Pi 4 del punto) y los **repetidores** (d0df y d117). Se creó con la plantilla *Wi-SUN – SoC Socket* de Simplicity SDK 2026.6.2.
 
-* [Introduction](#introduction)
-* [Getting Started](#getting-started)
-* [Send TCP Packets](#send-tcp-packets)
-* [TCP Echo Server](#tcp-echo-server)
-* [Send UDP Packets](#send-udp-packets)
-* [UDP Echo Server](#udp-echo-server)
-* [Troubleshooting](#troubleshooting)
-* [Resources](#resources)
-* [Report Bugs & Get Support](#report-bugs--get-support)
+## Papel en la red
 
-## Introduction
+Toda la pila Wi-SUN corre en el chip, así que el radio funciona solo, con una batería:
 
-The Wi-SUN Socket sample application provides:
+- **Se une solo** a la red del centro (`Wi-SUN Network`, dominio NA, plan de canales 1, PHY 0x02): se autentica con EAP-TLS, recibe su IPv6 (`fd12:3456::…`) y se registra en el árbol de rutas RPL.
+- **Enruta** los paquetes de los demás nodos, por eso el mismo firmware sirve de **repetidor**.
+- **Consola de texto** por UART (EUSART0: TX PA08, RX PA09, 115200 baudios, sin control de flujo). La Pi 4 del punto la usa para enviar los reportes al centro.
+- **Servidores de eco:** UDP en el puerto **1234** y TCP en el **4567**. Arrancan solos y devuelven todo lo que reciben (prueba IT-03).
 
-* A simple client implementation based on the connection-oriented TCP protocol
-  * The sample application operates with a command-line interface to create, close, read, or write sockets.
-* A simple echo server implementation based on the connection-oriented TCP protocol
-  * The sample application creates a TCP socket where all incoming packets are echoed back to the sender.
-* A simple client implementation based on the UDP protocol
-  * The sample application operates with a command-line interface to create, close, read, or write sockets.
-* A simple echo server implementation based on the UDP protocol
-  * The sample application creates a UDP socket where all incoming packets are echoed back to the sender.
+## Comandos de la consola que usa WiLink
 
-The Socket sample application leverages the POSIX socket component on top of the Wi-SUN stack.
+| Comando | Qué hace |
+|---|---|
+| `wisun get wisun` | Estado del radio; unido = `join_state = Operational (5)` |
+| `wisun udp_client` | Abre un socket UDP; responde `[Socket created: N]` |
+| `wisun socket_write <N> <ipv6> <puerto> <texto>` | Envía un datagrama UDP (sin espacios en el texto: se usa `_`) |
+| `wisun socket_read <N>` | Lee lo recibido en el socket (por ejemplo, `OK\|LANUBIA\|7\|CR-0007`) |
+| `wisun socket_close <N>` | Cierra el socket |
+| `wisun disconnect` y `wisun join_fan11` | Sale de la red y vuelve a unirse |
 
-## Getting Started
+**Nunca usar `wisun reset`:** borra la configuración guardada del radio. El protocolo completo está en el [Documento 3](../../../Documentos/03_Protocolo_Punto_Centro.md).
 
-To get started with Wi-SUN and Simplicity Studio, see [Getting Started with Wi-SUN Application Development](https://docs.silabs.com/wisun/latest/wisun-getting-started-development).
+## Qué se cambió frente a la plantilla
 
-The Wi-SUN Socket sample application exposes a command-line interface to interact with the Wi-SUN stack. The goal of this procedure is to create the Wi-SUN network described in the following figure and have the TCP/UDP Client exchange messages with the TCP/UDP Server.
+| Archivo | Cambio |
+|---|---|
+| `config/sl_cli_config.h` | Consola de **256 caracteres** por comando (la plantilla trae 128), para que quepan reportes más largos |
+| `config/sl_iostream_eusart_vcom_config.h` | UART de la consola en PA08/PA09, 115200, sin control de flujo |
 
-![TCP Application Wi-SUN Network](readme_img1.png)
-![UDP Application Wi-SUN Network](readme_img2.png)
+La configuración de la red (`config/wisun/wisun_settings.wisunconf`) debe coincidir con `Codigo/Configuracion/wsbrd.conf`. El certificado y la llave del nodo son los **de ejemplo de Silicon Labs**: sirven para el laboratorio, no para un despliegue real.
 
-To get started with the example, follow the steps below:
+## Compilar y grabar
 
-* Flash the "Wi-SUN Border Router" demonstration to a device and start the Border Router.
-* Create and build the Wi-SUN Socket project.
-* Flash the Wi-SUN Socket project to a second device.
-* Flash the Wi-SUN Socket project to a third device.
-* Using Simplicity Studio, open consoles on both Wi-SUN Socket devices.
-* Wait for the Wi-SUN Socket devices to join the Wi-SUN Border Router network.
-
-Refer to [Wi-SUN SDK Quick Start Guide](https://docs.silabs.com/wisun/latest/wisun-getting-started-overview) for a step by step guide to create, configure and build the projects.
-
-## Send TCP Packets
-
-The three Wi-SUN devices (Border Router, Socket device as TCP Client, Socket device as TCP Server) are now part of the same Wi-SUN network. To check the commands exposed in the TCP Client application, enter:
-
-```text
-wisun help
-```
-
-The TCP Client application has four specific commands: `wisun tcp_client`, `wisun socket_close`, `wisun socket_write` and `wisun socket_read`. Use the first command to open a TCP socket with the TCP Server.
-
-```text
-wisun tcp_client [TCP Server Global IPv6 address] 4567
-```
-
-Port 4567 is the default port used by the TCP Server application. The TCP Client application replies with the ID of the created socket.
-
-```text
-> wisun tcp_client fd00:7283:7e00:0:20d:6fff:fe20:b6f9 4567
-[Socket created: 4]
-```
-
-In the following steps, ID '4' is used to refer to the socket. The next step is to send a TCP packet with the newly created socket. Use the `socket_write` command to send the packet.
-
-```text
-wisun socket_write [Socket ID] [Message]
-```
-
-For example.
-
-```text
-> wisun socket_write 4 "hello world!"
-> [Data sent on socket: 4]
-```
-
-You can then use the socket to read data echoed back by the TCP Server. Use the `socket_read` command to read the packet.
-
-```text
-wisun socket_read [Socket ID] [Number of bytes to read]
-```
-
-For example.
-
-```text
-> wisun socket_read 4 5
-hello
-```
-
-Finally, you can close the TCP socket using the `socket_close` command.
-
-```text
-wisun socket_close [Socket ID]
-```
-
-## TCP Echo Server
-
-The three Wi-SUN devices (Border Router, Socket device as TCP Client, Socket device as TCP Server) are now part of the same Wi-SUN network. After a successful connection, the TCP Server application creates a socket on port 4567 by default.
-
-```text
-[Port: 4567]
-TCP server socket() [4] done.
-TCP server bind() [0] done.
-TCP server listen() [0] done.
-[Waiting for connection request]
-```
-
-The TCP Server socket is ready to accept an incoming connection from the TCP Client. The TCP server socket can only maintain a connection with a single client at a time.
-
-On the TCP Client connection, the TCP Server outputs the following message on the console.
-
-```text
-TCP server accept() [5] done.
-```
-
-When a packet is received, the TCP echo server sends the data back to the sender.
-
-```text
-[fd00:7283:7e00:0:20d:6fff:fe20:bd45] hello world!
-[Data sent on socket: 5]
-```
-
-If the TCP Client closes the socket, the following message is output on the console.
-
-```text
-[Socket closing: 5]
-[Waiting for connection request]
- ```
-
-## Send UDP Packets
-
-The three Wi-SUN devices (Border Router, Socket device as UDP Client, Socket device as UDP Server) are now part of the same Wi-SUN network. To check the commands exposed in the UDP Client application, enter:
-
-```text
-wisun help
-```
-
-The UDP Client application has four specific commands: `wisun udp_client`, `wisun socket_close`, `wisun socket_write` and `wisun socket_read`. Use the first command to open a UDP socket with the UDP Server.
-
-```text
-> wisun udp_client
-[Socket created: 3]
-```
-
-The UDP Client application replies with the ID of the created socket. In the following steps, ID '3' is used to refer to the socket. The next step is to send a UDP packet with the newly created socket. Use the `socket_write` command to send the packet.
-
-```text
-wisun socket_write [Socket ID] [UDP Server IPv6 address] [Port] [Message]
-```
-
-For example.
-
-```text
-> wisun socket_write 3 fd00:7283:7e00:0:20d:6fff:fe20:b6f9 1234 "hello world!"
-> [Data sent on socket: 3]
-```
-
-You can then use the socket to read data echoed back by the UDP Server. Use the `socket_read` command to read the packet.
-> Note: For message-based sockets, such as SOCK_RAW, SOCK_DGRAM, and SOCK_SEQPACKET, the entire message shall be read in a single operation.
-
-```text
-wisun socket_read [Socket ID]
-```
-
-For example.
-
-```text
-> wisun socket_read 3
-hello world!
-```
-
-Finally, you can close the UDP socket using the `socket_close` command.
-
-```text
-wisun socket_close [Socket ID]
-```
-
-## UDP Echo Server
-
-The three Wi-SUN devices (Border Router, Socket device as UDP Client, Socket device UDP Server) are now part of the same Wi-SUN network. After a successful connection, the UDP Server application creates a socket on port 1234 by default.
-
-```text
-[Port: 1234]
-UDP server socket() [3] done.
-UDP server bind() [0] done.
-```
-
-The UDP Server socket is ready to receive an incoming packets from the UDP Client.
-
-When a packet is received, the UDP echo server sends the data back to the sender.
-
-```text
-[fd00:7283:7e00:0:20d:6fff:fe20:bd45] hello world!
-[Data sent on socket: 3]
-```
-
-## Troubleshooting
-
-Before programming the radio board mounted on the WSTK, ensure the power supply switch is in the AEM position (right side), as shown.
-
-![Radio Board Power Supply Switch](readme_img0.png)
-
-## Resources
-
-* [Wi-SUN Stack API documentation](https://docs.silabs.com/wisun/latest)
-
-## Report Bugs & Get Support
-
-You are always encouraged and welcome to ask any questions or report any issues you found to us via [Silicon Labs Community](https://community.silabs.com/s/topic/0TO1M000000qHc6WAE/wisun).
+- **Compilar:** importar esta carpeta en Simplicity Studio 6 (abre `nodo_socket.slcp`), que regenera `autogen/` y `cmake_gcc/`.
+- **Imagen lista:** `../imagenes/nodo_socket.s37`.
+- **Grabar** con el mismo kit del centro, sin la BRD4270B puesta: [INSTALACION.md, sección 2.2](../../../INSTALACION.md#22-programar-un-módulo-ws8858fls-con-el-mismo-kit). Comprobar antes que el identificador **no** termina en 2361.

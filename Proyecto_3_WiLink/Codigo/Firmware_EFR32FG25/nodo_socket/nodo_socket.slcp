@@ -733,10 +733,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: wisun_stack_library
-other_file:
-- path: readme_img0.png
-- path: readme_img1.png
-- path: readme_img2.png
 define:
 - name: DEBUG_EFM
 requires:

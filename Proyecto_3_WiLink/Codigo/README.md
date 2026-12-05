@@ -70,7 +70,7 @@ Todo lo demás (autenticación, direcciones IPv6, rutas) lo hace `wsbrd` en el P
 | `config/sl_cpc_security_config.h` | Seguridad de CPC (vinculación ECDH con el PC) |
 | `config/*.h` (resto) | Configuración de cada componente (relojes, FreeRTOS, potencia del radio, memoria…) con los valores de la plantilla |
 | `wisun_rcp_centro.pintool` / `.slps` | Asignación de pines y archivo de proyecto de Simplicity Studio |
-| `readme.md`, `doc/` | README original de la plantilla de Silicon Labs |
+| `readme.md` | Qué es este firmware, qué se cambió y cómo grabarlo |
 
 ### 3.2 `nodo_socket/` — el radio del punto y de los repetidores (SoC Socket)
 
@@ -104,8 +104,8 @@ Archivos `.s37` que se graban con Simplicity Commander sin tener que compilar ([
 |---|---|---|
 | `wisun_rcp_centro.s37` | Kit del centro (ID …2361) | Compilada de `centro_rcp_kit/` (4-dic-2026) |
 | `nodo_socket.s37` | Punto y repetidores | Compilada de `nodo_socket/` (4-dic-2026), consola de 256 caracteres |
-| `nodo_soc_socket_uart.s37` | Punto y repetidores | Versión anterior (20-nov-2026), consola de 128 caracteres |
-| `centro_rcp_hat.s37` | HAT de la Raspberry Pi 5 | *Histórico* (arquitectura V1, ya no se usa) |
+| `nodo_soc_socket_uart.s37` | — | *Histórico* (20-nov-2026), consola de 128 caracteres. Ya no está grabada en ningún radio |
+| `centro_rcp_hat.s37` | — | *Histórico* (arquitectura V1 con la HAT de la Raspberry Pi 5, ya no se usa) |
 | `SHA256SUMS` | — | Huellas para comprobar que la imagen no cambió: `sha256sum -c SHA256SUMS` |
 
 ---
@@ -141,10 +141,10 @@ Programa en **Python 3, solo con la biblioteca estándar** (no hay que instalar 
 | `ver.py` | Muestra en la terminal lo guardado (emergencias activas, a salvo, faltantes, mensajes) | Consulta rápida sin navegador |
 | `probar.py` | **Simula un punto de acceso**: envía mensajes de prueba (válidos, duplicados, con errores) al centro y muestra la respuesta | Probar el centro **sin radios** (pruebas UT-SW de la matriz) |
 
-**Uso:**
+**Uso** (sin `sudo`: los puertos 1234 y 8080 no lo necesitan, y con `sudo` la base quedaría a nombre del administrador):
 ```bash
-sudo python3 centro.py               # UDP 1234 + panel en http://localhost:8080
-sudo python3 centro.py --pin 4321    # el panel pide un PIN
+python3 centro.py                    # UDP 1234 + panel en http://localhost:8080
+python3 centro.py --pin 4321         # el panel pide un PIN
 python3 probar.py                    # prueba local, sin radios
 python3 ver.py [--todos]
 ```

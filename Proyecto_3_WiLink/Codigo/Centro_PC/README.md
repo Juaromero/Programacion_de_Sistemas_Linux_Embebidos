@@ -15,9 +15,11 @@ Python 3, solo biblioteca estándar (sin `pip install`). Necesita `cpcd` y `wsbr
 
 ## Uso
 
+Sin `sudo`: los puertos 1234 y 8080 no lo necesitan, y con `sudo` la base quedaría a nombre del administrador.
+
 ```bash
-sudo python3 centro.py                 # UDP 1234 + panel en http://localhost:8080
-sudo python3 centro.py --pin 4321      # el panel pide un PIN
+python3 centro.py                      # UDP 1234 + panel en http://localhost:8080
+python3 centro.py --pin 4321           # el panel pide un PIN
 python3 centro.py --db otra.db --udp 1234 --web 8080
 python3 probar.py                      # prueba local, sin radios
 python3 ver.py [--todos]

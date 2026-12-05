@@ -54,7 +54,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
 - **La red se ve desde Linux como una red IPv6 más** (`tun0`, prefijo `fd12:3456::/64`). Cualquier programa habla con los nodos por su IPv6.
 - **Multisalto:** un nodo puede llegar al centro a través de otro, y la red se reorganiza sola si un repetidor se apaga.
 - **Centro de recepción:** receptor UDP (puerto 1234) + SQLite con campos alineados a **CAP 1.2**, radicados `CR-NNNN`, prioridades, detección de duplicados y de turnos faltantes, y confirmación `OK|LANUBIA|turno|CR-NNNN` al punto.
-- **Panel web de Bomberos:** contadores, pestañas (emergencias, personas a salvo, estado de la red, historial, mensajes libres), estados de atención (nuevo → verificado → en camino → en sitio → atendido), alertas sonoras y visuales, y una lista de radios en línea comprobada con ping.
+- **Panel web de Bomberos:** emergencias *sin ver* ordenadas por prioridad, con el tiempo de espera de cada una (ámbar a los 2 min y rojo a los 5 min) y un botón **"Visto"** que las pasa a *ya vistas*; personas a salvo con buscador; radios en la red comprobados con ping; otros mensajes de radio; alerta sonora con los reportes nuevos. Se actualiza en vivo y funciona sin internet.
 
 ## Entregables
 
