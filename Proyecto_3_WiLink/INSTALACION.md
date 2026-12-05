@@ -120,10 +120,23 @@ Copiar el contenido de [`Codigo/Centro_PC/`](Codigo/Centro_PC/) en una carpeta d
 
 ## 4. Punto de acceso (Raspberry Pi 4)
 
-- `dtoverlay=uart3` en `/boot/firmware/config.txt` → `/dev/ttyAMA3`.
-- Portal cautivo `EMERGENCIA-LA-ENEA` (192.168.4.1) y cola de reportes. *Pendiente:* subirlos a [`Codigo/Punto_Acceso_RPi4/`](Codigo/Punto_Acceso_RPi4/).
+Punto **GT01 «LaNubia»**. *Pendiente:* subir su código a [`Codigo/Punto_Acceso_RPi4/`](Codigo/Punto_Acceso_RPi4/).
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| UART3 | `dtoverlay=uart3` en `/boot/firmware/config.txt` → `/dev/ttyAMA3` | Enlace con el radio d0de |
+| Wi-Fi `RED-EMERGENCIA-GT01` | `hostapd` en `wlan0` (red 192.168.50.0/24) | Red abierta para los celulares |
+| Portal web | `/var/www/gt/` (`app.js`, `sw.js`) | Formulario del ciudadano; funciona sin internet |
+| `gt-backend` | `/opt/gt/app/main.py` | API del portal (`POST /api/reports`, `/api/stats`) y panel de la Pi |
+| `gt-mesh` | `/opt/gt/app/mesh.py` | Toma los reportes de la cola, se los dicta al radio y espera el `OK` del centro (Documento 3, sección 6.2) |
+| Base de datos | `/opt/gt/data/gt.db` | Cola y estado de los reportes (`payload`, `remote_id`, `confirmed_at`) |
+| Configuración | `/etc/gt/gt.env` | Por ejemplo `GT_MESH_ACK_WAIT=40` |
+| Herramientas | `/opt/gt/tools/mesh-selftest.sh`, `mesh_sim.py` | Autoprueba aislada con simulador del radio y del centro |
+
 - El punto **no** lleva `wsbrd` ni `cpcd`: su radio funciona solo (SoC Socket).
-- El punto envía los reportes a la IPv6 del centro: `fd12:3456::b635:22ff:fe98:2361`, puerto 1234.
+- El punto envía los reportes a la IPv6 del centro (`CENTER_IP`): `fd12:3456::b635:22ff:fe98:2361`, puerto 1234.
+- Para usar la consola del radio a mano hay que detener antes `gt-mesh` (`sudo systemctl stop gt-mesh`), porque ocupa la UART.
+- La Pi no tiene RTC ni internet: al encenderla, su hora puede estar mal. Ponerla en hora con `sudo date -s "…"`, o darle NTP desde el PC del centro.
 
 ---
 
@@ -156,7 +169,7 @@ Copiar el contenido de [`Codigo/Centro_PC/`](Codigo/Centro_PC/) en una carpeta d
 6. Revisar los radios: `sudo python3 wisun_nodos.py`.
 7. **Terminal 3:** `cd ~/centro && sudo python3 centro.py`.
 8. En el navegador: `http://<ip-del-PC>:8080` → "en línea" → activar el sonido.
-9. Probar con un reporte desde el portal `EMERGENCIA-LA-ENEA`.
+9. Probar con un reporte desde el portal `RED-EMERGENCIA-GT01`.
 
 ### 6.2 Panel de Bomberos
 

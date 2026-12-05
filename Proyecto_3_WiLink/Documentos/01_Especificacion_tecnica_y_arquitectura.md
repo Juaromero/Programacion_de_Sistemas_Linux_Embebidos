@@ -235,13 +235,13 @@ sequenceDiagram
     participant B as Panel de Bomberos
     U->>P: Formulario (T, C, S, nombre, referencia, detalle)
     P->>P: Guarda en la cola (PENDIENTE)
-    P->>N: wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 ENEA|20|T1|C2|S1|...
+    P->>N: wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 LANUBIA|20|T1|C0|Bloque_Y|Sin_nombre||...
     N-->>R: Datagrama UDP por la malla
     R-->>C: (multisalto RPL, a través del kit RCP)
     C->>C: Validar, radicar CR-0012, priorizar, guardar
-    C-->>N: OK|ENEA|20|CR-0012
+    C-->>N: OK|LANUBIA|20|CR-0012
     P->>N: wisun socket_read <id>
-    N->>P: OK|ENEA|20|CR-0012
+    N->>P: OK|LANUBIA|20|CR-0012
     P->>P: Marca CONFIRMADO y deja de reenviar
     C->>B: El panel se actualiza (cada 5 s) con alerta sonora si es crítico
 ```

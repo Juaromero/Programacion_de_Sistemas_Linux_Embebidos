@@ -9,4 +9,4 @@
 | `Circuito_punto.png` | Raspberry Pi 4 + módulo WS8858FLS (UART3) |
 | `Montaje_*.jpg` | Fotografías del montaje, de los repetidores y de la carcasa |
 | `Panel_bomberos.png` | Captura del panel de Bomberos |
-| `Portal_punto.png` | Captura del portal `EMERGENCIA-LA-ENEA` |
+| `Portal_punto.png` | Captura del portal `RED-EMERGENCIA-GT01` |

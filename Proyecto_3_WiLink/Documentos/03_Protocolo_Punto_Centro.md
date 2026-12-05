@@ -5,13 +5,14 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 
 ## 1. Alcance
 
-Este documento define cómo se comunican la Raspberry Pi 4 del punto de encuentro y su radio, y el formato de los reportes que viajan por UDP hasta el centro de recepción y de las respuestas del centro.
+Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT01 «LaNubia»**) le dicta los reportes a su radio, el formato de los reportes que viajan por UDP hasta el centro de mando, las respuestas del centro y la política de reintentos. Corresponde a la versión del 4-dic-2026 (centro V2), verificada de extremo a extremo con 7 reportes ([Documento 2, sección 5.4](02_Matriz_verificacion_y_plan_de_pruebas.md#54-v2-punto-gt01-lanubia--centro-4-de-diciembre-de-2026)).
 
 ## 2. Capa física y de enlace
 
 | Tramo | Medio | Parámetros |
 |---|---|---|
-| Pi 4 ↔ radio del punto | UART3 (`/dev/ttyAMA3`) | 115200 baudios, 8N1, sin control de flujo, comandos de texto terminados en `\r\n` |
+| Celular ↔ Pi 4 | Wi-Fi `RED-EMERGENCIA-GT01` (abierta, red 192.168.50.0/24) | Portal web; `POST /api/reports` |
+| Pi 4 ↔ radio del punto (d0de) | UART3 (`/dev/ttyAMA3`) | 115200 baudios, 8N1, sin control de flujo, comandos de texto terminados en `\r\n` |
 | Radio ↔ radio | Wi-SUN FAN 1.1 | 902–928 MHz, FSK a 50 kbps, salto de frecuencia, AES, 6LoWPAN / IPv6 / RPL |
 | Radio del centro (kit) ↔ PC | USB → VCOM del J-Link (`/dev/serial/by-id/…`) | UART a 921600 baudios con RTS/CTS, protocolo CPC cifrado (ECDH) |
 | Transporte | UDP sobre IPv6 | Destino `fd12:3456::b635:22ff:fe98:2361` (centro, ID …2361), puerto **1234** |
@@ -21,36 +22,65 @@ Este documento define cómo se comunican la Raspberry Pi 4 del punto de encuentr
 | Comando | Qué hace |
 |---|---|
 | `wisun get wisun` | Estado. Debe decir `join_state = Operational (5)` |
-| `wisun udp_client` | Abre un socket UDP y muestra su número (ej.: `11`) |
+| `wisun udp_client` | Abre un socket UDP; el radio responde `[Socket created: N]` |
 | `wisun socket_write <id> <ipv6> <puerto> <texto>` | Envía un datagrama (sin espacios: se usa `_`) |
-| `wisun socket_read <id>` | Lee la respuesta (ej.: `OK\|ENEA\|20\|CR-0012`) |
+| `wisun socket_read <id>` | Lee la respuesta (ej.: `OK\|LANUBIA\|7\|CR-0007`) |
 | `wisun ping <ipv6>` | Ping desde el radio |
-| `wisun disconnect`, `wisun join_fan11`, `wisun reset`, `wisun save` | Control de la conexión |
+| `wisun disconnect` / `wisun join_fan11` | Sale de la red y vuelve a unirse (así se "reinicia" el enlace) |
+| `wisun mac_deny <mac>` | Ignora a un vecino (solo para pruebas; **sin** `wisun save`) |
 
-**Límite:** la consola acepta **127 caracteres por comando**. `wisun socket_write <id> <ipv6> 1234 ` ocupa unos 58, así que **quedan unos 68 caracteres para el mensaje**. Lo que sobra se corta.
+> ⚠️ **`wisun reset` borra la configuración del radio.** No usarlo para reiniciar el enlace.
 
-## 4. Formatos de reporte
+**Límite:** la consola acepta **127 caracteres por comando** (`SL_CLI_INPUT_BUFFER_SIZE = 128`). `wisun socket_write <id> <ipv6> 1234 ` ocupa unos 58, así que **quedan unos 68 caracteres para el mensaje**. Lo que sobra se corta. *Pendiente: el programa del punto pone un tope de 180 bytes al mensaje, mayor que lo que la consola admite; hay que comprobar qué pasa con un reporte largo (RB-03).*
+
+## 4. Formato de los reportes
+
+### 4.1 Formato completo (el que usa el punto)
+
+```
+PUNTO|turno|Tn|Cn|sector|nombre|referencia|detalle
+```
+
+Ejemplo real (NUBIA-000007, enviado desde un celular):
+
+```
+LANUBIA|7|T2|C0|Bloque_Y|Sin_nombre||Me_estan_robando
+```
+
+| Campo | Contenido | Reglas del punto |
+|---|---|---|
+| `PUNTO` | Nombre del punto | `LANUBIA`. Debe ser el mismo en todos los formatos |
+| `turno` | Número consecutivo del reporte en el punto | El texto completo se guarda (`payload`) y se reenvía idéntico |
+| `Tn` | Situación (tabla 4.3) | Tipo del portal → situación: S→T1, R→T2, F→T3, I→T4; O, B o desconocido → T6 |
+| `Cn` | Cantidad de personas | Hoy siempre `C0` (sin especificar) |
+| `sector` | Texto libre | Máximo 60 caracteres; si falta, `Sin_sector` |
+| `nombre` | Texto libre | Máximo 35 caracteres; si falta, `Sin_nombre` |
+| `referencia` | Texto libre | Puede ir vacío |
+| `detalle` | Texto libre | — |
+
+Reglas de texto: solo ASCII, sin `|`, `;`, `"` ni caracteres de control, y espacios convertidos en `_`. Tope total de 180 bytes. El centro convierte `_` en espacio.
+
+### 4.2 Otros formatos que acepta el centro
 
 | Formato | Estructura | Ejemplo |
 |---|---|---|
-| **Completo** | `PUNTO\|turno\|Tn\|Cn\|Sn\|nombre\|referencia\|detalle` | `ENEA\|20\|T1\|C2\|S1\|Carlos_Gomez\|Frente_a_la_iglesia\|Persona_herida` |
-| **Corto** | `tipo;punto;turno;sector;detalle` | `S;LaNubia;20;ENA;Prueba_Unica` |
+| Corto | `tipo;punto;turno;sector;detalle` | `S;LaNubia;20;ENA;Prueba_Unica` |
 | Texto libre | Cualquier otro | `Hola_centro` → se guarda en "mensajes libres" sin respuesta |
 
-El centro convierte `_` en espacio.
+### 4.3 Códigos
 
-### 4.1 Códigos del formulario
+| Situación | Tipo en el centro | Cantidad |
+|---|---|---|
+| T1 Personas heridas / atención médica | S (Salud) | C0: sin especificar |
+| T2 Personas atrapadas / rescate | R (Rescate) | C1: 1 persona |
+| T3 Incendio / fuga de gas | F (Incendio) | C2: 2 a 5 |
+| T4 Daño estructural / vía cerrada | I (Infraestructura) | C3: 6 a 15 |
+| T5 Persona extraviada / búsqueda | R (Rescate) | C4: más de 15 |
+| T6 Agua / albergue / ayuda | O (Otro) | |
 
-| Situación | Tipo en el centro | Cantidad | Sector (La Enea) |
-|---|---|---|---|
-| T1 Personas heridas / atención médica | S (Salud) | C1: 1 persona | S1 Aquí mismo, en el Parque de La Enea |
-| T2 Personas atrapadas / rescate | R (Rescate) | C2: 2 a 5 | S2 Alrededores del parque / zona comercial |
-| T3 Incendio / fuga de gas | F (Incendio) | C3: 6 a 15 | S3 Sector residencial / vereda La Enea |
-| T4 Daño estructural / vía cerrada | I (Infraestructura) | C4: más de 15 | S4 Vía principal / acceso Lusitania o Aeropuerto |
-| T5 Persona extraviada / búsqueda | R (Rescate) | | S5 Otro sector cercano |
-| T6 Agua / albergue / ayuda | O (Otro) | | |
+> El punto ya **no** usa T5: el portal no tiene ese tipo y en el centro la letra `B` significa "a salvo", así que se quitó la conversión B→T5.
 
-### 4.2 Prioridad
+### 4.4 Prioridad en el centro
 
 | Prioridad | Tipos |
 |---|---|
@@ -65,16 +95,31 @@ C3 y C4 (6 o más personas) suben un nivel.
 
 Se envían a la misma IP y al mismo puerto de origen del reporte.
 
-| Caso | Respuesta |
-|---|---|
-| Reporte nuevo | `OK\|ENEA\|20\|CR-0012` |
-| Reenvío (duplicado) | `OK\|ENEA\|20\|CR-0012` (mismo radicado) |
-| Error | `ERR\|ENEA\|20\|motivo` |
-| Formato corto | `OK;LaNubia;20;CR-0012` |
+| Caso | Respuesta | Qué hace el punto |
+|---|---|---|
+| Reporte nuevo | `OK\|LANUBIA\|7\|CR-0007` | Pasa el reporte a `synced` y guarda el radicado |
+| Reenvío (duplicado) | `OK\|LANUBIA\|5\|CR-0004` (mismo radicado) | Igual |
+| Error | `ERR\|LANUBIA\|7\|motivo` | Lo pasa a `rechazado` y no lo reintenta |
+| Formato corto | `OK;LaNubia;20;CR-0012` | — |
+
+El punto reconoce las respuestas **solo al inicio de una línea**, para no confundirlas con el eco de su propio envío.
 
 ## 6. Confiabilidad
 
-- **Duplicado** = mismo punto + turno + contenido: se responde con el radicado original.
+### 6.1 En el centro
+
+- **Duplicado** = mismo punto + turno + contenido: se responde con el radicado original. Comprobado con NUBIA-000005, que llegó 2 veces y recibió el mismo CR-0004.
 - **Turno repetido con otro contenido** (por ejemplo, si el punto se reinició): se guarda como reporte nuevo con el aviso "turno repetido".
 - **Turnos faltantes:** si llega el 7 y luego el 9, el centro avisa "falta el 8".
-- **Lado del punto** (responsabilidad del equipo del punto): reenviar hasta recibir `OK`, con espera creciente; usar el mismo nombre de punto en los dos formatos; volver a abrir el socket si el radio se reinicia.
+
+### 6.2 En el punto (`mesh.py`)
+
+- **Un reporte en vuelo a la vez**, con **40 s** de espera por la respuesta (`GT_MESH_ACK_WAIT=40`). Antes eran 20 s, pero hubo respuestas que tardaron más por radio.
+- **Sin respuesta:** reintentos a 1, 2, 4, 8 y 10 minutos, para siempre. Se alternan los reportes nuevos con los reintentos.
+- **Reenvío idéntico:** el texto se reenvía igual (`payload`), así que el centro no duplica.
+- **Sockets:** cada socket propio se anota en `mesh-sockets.json`; al arrancar se cierran los que quedaron abiertos. El servidor UDP del radio nunca se cierra. Si el radio dice `invalid socket`, se abre otro.
+- **Mientras tanto:** el reporte queda guardado en la Pi y el portal muestra "Enviado… esperando confirmación".
+
+### 6.3 Comportamiento observado con un enlace débil
+
+Con el enlace directo punto → centro en **−93 dBm**, 7 de los 14 envíos del 4-dic necesitaron reintento, y una respuesta tardó más de 20 s. La política de reintentos recuperó todos los reportes. En el peor caso (NUBIA-000006), el reporte llegó al 4.º intento.

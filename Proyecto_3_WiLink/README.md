@@ -2,7 +2,7 @@
 
 ## De qué trata el proyecto
 
-**WiLink** es una red que sigue funcionando cuando las demás fallan. Después de un sismo o un apagón, sin energía, sin celular y sin internet, un ciudadano llega a un **punto de encuentro** (un parque, por ejemplo La Enea), se conecta al Wi-Fi `EMERGENCIA-LA-ENEA` y llena un formulario para pedir ayuda (heridos, personas atrapadas, incendio, daño estructural, persona extraviada, agua o albergue) o para avisar que está a salvo.
+**WiLink** es una red que sigue funcionando cuando las demás fallan. Después de un sismo o un apagón, sin energía, sin celular y sin internet, un ciudadano llega a un **punto de encuentro** (un parque o un campus; en las pruebas, el punto GT01 «LaNubia»), se conecta al Wi-Fi `RED-EMERGENCIA-GT01` y llena un formulario para pedir ayuda (heridos, personas atrapadas, incendio, daño estructural, persona extraviada, agua o albergue) o para avisar que está a salvo.
 
 El punto de encuentro es una **Raspberry Pi 4 Model B** con un módulo de radio **Wi-SUN WS8858FLS** (chip **Silicon Labs EFR32FG25**, 902–928 MHz) conectado por **UART**. La Pi 4 le dicta el reporte a su radio. El reporte viaja **de poste en poste** por una malla Wi-SUN, con módulos WS8858FLS que hacen de repetidores, hasta el **centro de mando** (Bomberos Manizales, Estación Fundadores).
 
@@ -18,7 +18,7 @@ El proyecto nació en el **Hackathon UNAL Manizales 2026** (equipo WILINK, verti
 
 ```mermaid
 flowchart LR
-    C["📱 Ciudadano"] -- "Wi-Fi<br/>EMERGENCIA-LA-ENEA" --> P4["Raspberry Pi 4<br/>portal + cola SQLite"]
+    C["📱 Ciudadano"] -- "Wi-Fi<br/>RED-EMERGENCIA-GT01" --> P4["Raspberry Pi 4<br/>portal + cola SQLite"]
     P4 -- "UART3 · 115200<br/>consola de texto" --> N1["WS8858FLS d0de<br/>SoC Socket (punto)"]
     N1 -. "Wi-SUN 915 MHz" .-> R["WS8858FLS d0df<br/>SoC Socket (repetidor)"]
     R -. "Wi-SUN 915 MHz" .-> K["Kit FG25-PK6011A<br/>BRD4002A + BRD4270B<br/>firmware RCP (2361)"]
@@ -53,7 +53,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
   - Centro: PC Linux ↔ EFR32FG25 (RCP) por **USB/UART a 921600 con RTS/CTS** y el protocolo **CPC** cifrado con **ECDH**.
 - **La red se ve desde Linux como una red IPv6 más** (`tun0`, prefijo `fd12:3456::/64`). Cualquier programa habla con los nodos por su IPv6.
 - **Multisalto:** un nodo puede llegar al centro a través de otro, y la red se reorganiza sola si un repetidor se apaga.
-- **Centro de recepción:** receptor UDP (puerto 1234) + SQLite con campos alineados a **CAP 1.2**, radicados `CR-NNNN`, prioridades, detección de duplicados y de turnos faltantes, y confirmación `OK|ENEA|turno|CR-NNNN` al punto.
+- **Centro de recepción:** receptor UDP (puerto 1234) + SQLite con campos alineados a **CAP 1.2**, radicados `CR-NNNN`, prioridades, detección de duplicados y de turnos faltantes, y confirmación `OK|LANUBIA|turno|CR-NNNN` al punto.
 - **Panel web de Bomberos:** contadores, pestañas (emergencias, personas a salvo, estado de la red, historial, mensajes libres), estados de atención (nuevo → verificado → en camino → en sitio → atendido), alertas sonoras y visuales, y una lista de radios en línea comprobada con ping.
 
 ## Entregables
@@ -106,8 +106,12 @@ Proyecto_3_WiLink/
 |---|---|
 | Border Router V2 (kit + PC): `cpcd` + `wsbrd` listos, `tun0` activa | Verificado (4-dic-2026) |
 | Ping del centro al repetidor d0df (V2) | 323–365 ms, 0 % de pérdida (4-dic-2026) |
-| Unión de nodos, UDP, reportes con radicado, multisalto, portal → centro → confirmación, panel | Verificado en V1 (Pi 5, 20 y 21-nov). **Por repetir en V2** |
-| Servicios `systemd` (arranque autónomo) | Pendiente |
+| **Celular → portal → Pi 4 → malla → centro → radicado → confirmación** (punto GT01 «LaNubia») | **Verificado en V2 (4-dic-2026): 7 de 7 reportes con radicado**, incluido uno desde un celular (CR-0007, ~72 s) |
+| Reintentos sin duplicados con un enlace débil (−93 dBm) | Verificado (4-dic-2026): 7 de 14 envíos reintentados, ningún duplicado |
+| Autoprueba del programa del punto (`mesh-selftest.sh`) | 26/26 OK (4-dic-2026) |
+| Multisalto por el repetidor d0df | Parcial: el punto siguió eligiendo el enlace directo con el centro (4-dic). Verificado en V1 (21-nov) |
+| Unión de nodos, UDP centro → nodo, panel (estados, red) | Verificado en V1 (Pi 5, 20 y 21-nov). **Por repetir en V2** |
+| Servicios `systemd` del centro (arranque autónomo) | Pendiente. En el punto ya existen `gt-backend` y `gt-mesh` (por verificar el arranque) |
 | Bring-up, factory reset, sensado, instrumentación soft, carcasa | Pendiente |
 | Alcance, potencia de transmisión, consumo | No medido (`medir_alcance.py` listo) |
 

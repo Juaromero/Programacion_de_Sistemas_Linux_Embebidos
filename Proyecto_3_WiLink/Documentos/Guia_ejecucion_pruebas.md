@@ -56,6 +56,13 @@ Evidencia:     IT-05_multisalto_antes.log, IT-05_multisalto_despues.log
    ```
 4. Tener un **cronómetro** (el del celular) para las pruebas de tiempo.
 5. Si van a grabar el video final, graben clips de las pruebas marcadas con 🎥.
+6. **Poner en hora la Raspberry Pi 4**, que no tiene RTC ni acceso a NTP y el 4-dic iba ~85 min atrasada. Sin esto, las horas de la Pi y del centro no se pueden comparar:
+   ```bash
+   sudo date -s "AAAA-MM-DD HH:MM:SS"    # con la hora del PC del centro; se pierde al apagar
+   ```
+   Mientras tanto, para medir tiempos de extremo a extremo usen el **cronómetro** o solo la hora del centro.
+
+> ⚠️ **En la consola del radio nunca usar `wisun reset`: borra la configuración.** Para reconectar el radio se usa `wisun disconnect` y luego `wisun join_fan11`.
 
 ---
 
@@ -92,10 +99,12 @@ Evidencia:     IT-05_multisalto_antes.log, IT-05_multisalto_despues.log
 **Objetivo:** comprobar que el nodo arranca y se une a la red.
 
 **Pasos:**
-1. Con el centro listo, abrir la consola del radio del punto **en la Raspberry Pi 4**. Primero hay que detener el programa del punto, porque ocupa la UART:
+1. Con el centro listo, abrir la consola del radio del punto **en la Raspberry Pi 4**. Primero hay que detener `gt-mesh`, porque ocupa la UART:
    ```bash
+   sudo systemctl stop gt-mesh
    picocom -b 115200 /dev/ttyAMA3 --logfile ~/evidencias/UT-RF-03_consola_d0de.log
    ```
+   Al terminar, salir de `picocom` y volver a arrancarlo: `sudo systemctl start gt-mesh`.
    (Para el repetidor, usar un adaptador USB-UART de 3,3 V en PA08/PA09.)
 2. Escribir `wisun get wisun` cada minuto hasta ver `join_state = Operational (5)`.
 3. Salir con `Ctrl+A` `Ctrl+X`.
@@ -161,10 +170,31 @@ ip -br addr show tun0 | tee ~/evidencias/UT-SBC-04_tun0.log
 ```bash
 { date; grep -n uart /boot/firmware/config.txt; ls -l /dev/ttyAMA3; } | tee ~/evidencias/UT-SBC-05_uart3.log
 ```
-Después, abrir la consola como en UT-RF-03 y ejecutar `wisun get wisun`.
+Después, con `gt-mesh` corriendo, ver en su registro cómo abre el socket y le dicta un reporte al radio:
+```bash
+journalctl -u gt-mesh --since "10 min ago" --no-pager | tee -a ~/evidencias/UT-SBC-05_uart3.log
+```
 
-**Guardar:** el log, el log de la consola y una **foto** del cableado Pi 4 ↔ módulo.
-**Aprobada si:** existe `/dev/ttyAMA3` y el radio responde a los comandos.
+**Guardar:** el log y una **foto** del cableado Pi 4 ↔ módulo.
+**Aprobada si:** existe `/dev/ttyAMA3` y en el registro aparecen `[Socket created: N]`, el `socket_write` y la respuesta del radio. *Aprobada el 4-dic.*
+
+### UT-PT-01 — Autoprueba del programa del punto
+
+**Objetivo:** probar `mesh.py` sin radio ni centro reales: la autoprueba usa su propia base, un backend en el puerto 18000, un registro en `/tmp` y un simulador (`mesh_sim.py`) que imita el firmware y el centro V2.
+
+**Pasos (en la Raspberry Pi 4):**
+```bash
+sudo /opt/gt/tools/mesh-selftest.sh 2>&1 | tee ~/evidencias/UT-PT-01_selftest.log
+```
+
+**Guardar:** el log.
+**Aprobada si:** todas las comprobaciones salen OK. *El 4-dic dio 26/26.*
+
+### UT-PT-02 — El punto respeta un `ERR` del centro
+
+**Pasos:** enviar desde el portal un reporte que el centro rechace (por ejemplo, un campo inválido; definir cuál con el código de `formato.py`). Revisar el estado del reporte en el panel de la Pi y en el registro de `gt-mesh`.
+**Guardar:** el registro de `gt-mesh`, la línea del centro con el `ERR` y una captura del panel de la Pi.
+**Aprobada si:** el reporte queda `rechazado`, con el motivo, y la Pi no lo reintenta.
 
 ---
 
@@ -194,7 +224,7 @@ ping -c 100 fd12:3456::4e97:a1ff:fe68:d0df | tee ~/evidencias/IT-02_ping_d0df.lo
 ping -c 100 fd12:3456::4e97:a1ff:fe68:d0de | tee ~/evidencias/IT-02_ping_d0de.log
 ```
 **Guardar:** los logs; la última línea trae el % de pérdida y la latencia mínima, promedio y máxima.
-**Aprobada si:** la pérdida es menor del 5 %. Anoten los valores, porque se usan en ME-02. Referencia del 4-dic: d0df respondió en 323–365 ms con 0 % de pérdida.
+**Aprobada si:** la pérdida es menor del 5 %. Anoten los valores, porque se usan en ME-02. Referencia del 4-dic: d0df respondió en 323–365 ms con 0 % de pérdida; el punto d0de, a −91/−96 dBm, en ~2,3 s (entre 0,1 y 5,7 s). Con latencias así, usen `ping -W 10` para que no cuente como perdido un paquete que solo llegó tarde.
 
 ### IT-03 — UDP centro → nodo (eco)
 
@@ -212,13 +242,16 @@ ping -c 100 fd12:3456::4e97:a1ff:fe68:d0de | tee ~/evidencias/IT-02_ping_d0de.lo
 
 **Pasos:**
 1. Terminal 3 del PC: `cd ~/centro && sudo python3 centro.py 2>&1 | tee ~/evidencias/IT-04_centro.log`.
-2. En la consola del radio del punto (`picocom` en la Pi 4, como en UT-RF-03):
+2. En la consola del radio del punto (`picocom` en la Pi 4, con `gt-mesh` detenido, como en UT-RF-03):
    ```
    wisun udp_client
-   wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 ENEA|90|T1|C1|S1|Prueba|Parque|Prueba_IT04
+   wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 LANUBIA|900|T1|C0|Prueba|Sin_nombre||Prueba_IT04
    wisun socket_read <id>
    ```
-3. Debe volver `OK|ENEA|90|CR-NNNN`.
+   Usar un turno alto (900 o más) para no chocar con los turnos reales del punto. Si `socket_read` no trae nada, repetirlo durante 40 s: con el enlace débil la respuesta puede tardar.
+3. Debe volver `OK|LANUBIA|900|CR-NNNN`.
+
+*El 4-dic la prueba manual dio `OK|LANUBIA|900|CR-0011`, y los 7 reportes de `gt-mesh` recibieron radicado.*
 
 **Guardar:** el log de la consola del nodo y `IT-04_centro.log`.
 **Aprobada si:** el centro asigna un radicado y el nodo recibe el `OK`.
@@ -227,15 +260,20 @@ ping -c 100 fd12:3456::4e97:a1ff:fe68:d0de | tee ~/evidencias/IT-02_ping_d0de.lo
 
 **Objetivo:** demostrar que el punto llega al centro a través del repetidor y que la red se reorganiza sola.
 
+**Lo que pasó el 4-dic:** con d0df más cerca del punto (−67/−73 dBm desde el centro) y el radio del punto reconectado, el punto **siguió escogiendo al centro como padre**: para RPL el enlace directo, aunque débil (−93 dBm), sale más barato que dos saltos. Mover solo el repetidor no basta.
+
 **Pasos:**
-1. Ubicar el punto (d0de) donde **no** alcance al centro directamente pero sí al repetidor d0df (lejos, o detrás de paredes). Otra opción para la demostración es usar `wisun mac_deny` en el radio del punto con la MAC del centro.
+1. Obligar al punto a ir por d0df. En orden de preferencia:
+   - Ubicar el punto (d0de) donde **no** alcance al centro, pero sí a d0df (más lejos, detrás de paredes).
+   - O, en la consola del radio del punto (`gt-mesh` detenido): `wisun mac_deny <MAC-del-centro>`, **sin `wisun save`**, y luego `wisun disconnect` + `wisun join_fan11`. El punto queda sin red unos 2 minutos mientras se une otra vez.
+   - El firmware del radio no muestra vecinos: para saber qué padre tomó, mirar `ip_address_primary_parent` en `wisun get wisun` o la ruta en `wisun_nodos.py`.
 2. Esperar a que se una y registrar la ruta:
    ```bash
    sudo python3 wisun_nodos.py | tee ~/evidencias/IT-05_antes.log
    ping -c 20 fd12:3456::4e97:a1ff:fe68:d0de | tee -a ~/evidencias/IT-05_antes.log
    ```
    Debe decir "vía d0df, 2 saltos".
-3. **Mover el punto al alcance del centro** (o quitar el `mac_deny`) y **apagar el repetidor**. Arrancar el cronómetro.
+3. **Mover el punto al alcance del centro** (o quitar el `mac_deny` con `wisun mac_allow` y reconectar) y **apagar el repetidor**. Arrancar el cronómetro.
 4. Repetir el ping cada 30 s hasta que vuelva a responder. Detener el cronómetro.
 5. Registrar la nueva ruta: `sudo python3 wisun_nodos.py | tee ~/evidencias/IT-05_despues.log`.
 
@@ -253,6 +291,27 @@ ping -c 100 fd12:3456::4e97:a1ff:fe68:d0de | tee ~/evidencias/IT-02_ping_d0de.lo
 
 **Guardar:** el log, los registros de cpcd y wsbrd y el tiempo hasta que los nodos vuelven.
 **Aprobada si:** los nodos vuelven a unirse sin tocar los radios.
+
+### IT-12 — Reintentos con un enlace débil
+
+**Objetivo:** demostrar que ningún reporte se pierde ni se duplica aunque se pierdan datagramas.
+
+**Pasos:**
+1. Con el punto en su enlace normal (o más lejos, para empeorarlo), enviar 5 o más reportes desde el portal.
+2. Esperar a que todos queden `synced` en la Pi (puede tardar varios minutos: espera de 40 s y reintentos a 1, 2, 4, 8 y 10 min).
+3. Contrastar, reporte por reporte, los **intentos** de la Pi (registro de `gt-mesh` o su base) con las **recepciones** del centro (columna `recepciones` de su base, o `ver.py`).
+
+**Guardar:** el registro de `gt-mesh`, la salida de `ver.py` y una tabla `IT-12_reintentos.csv` con `reporte, radicado, intentos_pi, recepciones_centro`, como la de la sección 5.4 del Documento 2.
+**Aprobada si:** todos los reportes tienen radicado y ninguno aparece dos veces en el centro. *Aprobada el 4-dic: 7/7, con 7 de 14 envíos reintentados y NUBIA-000005 recibido 2 veces con el mismo CR-0004.*
+
+### IT-13 — Arranque autónomo del punto
+
+**Pasos:** apagar y encender la Raspberry Pi 4. Cronometrar hasta que el portal responda desde un celular.
+```bash
+{ date; systemctl status gt-backend gt-mesh --no-pager; journalctl -b -u gt-backend -u gt-mesh --no-pager | head -100; } | tee ~/evidencias/IT-13_arranque_punto.log
+```
+**Guardar:** el log y el tiempo de arranque.
+**Aprobada si:** los dos servicios arrancan solos y el siguiente reporte llega al centro.
 
 ---
 
@@ -309,12 +368,12 @@ Es la prueba más importante del video.
 
 **Pasos:**
 1. Red completa encendida (centro, repetidor y punto) y `centro.py` corriendo con log.
-2. Un celular se conecta a `EMERGENCIA-LA-ENEA` y llena un reporte (por ejemplo T2, C2, S1).
+2. Un celular se conecta al Wi-Fi `RED-EMERGENCIA-GT01` (abierto) y llena un reporte en el portal.
 3. El PC del centro (u otro equipo de su red local) tiene abierto `http://<ip-del-PC>:8080` con el sonido activado.
-4. Cronometrar desde que se pulsa "Enviar" hasta que el reporte aparece en el panel y desde ese momento hasta que el portal dice **CONFIRMADO**.
+4. Cronometrar desde que se pulsa "Enviar" hasta que el reporte aparece en el panel del centro, y desde ese momento hasta que en la Pi queda `synced` y el portal deja de mostrar "Enviado… esperando confirmación".
 
-**Guardar:** capturas del portal (PENDIENTE y luego CONFIRMADO), captura del panel con el radicado, el log de `centro.py` y los dos tiempos.
-**Aprobada si:** el reporte llega con radicado y el portal pasa a CONFIRMADO.
+**Guardar:** capturas del portal (esperando y confirmado), captura del panel con el radicado, el log de `centro.py`, el registro de `gt-mesh` y los dos tiempos.
+**Aprobada si:** el reporte llega con radicado y queda confirmado en la Pi. *Aprobada el 4-dic: NUBIA-000007 → CR-0007, confirmado en ~72 s.*
 
 ### IT-07 — Estados de atención
 
@@ -474,7 +533,7 @@ Terminarlo con `Ctrl+C`. Bajo valgrind el programa va más lento; si el radio pi
 | RB-01 | Con 3 reportes en PENDIENTE en el punto, detener el centro (o desconectar el kit); esperar 2 min y volver a arrancarlo | Log de `centro.py` y `ver.py` después | Llegan los 3, sin duplicados |
 | RB-02 | Desconectar y reconectar la alimentación del radio del punto; enviar un reporte | Log del programa del punto | El punto vuelve a abrir el socket y el reporte llega |
 | RB-03 | Enviar un reporte con un detalle de 120 caracteres | Log del centro y captura del panel | Se corta, pero el centro no falla |
-| RB-04 | Enviar mensajes mal formados (`ENEA\|abc`, vacío, binario) | Log del centro | Responde `ERR` o los guarda como mensajes libres, sin caerse |
+| RB-04 | Enviar mensajes mal formados (`LANUBIA\|abc`, vacío, binario) | Log del centro | Responde `ERR` o los guarda como mensajes libres, sin caerse |
 | RB-05 | Ráfaga de 20 reportes en 1 minuto | Log del centro y `ver.py` | Llegan los 20, sin avisos falsos de turnos faltantes |
 | RB-06 | 1 hora con un reporte por minuto (script en el punto) | Log del centro, `IS-01` al principio y al final | 60 de 60 y memoria estable |
 
