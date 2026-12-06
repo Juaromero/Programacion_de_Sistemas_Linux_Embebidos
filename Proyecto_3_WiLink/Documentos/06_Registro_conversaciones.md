@@ -32,7 +32,11 @@ Herramienta: Claude Code. Los mensajes del usuario se transcriben **literalmente
 | 25-nov-2026 | Informe IEEE para el Gateway IoT |
 | 1-dic-2026 | Estructura de este repositorio |
 | 4-dic-2026 | Plan de pruebas y cambio a la arquitectura V2 (kit FG25-PK6011A + PC) |
+| 4-dic-2026 | Punto de acceso ↔ centro: contrato del Documento 3 y adaptación de `mesh.py` en la Pi |
 | 5-dic-2026 | Partes de Fritzing, revisión del repositorio, subida de los códigos y README de `Codigo/` |
+| 5-dic-2026 | Puesta a punto del punto de acceso para campo (tareas 1 a 6) y código T7 «Seguridad / Policía» |
+| 5-dic-2026 | Matriz de verificación (investigación NASA/INCOSE), requisitos y pruebas unitarias automáticas |
+| 6-dic-2026 | Revisión de los documentos, reestructuración del Documento 2 y corrección de inconsistencias |
 
 > **Pendiente:** incorporar las transcripciones de cada sesión con la plantilla anterior.
 

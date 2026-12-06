@@ -3,6 +3,10 @@
 Copia del 2026-12-05 (después de las tareas 1–6 y T7). La carpeta `raiz/` replica las rutas
 reales de la Pi: `raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`, y así con todo.
 
+**Pendiente:** la API deja leer el sector y la descripción de los reportes sin iniciar sesión
+(defecto 37 del Documento 2; hallazgos 8 a 10 de `docs/estado-gt-wilink-2026-12-05.md`).
+Plan: `docs/tarea-pi-privacidad-panel-2026-12-05.md`, sin confirmar si ya se aplicó en la Pi.
+
 ## Qué hay
 
 | Ruta en la Pi | Qué es |
@@ -40,6 +44,15 @@ reales de la Pi: `raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`, y así c
 | `nginx` | enabled | Portal en `:80` |
 | `hostapd`, `gt-netup`, `gt-dnsmasq` | disabled | Los levanta `gt-ap-boot` en orden |
 
+## Pruebas
+
+| Carpeta | Qué es | Cómo se corre |
+|---|---|---|
+| `tests/` | 59 pruebas unitarias (tabla de situaciones, `mesh.py`, API del portal y contrato con el centro), con base temporal y sin radio | `python3 -m unittest discover -s tests`. Las 20 de `test_main.py` necesitan FastAPI y httpx; sin ellas se saltan |
+| `pruebas/probar_organismos.py` | Aislamiento por organismo y privacidad de la API (24 comprobaciones). **Solo contra un backend aislado** con base temporal: crea reportes | `GT_PRUEBA_URL=http://127.0.0.1:18000 GT_PRUEBA_CLAVES=/tmp/claves-prueba.json python3 pruebas/probar_organismos.py` |
+
+`tests/apoyo.py` busca el código del centro en `../../Centro_PC` (cambiable con `WILINK_CENTRO_DIR`).
+
 ## No incluido (a propósito)
 
 - `/opt/gt/venv`: se recrea con `python3 -m venv /opt/gt/venv` y `pip install -r requirements.txt`.
@@ -64,11 +77,12 @@ reales de la Pi: `raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`, y así c
 
 | Archivo | Qué es |
 |---|---|
-| `MANUAL-wilink-corregido.md` | Manual de la Pi revisado contra el centro (sin contraseñas). **Usar este.** |
+| `MANUAL-wilink-corregido.md` | Manual de la Pi revisado contra el centro (sin contraseñas) y actualizado con las tareas del 5-dic. **Usar este.** |
 | `arquitectura-accespoint.md` | Contrato Pi ↔ centro (formato, `T1`–`T7`, respuestas `OK`/`ERR`) y tareas 1–8 del 2026-12-04 |
 | `arquitectura-accespoint.diagnostico-original.md` | Diagnóstico inicial de la Pi |
-| `RESUMEN-centro-v2-20261204.md` | Resumen de la integración con el centro v2, corregido con los datos del centro |
+| `RESUMEN-centro-v2-20261204.md` | Resumen de la integración con el centro v2, **corregido con los datos del centro** (usar este). `raiz/opt/gt/RESUMEN-centro-v2-20261204.md` es el original que quedó en la Pi |
 | `estado-gt-wilink-2026-12-05.md` | Estado de la Pi al cierre del 5-dic: servicios, historial y hallazgos de la revisión de código con su estado |
 | `tareas-pi-2026-12-05.md` | Plan de puesta a punto para campo (tareas 1–6) |
 | `tarea-pi-T7-2026-12-05.md` | Código `T7` "Seguridad / Policía" |
+| `tarea-pi-privacidad-panel-2026-12-05.md` | Plan para cerrar las fugas de privacidad de la API y para que el panel de organismos avise solo. Sin confirmar si ya se aplicó |
 

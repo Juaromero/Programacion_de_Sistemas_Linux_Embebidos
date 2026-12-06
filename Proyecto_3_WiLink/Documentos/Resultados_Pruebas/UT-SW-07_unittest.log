@@ -1,0 +1,65 @@
+UT-SW-07 — pruebas automáticas del centro
+Fecha: 2026-12-06 10:55:02 -0500 · PC del centro · Python 3.12.3 · repositorio commit b3e998e
+
+test_a_salvo_va_a_su_propia_tabla (test_almacen.Duplicados.test_a_salvo_va_a_su_propia_tabla) ... ok
+test_guarda_los_campos_del_formato_del_punto (test_almacen.Duplicados.test_guarda_los_campos_del_formato_del_punto) ... ok
+test_mismo_turno_con_otro_contenido_es_reporte_nuevo_con_aviso (test_almacen.Duplicados.test_mismo_turno_con_otro_contenido_es_reporte_nuevo_con_aviso) ... ok
+test_mismo_turno_de_otro_punto_no_es_duplicado (test_almacen.Duplicados.test_mismo_turno_de_otro_punto_no_es_duplicado) ... ok
+test_reenvio_identico_devuelve_el_mismo_radicado (test_almacen.Duplicados.test_reenvio_identico_devuelve_el_mismo_radicado) ... ok
+test_reporte_nuevo_recibe_radicado_1 (test_almacen.Duplicados.test_reporte_nuevo_recibe_radicado_1) ... ok
+test_estado_desconocido (test_almacen.Estados.test_estado_desconocido) ... ok
+test_la_primera_nota_no_empieza_con_salto_de_linea (test_almacen.Estados.test_la_primera_nota_no_empieza_con_salto_de_linea)
+DEFECTO 32 (abierto): TRIM() de SQLite solo quita espacios, así que la primera nota ... expected failure
+test_nuevo_a_visto_con_historial (test_almacen.Estados.test_nuevo_a_visto_con_historial) ... ok
+test_reporte_inexistente_no_deja_historial (test_almacen.Estados.test_reporte_inexistente_no_deja_historial) ... ok
+test_detecta_el_turno_que_falta (test_almacen.Huecos.test_detecta_el_turno_que_falta) ... ok
+test_los_puntos_se_cuentan_por_separado (test_almacen.Huecos.test_los_puntos_se_cuentan_por_separado) ... ok
+test_sin_huecos (test_almacen.Huecos.test_sin_huecos) ... ok
+test_guarda_texto_y_motivo (test_almacen.MensajesLibres.test_guarda_texto_y_motivo) ... ok
+test_los_reportes_sobreviven_a_reabrir_la_base (test_almacen.Persistencia.test_los_reportes_sobreviven_a_reabrir_la_base) ... ok
+test_es_prueba (test_centro.ReportesDePrueba.test_es_prueba) ... ok
+test_prueba_no_genera_faltantes (test_centro.ReportesDePrueba.test_prueba_no_genera_faltantes) ... ok
+test_prueba_va_aparte (test_centro.ReportesDePrueba.test_prueba_va_aparte) ... ok
+test_vistos_sin_pruebas (test_centro.ReportesDePrueba.test_vistos_sin_pruebas) ... ok
+test_cada_codigo_t_tiene_su_tipo (test_formato.FormatoBarras.test_cada_codigo_t_tiene_su_tipo) ... ok
+test_campos_largos_se_recortan (test_formato.FormatoBarras.test_campos_largos_se_recortan) ... ok
+test_detalle_con_barras_no_se_pierde (test_formato.FormatoBarras.test_detalle_con_barras_no_se_pierde) ... ok
+test_mensaje_real_del_punto_lanubia_t7 (test_formato.FormatoBarras.test_mensaje_real_del_punto_lanubia_t7)
+El mensaje que manda la Pi para Policía / "Robo en curso" (tarea T7). ... ok
+test_minusculas_en_codigos (test_formato.FormatoBarras.test_minusculas_en_codigos) ... ok
+test_referencia_y_detalle_son_opcionales (test_formato.FormatoBarras.test_referencia_y_detalle_son_opcionales) ... ok
+test_reporte_completo_de_un_punto_conocido (test_formato.FormatoBarras.test_reporte_completo_de_un_punto_conocido) ... ok
+test_a_salvo (test_formato.FormatoPuntoYComa.test_a_salvo) ... ok
+test_falta_ubicacion (test_formato.FormatoPuntoYComa.test_falta_ubicacion) ... ok
+test_numero_de_campos (test_formato.FormatoPuntoYComa.test_numero_de_campos) ... ok
+test_tipo_desconocido (test_formato.FormatoPuntoYComa.test_tipo_desconocido) ... ok
+test_valido (test_formato.FormatoPuntoYComa.test_valido) ... ok
+test_binario_no_revienta (test_formato.MensajesInvalidos.test_binario_no_revienta)
+Basura binaria: o es mensaje libre (None) o MensajeInvalido; nunca otra excepción. ... ok
+test_cantidad_desconocida (test_formato.MensajesInvalidos.test_cantidad_desconocida) ... ok
+test_falta_el_nombre (test_formato.MensajesInvalidos.test_falta_el_nombre) ... ok
+test_mensaje_demasiado_largo (test_formato.MensajesInvalidos.test_mensaje_demasiado_largo) ... ok
+test_pocos_campos (test_formato.MensajesInvalidos.test_pocos_campos) ... ok
+test_punto_con_caracteres_no_permitidos (test_formato.MensajesInvalidos.test_punto_con_caracteres_no_permitidos) ... ok
+test_situacion_desconocida (test_formato.MensajesInvalidos.test_situacion_desconocida) ... ok
+test_texto_libre_no_es_reporte (test_formato.MensajesInvalidos.test_texto_libre_no_es_reporte) ... ok
+test_turno_no_numerico_o_negativo (test_formato.MensajesInvalidos.test_turno_no_numerico_o_negativo) ... ok
+test_muchas_personas_sube_un_nivel (test_formato.Prioridad.test_muchas_personas_sube_un_nivel) ... ok
+test_nunca_por_encima_de_1 (test_formato.Prioridad.test_nunca_por_encima_de_1) ... ok
+test_radicados (test_formato.Respuestas.test_radicados) ... ok
+test_respuesta_error_no_rompe_el_formato (test_formato.Respuestas.test_respuesta_error_no_rompe_el_formato) ... ok
+test_respuesta_ok_usa_el_separador_del_mensaje (test_formato.Respuestas.test_respuesta_ok_usa_el_separador_del_mensaje) ... ok
+test_sin_turno_no_se_responde (test_formato.Respuestas.test_sin_turno_no_se_responde) ... ok
+test_aviso_de_turno_faltante (test_receptor.Receptor.test_aviso_de_turno_faltante) ... ok
+test_la_respuesta_va_a_quien_lo_envio (test_receptor.Receptor.test_la_respuesta_va_a_quien_lo_envio) ... ok
+test_origen_ipv4_mapeado_se_limpia (test_receptor.Receptor.test_origen_ipv4_mapeado_se_limpia) ... ok
+test_reenvio_recibe_el_mismo_radicado (test_receptor.Receptor.test_reenvio_recibe_el_mismo_radicado) ... ok
+test_reporte_invalido_recibe_err_y_queda_como_mensaje_libre (test_receptor.Receptor.test_reporte_invalido_recibe_err_y_queda_como_mensaje_libre) ... ok
+test_reporte_valido_recibe_ok_con_radicado (test_receptor.Receptor.test_reporte_valido_recibe_ok_con_radicado) ... ok
+test_sin_turno_legible_no_se_responde (test_receptor.Receptor.test_sin_turno_legible_no_se_responde) ... ok
+test_texto_libre_no_recibe_respuesta (test_receptor.Receptor.test_texto_libre_no_recibe_respuesta) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.100s
+
+OK (expected failures=1)

@@ -52,7 +52,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
   - Punto: Raspberry Pi 4 ↔ EFR32FG25 (SoC Socket) por **UART3**, con la consola de comandos.
   - Centro: PC Linux ↔ EFR32FG25 (RCP) por **USB/UART a 921600 con RTS/CTS** y el protocolo **CPC** cifrado con **ECDH**.
 - **La red se ve desde Linux como una red IPv6 más** (`tun0`, prefijo `fd12:3456::/64`). Cualquier programa habla con los nodos por su IPv6.
-- **Multisalto:** un nodo puede llegar al centro a través de otro, y la red se reorganiza sola si un repetidor se apaga.
+- **Multisalto:** un nodo puede llegar al centro a través de otro, y la red se reorganiza sola si un repetidor se apaga. Verificado en V1 (21-nov); en V2 está pendiente (el punto sigue eligiendo el enlace directo con el centro).
 - **Centro de recepción:** receptor UDP (puerto 1234) + SQLite con campos alineados a **CAP 1.2**, radicados `CR-NNNN`, prioridades, detección de duplicados y de turnos faltantes, y confirmación `OK|LANUBIA|turno|CR-NNNN` al punto.
 - **Panel web de Bomberos:** emergencias *sin ver* ordenadas por prioridad, con el tiempo de espera de cada una (ámbar a los 2 min y rojo a los 5 min) y un botón **"Visto"** que las pasa a *ya vistas*; personas a salvo con buscador; radios en la red comprobados con ping; otros mensajes de radio; alerta sonora con los reportes nuevos. Se actualiza en vivo y funciona sin internet.
 

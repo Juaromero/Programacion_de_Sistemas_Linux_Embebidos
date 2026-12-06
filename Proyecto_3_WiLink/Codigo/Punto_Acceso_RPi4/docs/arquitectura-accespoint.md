@@ -16,7 +16,7 @@
 |---|---|---|
 | 1 | ~~Firewall del centro~~ — revisado: `ufw` está **inactivo** en el PC del centro, no bloquea nada. (Igual quedó guardada la regla `allow in on tun0 port 1234/udp` por si algún día se activa.) | — |
 | 2 | La Pi envía **JSON** (`{"v":1,"id":"NUBIA-…"}`) y el centro **no entiende JSON**: lo guarda como "mensaje libre" y **no responde**. | **Pi** (tarea 2) |
-| 3 | La Pi espera una confirmación con `"ok":true` + id; el centro responde `OK|PUNTO|turno|CR-0001`. Nunca coinciden. | **Pi** (tarea 3) |
+| 3 | La Pi espera una confirmación con `"ok":true` + id; el centro responde `OK\|PUNTO\|turno\|CR-0001`. Nunca coinciden. | **Pi** (tarea 3) |
 | 4 | Con ≥ 12 intentos el reporte se marca `failed` y **no se vuelve a transmitir nunca** (`mesh.py` `run_once`). NUBIA-000001…000006 están muertos. | **Pi** (tareas 5 y 6) |
 | 5 | `SOCKET_RE` no reconoce `[Socket created: N]` → barrido de 160 sockets que además cierra el servidor UDP del radio. | **Pi** (tarea 4) |
 | 6 | Reenvío cada ~49 s sin espera creciente: satura la malla (enlace del punto: señal −95 dBm, ping 1,6–4,5 s). | **Pi** (tarea 5) |
@@ -26,7 +26,8 @@
 ## 2. Contrato con el centro (definitivo, NO cambiar el lado del centro)
 
 ### 2.1 Destino
-| | |
+
+| Qué | Valor |
 |---|---|
 | Centro (Border Router) | **`fd12:3456::b635:22ff:fe98:2361`** |
 | Puerto | **UDP 1234** |
@@ -47,7 +48,7 @@ LANUBIA|6|T1|C0|Bloque_H|Sin_nombre|Frente_a_la_tienda|Persona_herida_en_la_pier
 | `Cn` | cuántas personas: `C1` 1 · `C2` 2–5 · `C3` 6–15 · `C4` >15 · **`C0` sin dato** | si el formulario no lo pregunta, **`C0`**. C3/C4 suben la prioridad. |
 | `sector` | sector/ubicación escrito en el portal, texto libre | obligatorio; si viene vacío, `Sin_sector` |
 | `nombre` | quién reporta, si el formulario lo pide | obligatorio; si no hay, `Sin_nombre` |
-| `referencia` | punto de referencia, si existe | puede ir vacío (`…|nombre||detalle`) |
+| `referencia` | punto de referencia, si existe | puede ir vacío (`…\|nombre\|\|detalle`) |
 | `detalle` | la descripción del reporte | puede ir cortado (el centro lo acepta incompleto) |
 
 **Limpieza de texto (todos los campos):**
@@ -80,8 +81,8 @@ el `socket_write`. Se lee con `wisun socket_read N` de ese mismo socket.
 
 | Respuesta | Significado | Qué hace la Pi |
 |---|---|---|
-| `OK|LANUBIA|6|CR-0010` | Guardado en el centro con el radicado `CR-0010` | `sync_state='synced'`, `remote_id='CR-0010'`, `confirmed_at=now`. **Fin.** |
-| `ERR|LANUBIA|6|motivo…` | El centro lo recibió pero el formato está mal (el motivo dice qué) | Estado `rejected` (nuevo), guardar el motivo, **no reintentar** y mostrarlo en el panel de la Pi. |
+| `OK\|LANUBIA\|6\|CR-0010` | Guardado en el centro con el radicado `CR-0010` | `sync_state='synced'`, `remote_id='CR-0010'`, `confirmed_at=now`. **Fin.** |
+| `ERR\|LANUBIA\|6\|motivo…` | El centro lo recibió pero el formato está mal (el motivo dice qué) | Estado `rejected` (nuevo), guardar el motivo, **no reintentar** y mostrarlo en el panel de la Pi. |
 | (nada) | No llegó, o se perdió la respuesta | Reintentar con espera creciente (tarea 5). |
 
 - Expresiones para detectarla (el `PUNTO` sale en MAYÚSCULAS):

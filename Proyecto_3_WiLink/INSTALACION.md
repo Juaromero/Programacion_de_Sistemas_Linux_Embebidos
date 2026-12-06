@@ -216,7 +216,7 @@ Los comandos se escriben desde la carpeta `Proyecto_3_WiLink` del repositorio.
 | `wisun get wisun` | Consola del radio | Estado de unión |
 | `wisun udp_client` / `socket_write` / `socket_read` | Consola del radio | Enviar y leer UDP |
 | `echo hola \| nc -6 -u -w 10 <ipv6-del-radio> 1234` | PC del centro | Probar un radio con su servidor de eco UDP |
-| `GET /api/estado`, `/api/red`, `/api/eventos`; `POST /api/reportes/<n>/estado` (`{"estado": "visto"}` o `"nuevo"`) | Panel | API del centro (con `--pin`, cabecera `X-PIN`) |
+| `GET /api/estado`, `/api/red`, `/api/salud`, `/api/eventos`; `POST /api/reportes/<n>/estado` (`{"estado": "visto"}` o `"nuevo"`) | Panel | API del centro (con `--pin`, cabecera `X-PIN`) |
 
 ---
 
@@ -234,4 +234,4 @@ Los comandos se escriben desde la carpeta `Proyecto_3_WiLink` del repositorio.
 | Se programó el radio del centro por error | La BRD4270B seguía puesta | Volver a cargar `wisun_rcp_centro.s37` y repetir la vinculación (`--bind ecdh`) |
 | `Address already in use` | Otro `centro.py` corriendo | `pkill -f centro.py` (con `sudo` si se arrancó con `sudo`) |
 | El punto deja reportes sin confirmar | Su radio se está reautenticando o el enlace está débil | Esperar: `gt-mesh` reintenta solo. Si sigue, revisar `journalctl -u gt-mesh` en la Pi |
-| Mensajes cortados | El radio tiene el firmware viejo (consola de 127 caracteres) | Grabar `nodo_socket.s37` (consola de 255 caracteres) |
+| Mensajes cortados | El radio tiene el firmware viejo (consola de 128 caracteres: 127 por comando) | Grabar `nodo_socket.s37` (consola de 256: 255 por comando) |

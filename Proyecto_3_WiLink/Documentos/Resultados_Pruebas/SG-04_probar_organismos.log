@@ -1,0 +1,31 @@
+SG-04 — privacidad de la API del punto (pruebas/probar_organismos.py)
+Fecha: 2026-12-06 10:54:54 -0500
+Equipo: PC del centro, backend AISLADO (código de Codigo/Punto_Acceso_RPi4 del repositorio, commit b3e998e), base temporal, puerto 18000, contraseñas de prueba
+Python 3.12.3, FastAPI 0.165.1
+
+✔ ciudadano crea reporte de bomberos    [201 NUBIA-000001]
+✔ ciudadano crea reporte de salud    [201 NUBIA-000002]
+✔ ciudadano crea reporte de policia    [201 NUBIA-000003]
+✔ login admin    [200]
+✔ login bomberos    [200]
+✔ login salud    [200]
+✔ login policia    [200]
+✔ bomberos solo ve sus reportes    [ve: ['bomberos']]
+✔ salud solo ve sus reportes    [ve: ['salud']]
+✔ policia solo ve sus reportes    [ve: ['policia']]
+✔ admin ve los de todos    [ve: ['bomberos', 'policia', 'salud']]
+✔ bomberos cambia el estado de SU reporte    [200]
+✔ bomberos NO puede cambiar uno de policía    [403 {'detail': 'Ese reporte es de otro organismo'}]
+✔ admin cambia uno de salud    [200]
+✔ estado inválido rechazado    [422]
+✔ lista de reportes sin login → 401    [401]
+✔ cambiar estado sin login → 401    [401]
+✔ organismo NO ve usuarios → 403    [403]
+✔ organismo NO puede cambiarse de organismo → 403    [403]
+✔ organismo NO puede crear usuarios → 403    [403]
+✘ lista PÚBLICA sin login no expone reportes    [200: 3 reportes; ej.: [('Bomberos', 'Bloque 0', 'Prueba de aislamiento para bomberos'), ('Salud', 'Bloque 1', 'Prueba de aislamiento para salud'), ('Policia', 'Bloque 2', 'Prueba de aislamiento para policia')]]
+✘ reporte por id sin login no expone la descripción    [200: sector=Bloque 2, descripcion='Prueba de aislamiento para policia']
+✘ estadísticas de bomberos cuentan solo lo suyo    [200: cuenta 3 reportes (hay 3, 1 de bomberos)]
+✔ token de salud deja de servir tras cerrar sesión    [401]
+
+21/24 OK

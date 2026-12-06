@@ -222,9 +222,10 @@ Cada prueba tiene un identificador, un objetivo y un criterio de aprobación. Lo
 | 04-dic | V2, centro | UT-SBC-02 a 04, IT-02 | Router de borde listo; ping al repetidor d0df 323–365 ms, 0 % | *Por subir* |
 | 04-dic | V2, punto → centro | UT-SBC-05, UT-PT-01, IT-04, IT-06, IT-12, IT-05 | 7 de 7 reportes con radicado; autoprueba 26/26; multisalto parcial ([4.2](#42-punto--centro-4-de-diciembre)) | [Resumen 04-dic](../Codigo/Punto_Acceso_RPi4/docs/RESUMEN-centro-v2-20261204.md) |
 | 05-dic | V2, punto en campo | IT-13, SG-01 a 03, IT-14, IT-15 | Todo aprobado; reportes confirmados hasta CR-0022 ([4.3](#43-punto-de-acceso-en-campo-5-de-diciembre)) | [Resumen de campo 05-dic](../Codigo/Punto_Acceso_RPi4/RESUMEN-campo-20261205.md) |
-| 05 y 06-dic | Software | UT-SW-07, UT-PA-01 a 04 | Centro 53 OK + 1 fallo esperado; punto 59 OK ([4.4](#44-pruebas-automáticas)) | *Por subir* |
+| 05 y 06-dic | Software | UT-SW-07, UT-PA-01 a 04 | Centro 53 OK + 1 fallo esperado; punto 59 OK ([4.4](#44-pruebas-automáticas)) | [`UT-SW-07_unittest.log`](Resultados_Pruebas/UT-SW-07_unittest.log), [`UT-PA_unittest.log`](Resultados_Pruebas/UT-PA_unittest.log) |
+| 06-dic | Software, punto | SG-04 | 21/24: fallan las 3 comprobaciones de privacidad (defecto 37) | [`SG-04_probar_organismos.log`](Resultados_Pruebas/SG-04_probar_organismos.log) |
 
-> Los registros de consola de cada prueba todavía no están en [`Resultados_Pruebas/`](Resultados_Pruebas/).
+> En [`Resultados_Pruebas/`](Resultados_Pruebas/) están los registros de las pruebas automáticas y de SG-04 (6-dic). Faltan los registros de consola de las pruebas con radios y de campo.
 
 ### 4.2 Punto → centro (4 de diciembre)
 
@@ -270,6 +271,7 @@ Ejecutadas en el PC con Python 3.12.3, sin radios y con bases temporales.
 | `Punto_Acceso_RPi4/tests/test_situaciones.py` | 8 | OK |
 | `Punto_Acceso_RPi4/tests/test_mesh.py` | 31 | OK |
 | `Punto_Acceso_RPi4/tests/test_main.py` | 20 | OK (con FastAPI 0.165.1; sin FastAPI se saltan) |
+| `Punto_Acceso_RPi4/pruebas/probar_organismos.py` (SG-04) | 24 | 21 OK; fallan las 3 de privacidad (defecto 37) |
 
 Falta ejecutarlas en la Pi (Python 3.13.5).
 

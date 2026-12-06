@@ -14,7 +14,7 @@ Todos los módulos WS8858FLS (punto y repetidores) tienen el firmware `nodo_sock
 
 Salvo que se diga otra cosa, los comandos se ejecutan **en el PC del centro**. Lo que se hace en la Pi 4 del punto de acceso está marcado como **"en la Pi 4 del punto"** y se coordina con el encargado del punto, porque la Pi atiende personas conectadas a su Wi-Fi.
 
-**Contenido:** [0. Antes de empezar](#0-antes-de-empezar) · [1. Radios](#1-radios-ut-rf) · [2. Enlace computador ↔ radio](#2-enlace-computador--radio-ut-sbc-y-ut-pt) · [3. Red Wi-SUN](#3-red-wi-sun-it-01-a-it-05-it-11-a-it-13) · [4. Programas del centro](#4-programas-del-centro-ut-sw) · [5. De extremo a extremo y panel](#5-de-extremo-a-extremo-y-panel-it-06-a-it-09) · [6. Producto](#6-producto-arranque-puesta-en-marcha-bring-up-restablecimiento-de-fábrica-factory-reset-y-sensado) · [7. Instrumentación por software](#7-instrumentación-por-software-is) · [8. Robustez](#8-robustez-rb) · [9. Mediciones](#9-mediciones-me) · [10. Carcasa](#10-carcasa-ca) · [11. Entrega de la evidencia](#11-entrega-de-la-evidencia)
+**Contenido:** [0. Antes de empezar](#0-antes-de-empezar) · [1. Radios](#1-radios-ut-rf) · [2. Enlace computador ↔ radio y programa del punto](#2-enlace-computador--radio-y-programa-del-punto-ut-sbc-ut-pt-y-ut-pa) · [3. Red Wi-SUN](#3-red-wi-sun-it-01-a-it-05-it-11-a-it-13) · [4. Programas del centro](#4-programas-del-centro-ut-sw) · [5. De extremo a extremo y panel](#5-de-extremo-a-extremo-y-panel-it-06-a-it-09-it-14-e-it-15) · [6. Producto](#6-producto-arranque-puesta-en-marcha-bring-up-restablecimiento-de-fábrica-factory-reset-y-sensado) · [7. Instrumentación por software](#7-instrumentación-por-software-is) · [8. Robustez y seguridad](#8-robustez-y-seguridad-rb-y-sg) · [9. Mediciones](#9-mediciones-me) · [10. Carcasa](#10-carcasa-ca) · [11. Entrega de la evidencia](#11-entrega-de-la-evidencia)
 
 ---
 
@@ -87,7 +87,9 @@ NODOS=$WILINK/Codigo/Scripts/wisun_nodos.py
 
 | Qué | Ruta |
 |---|---|
-| Programas del centro (`centro.py`, `probar.py`, `ver.py`; ahí se crea `reportes.db`) | `$WILINK/Codigo/Centro_PC/` |
+| Programas del centro (`centro.py`; ahí se crea `reportes.db`) y sus pruebas (`tests/`) | `$WILINK/Codigo/Centro_PC/` |
+| Herramientas del centro (`probar.py`, `ver.py`) | `$WILINK/Codigo/Centro_PC/herramientas/` |
+| Programa del punto (copia de la Pi), sus pruebas (`tests/`) y `pruebas/probar_organismos.py` | `$WILINK/Codigo/Punto_Acceso_RPi4/` |
 | Programas de la red (`wisun_nodos.py`, `tiempo_union.py`, `medir_alcance.py`, `revisar.sh`) | `$WILINK/Codigo/Scripts/` |
 | Firmware listo para grabar (`wisun_rcp_centro.s37`, `nodo_socket.s37`, `SHA256SUMS`) | `$WILINK/Codigo/Firmware_EFR32FG25/imagenes/` |
 | Configuración de la red y de los servicios | `$WILINK/Codigo/Configuracion/` (ver su `README.md`) |
@@ -165,7 +167,7 @@ El mismo kit sirve de radio del centro y de programador de los módulos. **Pasos
 
 ---
 
-## 2. Enlace computador ↔ radio (UT-SBC y UT-PT)
+## 2. Enlace computador ↔ radio y programa del punto (UT-SBC, UT-PT y UT-PA)
 
 Es el requisito **"Comunicación SBC – microcontrolador"** del enunciado (SBC: el computador que maneja el radio). Hay dos enlaces:
 - **Centro:** el **PC con Linux** ↔ el radio del kit, por USB (puerto serie virtual del kit, 921600 baudios, con control de flujo), usando `cpcd`. Pruebas UT-SBC-01 a 04.
@@ -254,6 +256,25 @@ sudo /opt/gt/tools/mesh-selftest.sh 2>&1 | tee ~/evidencias/UT-PT-01_autoprueba.
 **Pasos:** enviar desde el portal un reporte que el centro rechace (por ejemplo, un campo inválido; definir cuál con el código de `formato.py`). Revisar el estado del reporte en el panel de la Pi y en el registro de `gt-mesh`.
 **Guardar:** el registro de `gt-mesh`, la línea del centro con el `ERR` y una captura del panel de la Pi.
 **Aprobada si:** el reporte queda `rechazado`, con el motivo, y la Pi no lo reintenta.
+
+### UT-PA-01 a UT-PA-04 — Pruebas automáticas del punto
+
+**Objetivo:** probar sin radio y con una base temporal la tabla de situaciones (UT-PA-01, `test_situaciones.py`), `mesh.py` (UT-PA-02, `test_mesh.py`), la API del portal (UT-PA-03, `test_main.py`) y el contrato con el centro (UT-PA-04: cada mensaje que arma el punto lo acepta `formato.py` del centro).
+
+**Pasos (en el PC o en la Pi 4):**
+```bash
+cd $WILINK/Codigo/Punto_Acceso_RPi4 && python3 -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-PA_unittest.log
+```
+Las 20 pruebas de `test_main.py` necesitan FastAPI y httpx; sin ellas se **saltan**. En el PC se instalan en un entorno temporal:
+```bash
+python3 -m venv /tmp/venv-gt && /tmp/venv-gt/bin/pip install -r $WILINK/Codigo/Punto_Acceso_RPi4/requirements.txt httpx
+```
+```bash
+cd $WILINK/Codigo/Punto_Acceso_RPi4 && /tmp/venv-gt/bin/python -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-PA_unittest.log
+```
+
+**Guardar:** el registro.
+**Aprobada si:** las 59 terminan en `OK`, sin saltadas. *En el PC (6-dic): 59 OK. Falta correrlas en la Pi.*
 
 ---
 
@@ -438,16 +459,16 @@ cd $WILINK/Codigo/Centro_PC && { date; python3 centro.py --db /tmp/prueba.db; } 
 
 ### UT-SW-07 — Pruebas unitarias automáticas
 
-> **Pendiente:** hay que escribir las pruebas (`tests/test_formato.py`, `tests/test_almacen.py`).
+**Objetivo:** probar sin radios y con una base temporal `formato.py`, `almacen.py`, `receptor.py` y el estado que recibe el panel (`tests/test_formato.py`, `test_almacen.py`, `test_receptor.py` y `test_centro.py`, 54 pruebas).
 
 ```bash
 cd $WILINK/Codigo/Centro_PC && python3 -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-SW-07_unittest.log
 ```
-**Aprobada si:** todas las pruebas terminan en `OK`.
+**Aprobada si:** todas terminan en `OK`. Un *fallo esperado* (`expected failure`) documenta un defecto abierto: hoy es el defecto 32 del Documento 2. *En el PC (6-dic): 53 OK y 1 fallo esperado.*
 
 ---
 
-## 5. De extremo a extremo y panel (IT-06 a IT-09)
+## 5. De extremo a extremo y panel (IT-06 a IT-09, IT-14 e IT-15)
 
 ### IT-06 — Portal del punto → centro → confirmación 🎥
 
@@ -490,6 +511,25 @@ python3 -c "import sqlite3,time; c=sqlite3.connect('reportes.db'); [print(time.s
 { date; ip -br addr; ip neigh; sudo ss -tnp | grep 8080; } 2>&1 | tee ~/evidencias/IT-09_clientes.log
 ```
 **Aprobada si:** el panel se usa desde el otro equipo sin internet.
+
+### IT-14 — Policía (T7) de extremo a extremo
+
+**Pasos:**
+1. Red completa encendida y `centro.py` corriendo con registro (como en IT-06), guardado en `IT-14_centro.log`.
+2. Desde un celular en `RED-EMERGENCIA-GT01`, en el portal elegir **Policía → «Robo en curso»** y escribir una descripción reconocible (por ejemplo, `Prueba IT-14`).
+3. En la Pi 4 del punto, guardar el registro de `gt-mesh`: `journalctl -u gt-mesh --since "10 min ago" > ~/evidencias/IT-14_gt-mesh.log`.
+
+**Guardar:** los dos registros y capturas del portal y del panel.
+**Aprobada si:** por radio sale `LANUBIA|<turno>|T7|C0|…|Robo_en_curso:_…`, el reporte queda confirmado en la Pi y el panel lo muestra como **«Seguridad / Policía»** con el detalle `Robo en curso: …`. *Aprobada el 5-dic: NUBIA-000021 → CR-0022 (resumen de campo de la Pi).*
+
+### IT-15 — Clientes del AP en `/api/health`
+
+**Pasos (en la Pi 4 del punto):** con ningún celular conectado al AP y luego con uno:
+```bash
+curl -s http://127.0.0.1:8000/api/health | python3 -m json.tool | tee -a ~/evidencias/IT-15_health.log
+```
+**Guardar:** el registro de las dos consultas.
+**Aprobada si:** `ap.clients` pasa de `0` a `1`. *Aprobada el 5-dic a las 17:45 (resumen de campo de la Pi).*
 
 ---
 
@@ -628,7 +668,7 @@ Terminar primero wsbrd y luego cpcd con `Ctrl+C`, y volver a los servicios con `
 
 ---
 
-## 8. Robustez (RB)
+## 8. Robustez y seguridad (RB y SG)
 
 | ID | Qué hacer | Qué guardar | Aprobada si |
 |---|---|---|---|
@@ -638,6 +678,65 @@ Terminar primero wsbrd y luego cpcd con `Ctrl+C`, y volver a los servicios con `
 | RB-04 | Enviar mensajes mal formados (`LANUBIA\|abc`, vacío, binario) con `nc` | Registro del centro | Responde `ERR` o los guarda como "otros mensajes", sin caerse |
 | RB-05 | Ráfaga de 20 reportes en 1 minuto | Registro del centro y `ver.py` | Llegan los 20, sin avisos falsos de turnos faltantes |
 | RB-06 | 1 hora con un reporte por minuto desde el punto | Registro del centro e IS-01 al principio y al final | 60 de 60 y memoria estable |
+
+### SG-01 — Firewall de la Wi-Fi abierta
+
+**Pasos:**
+1. En la Pi 4 del punto, revisar que el firewall carga antes que el AP:
+   ```bash
+   { date; systemctl is-enabled gt-firewall gt-ap-boot hostapd; systemctl show -p Before gt-firewall; journalctl -b -u gt-firewall -u hostapd -o short-precise | head -20; } 2>&1 | tee ~/evidencias/SG-01_orden.log
+   ```
+2. Desde un portátil conectado a `RED-EMERGENCIA-GT01`:
+   ```bash
+   for p in 22 111 80; do nc -zv -w 3 192.168.50.1 $p; done 2>&1 | tee ~/evidencias/SG-01_puertos.log
+   ```
+
+**Guardar:** los dos registros.
+**Aprobada si:** `gt-firewall` arranca antes que `hostapd`, y desde el AP el 22 y el 111 no responden y el 80 sí. *Aprobada el 5-dic desde un iPhone (tarea 5 del resumen de campo de la Pi).*
+
+### SG-02 — Límite de reportes por celular
+
+> Crea reportes **reales** que llegan al centro: usar una descripción que los identifique como prueba.
+
+**Pasos:** desde un portátil conectado al AP, enviar 7 reportes seguidos; después, uno desde otro celular.
+```bash
+for i in 1 2 3 4 5 6 7; do curl -s -o /dev/null -w "%{http_code}\n" -H "Content-Type: application/json" \
+  -d '{"org":"policia","situacion":"robo","descripcion":"Prueba SG-02","sector":"Prueba","reporter_name":"Prueba"}' \
+  http://192.168.50.1/api/reports; done | tee ~/evidencias/SG-02_limite.log
+```
+**Guardar:** el registro y la captura del celular que envía después.
+**Aprobada si:** los 5 primeros reciben `201`, los siguientes `429`, y el otro celular sí puede enviar. *Aprobada el 5-dic (tarea 3 del resumen de campo de la Pi).*
+
+### SG-03 — Intentos de inicio de sesión
+
+**Pasos:** desde un portátil conectado al AP, 6 intentos con una contraseña incorrecta; después, la correcta desde otro equipo, en el panel de la Pi.
+```bash
+for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "%{http_code}\n" -H "Content-Type: application/json" \
+  -d '{"username":"bomberos","password":"incorrecta"}' http://192.168.50.1/api/auth/login; done | tee ~/evidencias/SG-03_login.log
+```
+El vencimiento de las sesiones a las 12 h lo cubre `test_main.py` (UT-PA-03).
+**Guardar:** el registro y la captura del ingreso desde el otro equipo.
+**Aprobada si:** 5 respuestas `401` y luego `429`, y la contraseña correcta entra desde el otro equipo. *Aprobada el 5-dic (tarea 4 del resumen de campo de la Pi).*
+
+### SG-04 — Privacidad de la API sin iniciar sesión
+
+**Objetivo:** comprobar que, sin iniciar sesión, la API solo muestra el estado de entrega de un reporte, y que cada organismo solo ve sus reportes y sus estadísticas. Usa `pruebas/probar_organismos.py`, que **crea reportes**: correrlo solo contra un backend **aislado** con base temporal, nunca contra el real.
+
+**Pasos (en el PC, con el entorno de UT-PA-03):**
+1. Terminal A, backend aislado con contraseñas de prueba:
+   ```bash
+   mkdir -p /tmp/sg04 && cd $WILINK/Codigo/Punto_Acceso_RPi4/raiz/opt/gt/app && GT_DB_PATH=/tmp/sg04/gt.db GT_MESH_STATUS_PATH=/tmp/sg04/mesh.json \
+     GT_ADMIN_PASSWORD=prueba-admin GT_BOMBEROS_PASSWORD=prueba-bomberos GT_SALUD_PASSWORD=prueba-salud GT_POLICIA_PASSWORD=prueba-policia \
+     /tmp/venv-gt/bin/python -m uvicorn main:app --host 127.0.0.1 --port 18000
+   ```
+2. Terminal B, con esas mismas contraseñas en un archivo:
+   ```bash
+   echo '{"admin":"prueba-admin","bomberos":"prueba-bomberos","salud":"prueba-salud","policia":"prueba-policia"}' > /tmp/sg04/claves.json
+   cd $WILINK/Codigo/Punto_Acceso_RPi4 && GT_PRUEBA_URL=http://127.0.0.1:18000 GT_PRUEBA_CLAVES=/tmp/sg04/claves.json python3 pruebas/probar_organismos.py 2>&1 | tee ~/evidencias/SG-04_probar_organismos.log
+   ```
+
+**Guardar:** el registro.
+**Aprobada si:** 24/24 OK. *6-dic, contra el código del repositorio: 21/24; fallan las 3 comprobaciones del defecto 37 (lista pública, reporte por id sin sesión y estadísticas por organismo).*
 
 ---
 

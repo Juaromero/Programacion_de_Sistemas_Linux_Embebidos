@@ -278,7 +278,7 @@ sequenceDiagram
     participant R as Repetidor (d0df)
     participant C as PC del centro (wsbrd + centro.py)
     participant B as Panel de Bomberos
-    U->>P: Formulario (T, C, S, nombre, referencia, detalle)
+    U->>P: Formulario (organismo, situación, sector, nombre, descripción)
     P->>P: Guarda en la cola (PENDIENTE)
     P->>N: wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 LANUBIA|20|T1|C0|Bloque_Y|Sin_nombre||...
     N-->>R: Datagrama UDP por la malla

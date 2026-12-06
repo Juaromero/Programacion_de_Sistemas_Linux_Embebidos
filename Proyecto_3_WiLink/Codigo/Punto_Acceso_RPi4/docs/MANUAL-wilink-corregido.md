@@ -10,6 +10,11 @@ Todo lo que sigue está verificado en el equipo el **2026-12-04**.
 > Cambios frente a `MANUAL-wilink.md`: respuestas del centro (§7), reintentos (§8),
 > código `T5` (§6 y §16), métricas (§14), aviso sobre `wisun reset` (§13) y
 > **se quitaron las contraseñas** (§3.2 y §10).
+>
+> **Actualizado con las tareas de campo del 2026-12-05** ([resumen de campo](../RESUMEN-campo-20261205.md),
+> [estado de la Pi](estado-gt-wilink-2026-12-05.md)): servicios y arranque (§5.1 y §11), código `T7`
+> para Policía (§6), texto del portal (§7), rutas públicas de la API (§9) y pendientes resueltos (§16).
+> El resto describe el equipo como estaba el 2026-12-04; el estado de esa fecha (§14) se deja como registro.
 
 ---
 
@@ -168,18 +173,18 @@ toma y los scripts de diagnóstico lo sueltan primero.
 
 | Unidad | Función | Estado |
 |---|---|---|
-| `hostapd` | Red Wi-Fi del AP | activo · enabled |
+| `hostapd` | Red Wi-Fi del AP | activo · disabled (lo levanta `gt-ap-boot`) |
 | `gt-netup` | IP del AP + arranca DHCP | activo |
 | `gt-dnsmasq` | DHCP, DNS y portal cautivo | activo |
-| `gt-firewall` | nftables: aísla al ciudadano | activo |
+| `gt-firewall` | nftables: aísla al ciudadano | activo · enabled (carga **antes** que `hostapd`) |
 | `gt-backend` | API FastAPI + SQLite | activo · enabled |
 | `gt-mesh` | **Puente UART con el radio** | activo · enabled |
 | `nginx` | Portal y proxy `/api/` | activo · enabled |
 | `gt-ap-boot` | Enciende el AP en cada arranque | activo · enabled |
 | `gt-sync.timer` | Store-and-forward HTTP (alternativa) | inactivo |
 
-`gt-netup`, `gt-dnsmasq` y `gt-firewall` llevan `ExecCondition`: si `hostapd` no
-está activo, no arrancan.
+`gt-netup` y `gt-dnsmasq` llevan `ExecCondition`: si `hostapd` no está activo, no arrancan.
+`gt-firewall` lleva `Before=hostapd.service gt-netup.service gt-dnsmasq.service gt-ap-boot.service`.
 
 ### 5.2 Puertos
 
@@ -285,7 +290,13 @@ Códigos `Tn`:
 | `T2` | rescate | Bomberos |
 | `T3` | incendio / fuga de gas | Bomberos |
 | `T4` | infraestructura | Bomberos |
-| `T6` | otro | Policía (provisional) |
+| `T6` | otro | Sin organismo o situación desconocida |
+| `T7` | seguridad | Policía (desde 2026-12-05) |
+
+El código sale del organismo y la situación elegidos (tabla en `situaciones.py`): Salud → `T1`;
+Bomberos → `T3` (incendios, gas, materiales peligrosos), `T2` (rescates, inundación) o `T4` (árbol caído,
+riesgo eléctrico); Policía → `T7`. El nombre de la situación va al inicio del detalle (`Robo_en_curso:_…`)
+y nunca se recorta.
 
 `T5` **no se usa** desde la Pi: en el centro significa *Persona extraviada /
 búsqueda* (prioridad 1). No usarlo para otra cosa (ver §16).
@@ -325,7 +336,7 @@ ERR|LANUBIA|11|<motivo>      → el centro lo recibió, pero el formato está ma
 - Cualquier otra cosa se ignora.
 
 El portal consulta `GET /api/reports/{id}` cada 2 segundos y muestra
-**"Recibido por el organismo"** cuando el estado llega a `synced`.
+**"Recibido por el centro."** cuando el estado llega a `synced` (texto cambiado en la tarea 6).
 
 > **Ojo:** el `OK` solo significa que **el centro lo recibió y lo guardó**. No
 > significa que alguien lo vio ni que el organismo lo atendió: cuando el
@@ -367,7 +378,8 @@ El portal consulta `GET /api/reports/{id}` cada 2 segundos y muestra
 | GET | `/api/health` | público | Estado del gateway y de la malla |
 | GET | `/api/orgs` | público | Catálogo de organismos y situaciones |
 | POST | `/api/reports` | público | Crea un reporte |
-| GET | `/api/reports/{id}` | público | Estado de entrega de un reporte |
+| GET | `/api/reports/{id}` | público | Estado de entrega de un reporte. **Hoy también devuelve sector, descripción y situación** (defecto 37) |
+| GET | `/api/reports/public` | público | Hasta 100 reportes abiertos con sector y descripción. El portal no la usa (defecto 37) |
 | GET | `/api/reports` | organismo/admin | Lista filtrada por organismo |
 | PATCH | `/api/reports/{id}` | organismo/admin | Cambia estado (solo los suyos) |
 | GET | `/api/mesh` | organismo/admin | Detalle del enlace |
@@ -375,7 +387,7 @@ El portal consulta `GET /api/reports/{id}` cada 2 segundos y muestra
 | POST | `/api/auth/logout` | autenticado | Cierra sesión |
 | GET | `/api/me` | autenticado | Usuario y organismo |
 | GET/POST/PATCH | `/api/users` | admin | Gestión de usuarios |
-| GET | `/api/stats` | organismo/admin | Totales |
+| GET | `/api/stats` | organismo/admin | Totales. **Hoy muestra a cada organismo los de todos** (defecto 37) |
 
 **Aislamiento:** un usuario `responder` solo ve y modifica reportes cuyo `org`
 coincide con el suyo. El `admin` ve todo.
@@ -420,8 +432,9 @@ Formulario en cascada:
 1. marca `wlan0` como no administrada por NetworkManager;
 2. desconecta y limpia direcciones viejas;
 3. desactiva el ahorro de energía del chip;
-4. arranca `hostapd`;
-5. arranca `gt-netup` (IP + DHCP) y `gt-firewall`.
+4. carga el firewall (`gt-firewall`); **si falla, el AP no se levanta**;
+5. arranca `hostapd`;
+6. arranca `gt-netup` (IP + DHCP).
 
 ### Manual
 
@@ -527,16 +540,17 @@ sudo systemctl restart nginx
 
 1. **El AP está abierto.** Es una decisión de usabilidad; si se quiere WPA2,
    restaurar `hostapd.conf.bak-wpa2`.
-2. **No hay código de seguridad en el contrato.** Los reportes de policía viajan
-   como `T6`. Si el centro va a despacharlos, hay que acordar un código **nuevo**
-   (p. ej. `T7`) y agregarlo en los dos lados. **No usar `T5`**: en el centro ya
-   es *Persona extraviada / búsqueda*.
+2. ~~No hay código de seguridad en el contrato.~~ **Resuelto el 2026-12-05:** Policía
+   viaja como `T7` («Seguridad / Policía»), acordado con el centro. **No usar `T5`**:
+   en el centro es *Persona extraviada / búsqueda*.
 3. **Un solo radio.** No puede ser AP y cliente a la vez en canales distintos: el
    chip exige `#channels <= 1`.
 4. **La malla no existe en Linux.** No hay `tun0` ni ruta a `fd12:3456::/64`; el
    único que alcanza la malla es el firmware, y se usa `wisun ping`.
 5. **`gt-sync` no se usa.** `GT_UPLINK=mesh` hace que salga de inmediato.
-6. **Texto del portal.** Cambiar "Recibido por el organismo" por "Recibido por
-   el centro" (§7).
-7. **Contraseñas.** Cambiar las de los usuarios del panel (§10); siguen siendo
-   las del prototipo.
+6. ~~Texto del portal.~~ **Resuelto el 2026-12-05 (tarea 6):** dice "Recibido por el centro." (§7).
+7. **Contraseñas.** Cambiadas el 2026-12-05 con `cambiar_claves.py` (tarea 4), con límite de
+   intentos y sesiones de 12 h. `main.py` conserva contraseñas por defecto para crear los usuarios
+   en una instalación nueva: cambiarlas enseguida.
+8. **Privacidad de la API (defecto 37, abierto).** Sin iniciar sesión se puede leer el sector y la
+   descripción de los reportes (§9). Plan en `tarea-pi-privacidad-panel-2026-12-05.md`.

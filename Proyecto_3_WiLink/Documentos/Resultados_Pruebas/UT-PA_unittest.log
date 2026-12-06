@@ -1,0 +1,74 @@
+UT-PA-01 a UT-PA-04 — pruebas automáticas del punto de acceso
+Fecha: 2026-12-06 10:55:03 -0500 · PC del centro (no la Pi) · Python 3.12.3 en un entorno temporal con requirements.txt + httpx · repositorio commit b3e998e
+
+<entorno temporal>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_health (test_main.Catalogo.test_health) ... ok
+test_orgs_para_el_formulario (test_main.Catalogo.test_orgs_para_el_formulario) ... ok
+test_la_consulta_publica_no_expone_nombre_ni_contacto (test_main.CrearReporte.test_la_consulta_publica_no_expone_nombre_ni_contacto) ... ok
+test_la_situacion_decide_el_tipo (test_main.CrearReporte.test_la_situacion_decide_el_tipo) ... ok
+test_los_ids_son_consecutivos (test_main.CrearReporte.test_los_ids_son_consecutivos) ... ok
+test_policia_robo_se_guarda_como_tipo_p (test_main.CrearReporte.test_policia_robo_se_guarda_como_tipo_p) ... ok
+test_sin_organismo_usa_el_tipo_heredado (test_main.CrearReporte.test_sin_organismo_usa_el_tipo_heredado) ... ok
+test_validaciones (test_main.CrearReporte.test_validaciones) ... ok
+test_el_limite_es_por_celular (test_main.LimiteDeReportes.test_el_limite_es_por_celular) ... ok
+test_los_rechazados_no_gastan_cupo (test_main.LimiteDeReportes.test_los_rechazados_no_gastan_cupo) ... ok
+test_sexto_reporte_recibe_429 (test_main.LimiteDeReportes.test_sexto_reporte_recibe_429) ... ok
+test_cinco_fallos_bloquean_y_el_sexto_recibe_429 (test_main.Login.test_cinco_fallos_bloquean_y_el_sexto_recibe_429) ... ok
+test_clave_correcta_da_token_y_me_responde (test_main.Login.test_clave_correcta_da_token_y_me_responde) ... ok
+test_organismo_solo_ve_sus_reportes (test_main.Login.test_organismo_solo_ve_sus_reportes) ... ok
+test_sesion_de_mas_de_12_horas_vence (test_main.Login.test_sesion_de_mas_de_12_horas_vence) ... ok
+test_sin_token_o_token_falso (test_main.Login.test_sin_token_o_token_falso) ... ok
+test_un_celular_no_bloquea_al_organismo_en_otro (test_main.Login.test_un_celular_no_bloquea_al_organismo_en_otro) ... ok
+test_usuario_inexistente_responde_igual (test_main.Login.test_usuario_inexistente_responde_igual) ... ok
+test_los_eventos_viejos_salen_de_la_ventana (test_main.VentanaDeslizante.test_los_eventos_viejos_salen_de_la_ventana) ... ok
+test_rate_window (test_main.VentanaDeslizante.test_rate_window) ... ok
+test_envio_agenda_el_reintento (test_mesh.Cola.test_envio_agenda_el_reintento) ... ok
+test_err_del_centro_rechaza_sin_reintentar (test_mesh.Cola.test_err_del_centro_rechaza_sin_reintentar) ... gt-mesh: NUBIA-000009 RECHAZADO por el centro: formato
+ok
+test_espera_creciente_con_tope (test_mesh.Cola.test_espera_creciente_con_tope) ... ok
+test_falla_agenda_reintento_y_nunca_se_abandona (test_mesh.Cola.test_falla_agenda_reintento_y_nunca_se_abandona) ... ok
+test_nuevos_y_reintentos_se_alternan (test_mesh.Cola.test_nuevos_y_reintentos_se_alternan) ... ok
+test_ok_del_centro_confirma_el_reporte (test_mesh.Cola.test_ok_del_centro_confirma_el_reporte) ... gt-mesh: NUBIA-000021 confirmado por el centro (CR-0022)
+ok
+test_respuesta_de_un_turno_desconocido_se_ignora (test_mesh.Cola.test_respuesta_de_un_turno_desconocido_se_ignora) ... ok
+test_un_reporte_confirmado_no_cambia_con_un_err_tardio (test_mesh.Cola.test_un_reporte_confirmado_no_cambia_con_un_err_tardio) ... gt-mesh: NUBIA-000005 confirmado por el centro (CR-0004)
+ok
+test_is_error (test_mesh.Consola.test_is_error) ... ok
+test_parse_socket (test_mesh.Consola.test_parse_socket) ... ok
+test_parse_state (test_mesh.Consola.test_parse_state) ... ok
+test_cada_situacion_del_portal_es_aceptada (test_mesh.ContratoConElCentro.test_cada_situacion_del_portal_es_aceptada) ... ok
+test_mensaje_maximo_cabe_en_el_centro (test_mesh.ContratoConElCentro.test_mensaje_maximo_cabe_en_el_centro) ... ok
+test_point_code (test_mesh.Limpieza.test_point_code) ... ok
+test_sanitise (test_mesh.Limpieza.test_sanitise) ... ok
+test_turno_of (test_mesh.Limpieza.test_turno_of) ... ok
+test_campos_vacios_tienen_valor_por_defecto (test_mesh.Mensaje.test_campos_vacios_tienen_valor_por_defecto) ... ok
+test_el_mensaje_no_lleva_espacios_ni_separadores_extra (test_mesh.Mensaje.test_el_mensaje_no_lleva_espacios_ni_separadores_extra) ... ok
+test_el_reenvio_es_identico (test_mesh.Mensaje.test_el_reenvio_es_identico)
+payload_for guarda el texto la primera vez y luego lo reenvía igual (dedup del centro). ... ok
+test_inundacion_lleva_su_nombre (test_mesh.Mensaje.test_inundacion_lleva_su_nombre) ... ok
+test_policia_robo_t7_tal_como_la_prueba_de_extremo_a_extremo (test_mesh.Mensaje.test_policia_robo_t7_tal_como_la_prueba_de_extremo_a_extremo) ... ok
+test_sin_situacion_no_hay_prefijo (test_mesh.Mensaje.test_sin_situacion_no_hay_prefijo) ... ok
+test_texto_largo_cabe_y_conserva_la_situacion (test_mesh.Mensaje.test_texto_largo_cabe_y_conserva_la_situacion) ... ok
+test_tipo_a_codigo (test_mesh.Mensaje.test_tipo_a_codigo) ... ok
+test_usa_location_si_no_hay_sector (test_mesh.Mensaje.test_usa_location_si_no_hay_sector) ... ok
+test_el_eco_del_comando_no_cuenta (test_mesh.Respuestas.test_el_eco_del_comando_no_cuenta) ... ok
+test_err_con_motivo (test_mesh.Respuestas.test_err_con_motivo) ... ok
+test_ok (test_mesh.Respuestas.test_ok) ... ok
+test_ok_con_prompt_y_a_salvo (test_mesh.Respuestas.test_ok_con_prompt_y_a_salvo) ... ok
+test_otro_punto_o_texto_en_medio_no_cuenta (test_mesh.Respuestas.test_otro_punto_o_texto_en_medio_no_cuenta) ... ok
+test_varias_respuestas (test_mesh.Respuestas.test_varias_respuestas) ... ok
+test_el_centro_conoce_todos_los_codigos (test_situaciones.CoherenciaConElCentro.test_el_centro_conoce_todos_los_codigos) ... ok
+test_codigos_unicos_por_organismo (test_situaciones.Tabla.test_codigos_unicos_por_organismo) ... ok
+test_indice_coincide_con_la_lista (test_situaciones.Tabla.test_indice_coincide_con_la_lista) ... ok
+test_inundacion_sale_como_t2 (test_situaciones.Tabla.test_inundacion_sale_como_t2) ... ok
+test_policia_sale_como_t7 (test_situaciones.Tabla.test_policia_sale_como_t7)
+Tarea T7 (2026-12-05): toda situación de Policía y su valor por defecto -> T7. ... ok
+test_salud_sale_como_t1 (test_situaciones.Tabla.test_salud_sale_como_t1) ... ok
+test_todo_codigo_es_valido (test_situaciones.Tabla.test_todo_codigo_es_valido) ... ok
+test_tres_organismos (test_situaciones.Tabla.test_tres_organismos) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.859s
+
+OK
