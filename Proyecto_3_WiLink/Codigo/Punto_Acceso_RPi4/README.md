@@ -1,14 +1,74 @@
 # Punto de acceso (Raspberry Pi 4) — punto GT01 «LaNubia»
 
-> Pendiente de subir. Organización prevista, según lo que hoy corre en la Pi:
+Copia del 2026-12-05 (después de las tareas 1–6 y T7). La carpeta `raiz/` replica las rutas
+reales de la Pi: `raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`, y así con todo.
 
-| Archivo previsto | En la Pi | Qué hace |
+## Qué hay
+
+| Ruta en la Pi | Qué es |
+|---|---|
+| `/opt/gt/app/main.py` | Backend FastAPI: portal, API, panel por organismo, límites de reportes y de login |
+| `/opt/gt/app/situaciones.py` | Organismos, situaciones y su código `Tn` (fuente única para backend y radio) |
+| `/opt/gt/app/mesh.py` | Puente UART → radio Wi-SUN: arma el mensaje del contrato, envía y procesa `OK`/`ERR` |
+| `/opt/gt/app/sync.py` | Sincronización por `GT_SYNC_URL` (servicio `gt-sync`, deshabilitado) |
+| `/opt/gt/tools/gt-ap-mode.sh` | Cambia `wlan0` entre punto de acceso y cliente (`ap` / `client` / `status`) |
+| `/opt/gt/tools/cambiar_claves.py` | Cambia las contraseñas del panel (getpass, solo guarda el hash) |
+| `/opt/gt/tools/mesh-selftest.sh`, `mesh_sim.py` | Autoprueba y simulador del radio |
+| `/usr/local/bin/wisun-cli` | Envía comandos a la consola del radio (detiene `gt-mesh` mientras tanto) |
+| `/usr/local/sbin/gt-netup.sh` | IP `192.168.50.1/24` del AP y arranque del DHCP |
+| `/var/www/gt/` | Portal web (PWA) que sirve nginx |
+| `/etc/nginx/sites-available/gt-portal` | nginx: portal cautivo, proxy de `/api/` y límite de reportes. Enlazar en `sites-enabled/` |
+| `/etc/hostapd/hostapd.conf` | AP abierto `RED-EMERGENCIA-GT01`, canal 6, país CO |
+| `/etc/dnsmasq.d/gt.conf` | DHCP `192.168.50.50–200` y DNS cautivo |
+| `/etc/gt/firewall.nft` | nftables: desde `wlan0` solo DHCP, DNS, HTTP e ICMP; sin forwarding |
+| `/etc/gt/gt.env` | Variables de los servicios. **Las contraseñas van como `CAMBIAR`** |
+| `/etc/systemd/system/gt-*.service`, `gt-sync.timer` | Servicios del sistema |
+| `/etc/NetworkManager/conf.d/90-gt-wlan0-unmanaged.conf` | NetworkManager no toca `wlan0` en modo AP |
+| `/etc/systemd/journald.conf.d/50-gt-persist.conf` | Journal persistente, máximo 200 MB |
+| `requirements.txt` | Paquetes Python del entorno `/opt/gt/venv` |
+| `sistema.txt` | Versiones de Python, sistema y paquetes usados |
+| `RESUMEN-campo-20261205.md` | Resumen de la puesta a punto (sin contraseñas) |
+
+## Servicios
+
+| Servicio | Arranque | Función |
 |---|---|---|
-| `app/main.py` | `/opt/gt/app/main.py` (servicio `gt-backend`) | API del portal y panel de la Pi |
-| `app/mesh.py` | `/opt/gt/app/mesh.py` (servicio `gt-mesh`) | Cola → consola UART del radio → espera del `OK` del centro, con reintentos |
-| `web/` | `/var/www/gt/` | Portal del ciudadano (`app.js`, `sw.js`) |
-| `tools/mesh-selftest.sh`, `tools/mesh_sim.py` | `/opt/gt/tools/` | Autoprueba aislada con simulador del radio y del centro |
-| `config/gt.env.ejemplo` | `/etc/gt/gt.env` | Variables (`GT_MESH_ACK_WAIT`, `CENTER_IP`…), **sin contraseñas** |
-| `config/*.service` | `/etc/systemd/system/` | Servicios `gt-backend` y `gt-mesh` |
+| `gt-ap-boot` | enabled | Al arrancar ejecuta `gt-ap-mode.sh ap`: firewall → `hostapd` → `gt-netup` (DHCP) |
+| `gt-firewall` | enabled | Carga `firewall.nft` (antes que `hostapd`) |
+| `gt-backend` | enabled | uvicorn en `127.0.0.1:8000` (usuario `gt`) |
+| `gt-mesh` | enabled | `mesh.py` (usuario `gt`, `/dev/ttyAMA3`) |
+| `nginx` | enabled | Portal en `:80` |
+| `hostapd`, `gt-netup`, `gt-dnsmasq` | disabled | Los levanta `gt-ap-boot` en orden |
 
-Protocolo con el centro en el [Documento 3](../../Documentos/03_Protocolo_Punto_Centro.md). No subir la base `gt.db`, los `.bak-*` ni las contraseñas.
+## No incluido (a propósito)
+
+- `/opt/gt/venv`: se recrea con `python3 -m venv /opt/gt/venv` y `pip install -r requirements.txt`.
+- `/opt/gt/data` (base `gt.db`, estado del radio): contiene datos personales de los reportes y hashes de contraseñas.
+- Respaldos `*.bak*`, contraseñas (`~/claves-wilink.txt`), `hostapd.conf.bak-wpa2` y los perfiles Wi-Fi de
+  NetworkManager/netplan (tienen claves de redes).
+
+## Instalar en una Pi nueva (resumen)
+
+1. Debian 13 con `hostapd`, `dnsmasq-base`, `nginx`, `nftables`, `iw`, `network-manager`, `python3-venv`.
+2. Usuario de sistema `gt`; copiar `raiz/` sobre `/`; `chown -R gt:gt /opt/gt/data` (se crea al arrancar).
+3. `python3 -m venv /opt/gt/venv && /opt/gt/venv/bin/pip install -r requirements.txt`.
+4. Completar `/etc/gt/gt.env` (contraseñas `CAMBIAR`) y dejarlo `root:gt 640`.
+5. `ln -s /etc/nginx/sites-available/gt-portal /etc/nginx/sites-enabled/` y quitar `default`.
+6. `systemctl daemon-reload && systemctl enable gt-ap-boot gt-firewall gt-backend gt-mesh nginx`.
+7. Cambiar las contraseñas del panel: `sudo -u gt /opt/gt/venv/bin/python /opt/gt/tools/cambiar_claves.py`.
+
+> `main.py` trae contraseñas por defecto para crear los 4 usuarios si no existen. Ya no son las que usa esta Pi,
+> pero en una instalación nueva hay que cambiarlas enseguida con `cambiar_claves.py`.
+
+## Documentos (`docs/`)
+
+| Archivo | Qué es |
+|---|---|
+| `MANUAL-wilink-corregido.md` | Manual de la Pi revisado contra el centro (sin contraseñas). **Usar este.** |
+| `arquitectura-accespoint.md` | Contrato Pi ↔ centro (formato, `T1`–`T7`, respuestas `OK`/`ERR`) y tareas 1–8 del 2026-12-04 |
+| `arquitectura-accespoint.diagnostico-original.md` | Diagnóstico inicial de la Pi |
+| `RESUMEN-centro-v2-20261204.md` | Resumen de la integración con el centro v2, corregido con los datos del centro |
+| `estado-gt-wilink-2026-12-05.md` | Revisión de código de la Pi (hallazgos 1–7) |
+| `tareas-pi-2026-12-05.md` | Plan de puesta a punto para campo (tareas 1–6) |
+| `tarea-pi-T7-2026-12-05.md` | Código `T7` "Seguridad / Policía" |
+

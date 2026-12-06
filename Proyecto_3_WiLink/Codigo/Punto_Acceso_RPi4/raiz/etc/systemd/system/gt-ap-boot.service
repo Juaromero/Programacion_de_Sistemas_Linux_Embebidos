@@ -1,0 +1,16 @@
+[Unit]
+Description=GT - Punto de acceso Wi-Fi al arrancar
+After=NetworkManager.service
+Wants=NetworkManager.service
+ConditionPathExists=/etc/gt/gt.env
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Se fuerza la activacion: al arrancar no hay sesion SSH que proteger.
+# La gestion remota queda por eth0.
+ExecStart=/bin/bash -c 'sleep 3; GT_FORCE=1 /opt/gt/tools/gt-ap-mode.sh ap'
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

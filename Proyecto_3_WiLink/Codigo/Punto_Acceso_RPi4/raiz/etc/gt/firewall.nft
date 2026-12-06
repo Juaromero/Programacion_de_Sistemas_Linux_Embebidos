@@ -1,0 +1,35 @@
+# GT - Segmentacion de red
+# Los clientes del AP solo acceden a DHCP, DNS y al portal web local.
+# No se habilita forwarding entre wlan0 y eth0.
+
+table inet gtfw {
+    chain input {
+        type filter hook input priority 10; policy accept;
+
+        iifname "lo" accept
+        ct state established,related accept
+
+        # Servicios del punto de encuentro
+        iifname "wlan0" icmp type echo-request accept
+        iifname "wlan0" meta l4proto ipv6-icmp accept
+        iifname "wlan0" udp dport 67 accept
+        iifname "wlan0" udp dport 53 accept
+        iifname "wlan0" tcp dport 53 accept
+        iifname "wlan0" tcp dport 80 accept
+
+        # Servicios administrativos inaccesibles desde la red publica
+        iifname "wlan0" tcp dport { 22, 1880, 1883, 3000, 4357, 4370, 8000, 8123, 18554, 18555 } drop
+        iifname "wlan0" udp dport { 1900, 5353, 5355 } drop
+
+        # Todo lo demas desde el AP se descarta
+        iifname "wlan0" drop
+    }
+
+    chain forward {
+        type filter hook forward priority 10; policy drop;
+
+        # Sin puente entre la red publica y la red de gestion.
+        iifname "wlan0" oifname "eth0" drop
+        iifname "eth0" oifname "wlan0" drop
+    }
+}

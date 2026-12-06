@@ -1,0 +1,14 @@
+[Unit]
+Description=GT - Reglas de firewall (nftables)
+After=network.target docker.service
+Wants=network.target
+Before=hostapd.service gt-netup.service gt-dnsmasq.service gt-ap-boot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet gtfw
+ExecStart=/usr/sbin/nft -f /etc/gt/firewall.nft
+
+[Install]
+WantedBy=multi-user.target

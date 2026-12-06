@@ -1,0 +1,58 @@
+#!/bin/bash
+# wisun-cli - envia uno o varios comandos a la consola del radio Wi-SUN.
+#
+#   sudo wisun-cli "wisun get wisun"
+#   sudo wisun-cli "wisun udp_client"
+#   sudo wisun-cli "wisun ping fd12:3456::b635:22ff:fe98:2361"
+#
+# Suelta gt-mesh mientras dura la consulta y lo devuelve al terminar.
+set -uo pipefail
+
+PORT="${GT_MESH_PORT:-/dev/ttyAMA3}"
+BAUD="${GT_MESH_BAUD:-115200}"
+WAS="0"
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "ejecutar con sudo" >&2
+    exit 1
+fi
+
+if systemctl is-active --quiet gt-mesh.service 2>/dev/null; then
+    WAS="1"
+    systemctl stop gt-mesh.service
+    sleep 1
+fi
+
+python3 - "$PORT" "$BAUD" "$@" <<'PY'
+import sys
+import time
+
+import serial
+
+port, baud = sys.argv[1], int(sys.argv[2])
+comandos = sys.argv[3:]
+if not comandos:
+    print("uso: wisun-cli \"comando\" [\"comando2\" ...]")
+    sys.exit(2)
+
+s = serial.Serial(port, baud, timeout=0.5, exclusive=True)
+try:
+    s.reset_input_buffer()
+    s.write(b"\r\n")
+    time.sleep(0.4)
+    s.reset_input_buffer()
+    for cmd in comandos:
+        s.write((cmd + "\r\n").encode("ascii", "ignore"))
+        time.sleep(2.5)
+        datos = s.read(s.in_waiting or 1).decode("utf-8", "replace")
+        print("$ " + cmd)
+        print(datos.rstrip())
+        print()
+        time.sleep(0.3)
+finally:
+    s.close()
+PY
+
+if [ "$WAS" = "1" ]; then
+    systemctl start gt-mesh.service >/dev/null 2>&1
+fi

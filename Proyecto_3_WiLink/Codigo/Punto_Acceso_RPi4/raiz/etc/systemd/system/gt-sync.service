@@ -1,0 +1,13 @@
+[Unit]
+Description=GT - Store-and-forward de reportes pendientes
+After=gt-backend.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=gt
+Group=gt
+EnvironmentFile=/etc/gt/gt.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/gt/venv/bin/python /opt/gt/app/sync.py
+ReadWritePaths=/opt/gt/data

@@ -7,7 +7,7 @@ Esta carpeta tiene todo el software de la red WiLink: el firmware de los radios,
 ```mermaid
 flowchart LR
     subgraph PUNTO["Punto de encuentro (GT01 LaNubia)"]
-        CEL["📱 Celular"] -- Wi-Fi --> PI["Raspberry Pi 4<br/><i>Punto_Acceso_RPi4/</i><br/>(pendiente de subir)"]
+        CEL["📱 Celular"] -- Wi-Fi --> PI["Raspberry Pi 4<br/><i>Punto_Acceso_RPi4/</i>"]
         PI -- "UART3 · consola" --> NP["Radio WS8858FLS<br/><b>nodo_socket</b>"]
     end
     subgraph POSTES["Postes"]
@@ -32,7 +32,7 @@ flowchart LR
 | [`Configuracion/`](Configuracion/) | PC del centro | **Arranca la red**: conecta el PC con su radio (`cpcd`) y crea la red Wi-SUN (`wsbrd`) |
 | [`Centro_PC/`](Centro_PC/) | PC del centro | **Recibe y atiende** los reportes: los valida, los guarda, responde al punto y los muestra a Bomberos |
 | [`Scripts/`](Scripts/) | PC del centro | **Revisa y mide** la red: qué radios hay, cuánto tardan en unirse, alcance |
-| [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/) | Raspberry Pi 4 | Portal del ciudadano y cola de envío. *Pendiente de subir* |
+| [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/) | Raspberry Pi 4 | Portal del ciudadano, cola de envío, configuración del sistema y pruebas |
 
 ## 2. Recorrido de un reporte por el código
 
@@ -164,9 +164,11 @@ Herramientas para **operar y medir** la red desde el PC del centro. Leen el esta
 
 ---
 
-## 7. Punto de acceso — [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/) *(pendiente de subir)*
+## 7. Punto de acceso — [`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/)
 
 Código de la Raspberry Pi 4 del punto GT01: portal web del ciudadano (`RED-EMERGENCIA-GT01`), API `POST /api/reports`, cola SQLite y `mesh.py`, que le dicta los reportes al radio por UART3 y reintenta hasta recibir el `OK` del centro. Protocolo en el [Documento 3](../Documentos/03_Protocolo_Punto_Centro.md).
+
+`raiz/` replica las rutas reales de la Pi (`raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`). Pruebas unitarias en `tests/` (`python3 -m unittest discover -s tests`). Instalación, servicios y documentos de campo en su [README](Punto_Acceso_RPi4/README.md).
 
 ---
 

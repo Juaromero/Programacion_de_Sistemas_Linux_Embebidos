@@ -1,0 +1,11 @@
+[Unit]
+Description=GT - Reintento periodico de sincronizacion
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=120s
+AccuracySec=15s
+Unit=gt-sync.service
+
+[Install]
+WantedBy=timers.target

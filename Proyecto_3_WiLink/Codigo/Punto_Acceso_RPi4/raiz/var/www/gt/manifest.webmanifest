@@ -1,0 +1,20 @@
+{
+  "name": "Punto de Encuentro GT01",
+  "short_name": "GT01",
+  "description": "Portal local del Gateway de Punto de Encuentro",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123a5c",
+  "theme_color": "#123a5c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

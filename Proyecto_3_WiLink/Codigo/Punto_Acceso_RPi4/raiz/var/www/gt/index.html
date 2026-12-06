@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2b46">
+  <meta name="description" content="Portal de reportes del Punto de Encuentro">
+  <title>Punto de Encuentro · Reportes</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4.5 9.5a10 10 0 0 1 15 0"/>
+          <path d="M7.5 13a6 6 0 0 1 9 0"/>
+          <circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <p class="eyebrow">Punto de encuentro</p>
+        <h1 id="gw-name">La Nubia</h1>
+      </div>
+    </div>
+    <span id="gw-status" class="pill pill--wait">Conectando</span>
+  </header>
+
+  <div id="net-banner" class="banner hidden" role="status"></div>
+
+  <main>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab is-active" data-tab="report" role="tab" aria-selected="true">
+        Reportar
+      </button>
+      <button class="tab" data-tab="staff" role="tab" aria-selected="false">
+        Organismos
+      </button>
+    </nav>
+
+    <!-- ================= REPORTAR ================= -->
+    <section id="panel-report" class="panel" role="tabpanel">
+
+      <div class="card" id="form-card">
+        <h2>Reportar una emergencia</h2>
+        <p class="hint">
+          Elegí a quién va dirigido y qué está pasando. No necesitás cuenta.
+        </p>
+
+        <form id="report-form" novalidate>
+
+          <div class="field">
+            <label for="org">¿A quién reportás?</label>
+            <div class="select-wrap">
+              <select id="org" name="org" required>
+                <option value="">Elegí el organismo…</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="help" id="org-help">Bomberos, salud o policía.</p>
+          </div>
+
+          <div class="field">
+            <label for="situacion">¿Qué está pasando?</label>
+            <div class="select-wrap">
+              <select id="situacion" name="situacion" required disabled>
+                <option value="">Primero elegí el organismo</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="sector">¿Dónde estás?</label>
+              <div class="select-wrap">
+                <select id="sector" name="sector" required>
+                  <option value="">Elegí el lugar…</option>
+                  <option>Bloque A</option>
+                  <option>Bloque B</option>
+                  <option>Bloque C</option>
+                  <option>Bloque H</option>
+                  <option>Parque La Enea</option>
+                  <option>CAI La Enea</option>
+                  <option>Clínica San Marcel</option>
+                  <option>Colegio San Pío X</option>
+                  <option>Cancha / zona verde</option>
+                  <option>Vía principal</option>
+                  <option value="otro">Otro lugar…</option>
+                </select>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field hidden" id="sector-otro-field">
+              <label for="sector_otro">Especificá el lugar</label>
+              <input id="sector_otro" name="sector_otro" maxlength="100"
+                     placeholder="Ej: Carrera 35 con Calle 98">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" maxlength="80" required
+                   autocomplete="name" placeholder="Nombre y apellido">
+          </div>
+
+          <div class="field">
+            <label for="descripcion">Contanos qué pasa</label>
+            <textarea id="descripcion" name="descripcion" rows="3" maxlength="240"
+                      required placeholder="Describí la situación en pocas palabras."></textarea>
+            <p class="help"><span id="contador">0</span>/240</p>
+          </div>
+
+          <button type="submit" class="btn btn--primary" id="submit-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+            Enviar reporte
+          </button>
+
+          <p id="form-msg" class="msg" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="card hidden" id="sent-card">
+        <div class="ok-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none"
+               stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+               stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h2 id="sent-title">Reporte registrado</h2>
+        <p class="hint" id="sent-id"></p>
+
+        <div class="delivery" id="delivery" role="status" aria-live="polite">
+          <span class="delivery__dot"></span>
+          <span class="delivery__text" id="delivery-text">Guardado en este punto…</span>
+        </div>
+        <p class="hint" id="delivery-note"></p>
+
+        <button type="button" class="btn btn--ghost" id="new-report">
+          Hacer otro reporte
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= ORGANISMOS ================= -->
+    <section id="panel-staff" class="panel hidden" role="tabpanel">
+      <div class="card" id="login-card">
+        <h2>Acceso de organismos</h2>
+        <p class="hint">
+          Solo personal autorizado. Estar en la red Wi-Fi no otorga permisos.
+        </p>
+        <form id="login-form">
+          <div class="field">
+            <label for="username">Usuario</label>
+            <input id="username" name="username" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn--primary">Ingresar</button>
+          <p id="login-msg" class="msg" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="card hidden" id="staff-card">
+        <div class="card-head">
+          <h2 id="staff-title">Reportes recibidos</h2>
+          <button id="logout" class="btn btn--ghost" type="button">Salir</button>
+        </div>
+        <p class="hint" id="staff-user"></p>
+        <div class="toolbar">
+          <div class="select-wrap select-wrap--sm">
+            <select id="filtro-estado">
+              <option value="">Todos los estados</option>
+              <option value="nuevo">Nuevos</option>
+              <option value="en_revision">En revisión</option>
+              <option value="en_atencion">En atención</option>
+              <option value="resuelto">Resueltos</option>
+              <option value="cerrado">Cerrados</option>
+            </select>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <button id="refresh" class="btn btn--ghost" type="button">Actualizar</button>
+        </div>
+        <div id="staff-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footer-status">Operación local · sin dependencia de Internet</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

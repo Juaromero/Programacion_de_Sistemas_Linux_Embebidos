@@ -1,0 +1,15 @@
+[Unit]
+Description=GT - Direccion IP y DHCP del punto de acceso
+After=hostapd.service network.target
+Wants=hostapd.service
+ConditionPathExists=/sys/class/net/wlan0
+
+[Service]
+ExecCondition=/bin/sh -c 'systemctl is-active --quiet hostapd.service'
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/gt-netup.sh
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

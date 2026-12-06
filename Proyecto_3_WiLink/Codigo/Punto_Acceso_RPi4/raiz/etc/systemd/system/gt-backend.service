@@ -1,0 +1,24 @@
+[Unit]
+Description=GT - Backend local (FastAPI + SQLite)
+After=network.target
+
+[Service]
+Type=simple
+User=gt
+Group=gt
+WorkingDirectory=/opt/gt/app
+EnvironmentFile=/etc/gt/gt.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/gt/venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/gt/data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

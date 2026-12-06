@@ -122,7 +122,7 @@ El programa del centro se corre directamente desde la carpeta [`Codigo/Centro_PC
 
 ## 4. Punto de acceso (Raspberry Pi 4)
 
-Punto **GT01 «LaNubia»**. *Pendiente:* subir su código a [`Codigo/Punto_Acceso_RPi4/`](Codigo/Punto_Acceso_RPi4/).
+Punto **GT01 «LaNubia»**. Código, configuración y pasos de instalación en [`Codigo/Punto_Acceso_RPi4/`](Codigo/Punto_Acceso_RPi4/README.md).
 
 | Pieza | Dónde | Qué hace |
 |---|---|---|

@@ -1,0 +1,29 @@
+[Unit]
+Description=GT - Puente UART al radio Wi-SUN (nodo SoC Socket)
+After=gt-backend.service
+Wants=gt-backend.service
+ConditionPathExists=/etc/gt/gt.env
+
+[Service]
+Type=simple
+User=gt
+Group=gt
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/gt/app
+EnvironmentFile=/etc/gt/gt.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/gt/venv/bin/python /opt/gt/app/mesh.py
+Restart=always
+RestartSec=5
+RuntimeDirectory=gt
+RuntimeDirectoryMode=0750
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/gt/data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

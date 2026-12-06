@@ -1,0 +1,15 @@
+[Unit]
+Description=GT - DHCP y DNS local del punto de encuentro
+After=network.target
+ConditionPathExists=/sys/class/net/wlan0
+
+[Service]
+ExecCondition=/bin/sh -c 'systemctl is-active --quiet hostapd.service'
+Type=simple
+ExecStartPre=/usr/sbin/dnsmasq --test --conf-file=/etc/dnsmasq.d/gt.conf
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/dnsmasq.d/gt.conf
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
