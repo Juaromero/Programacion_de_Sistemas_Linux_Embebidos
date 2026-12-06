@@ -404,9 +404,9 @@ No necesitan radios: `centro.py` y `probar.py` corren en el mismo PC. `probar.py
 3. Terminal B:
    ```bash
    cd $WILINK/Codigo/Centro_PC
-   { date; python3 probar.py; } 2>&1 | tee ~/evidencias/UT-SW-01_probar.log
+   { date; python3 herramientas/probar.py; } 2>&1 | tee ~/evidencias/UT-SW-01_probar.log
    echo "ENEA|1|T2|C1|S1|Carlos Gomez|Frente a la iglesia|Otro contenido" | nc -6 -u -w 2 ::1 1234 2>&1 | tee -a ~/evidencias/UT-SW-01_probar.log
-   { date; python3 ver.py --db /tmp/prueba.db; } 2>&1 | tee ~/evidencias/UT-SW-01_ver.log
+   { date; python3 herramientas/ver.py --db /tmp/prueba.db; } 2>&1 | tee ~/evidencias/UT-SW-01_ver.log
    ```
    El `echo … | nc` envía el turno 1 **con otro contenido**, caso que `probar.py` no trae.
 4. Revisar en la salida, mensaje por mensaje:

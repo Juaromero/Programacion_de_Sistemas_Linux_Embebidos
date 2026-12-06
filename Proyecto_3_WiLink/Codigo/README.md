@@ -138,15 +138,15 @@ Programa en **Python 3, solo con la biblioteca estándar** (no hay que instalar 
 | `red.py` | Lee de `wsbrd` por **D-Bus** los radios conocidos y el árbol de rutas RPL. Calcula la IPv6 de cada uno, su padre, los saltos al centro y la señal, y les hace **ping cada 60 s** para mostrar solo los que están en línea | El **estado de la malla** que ve Bomberos en el panel |
 | `web/index.html`, `app.js`, `app.css` | **Panel de Bomberos**: emergencias *sin ver* ordenadas por prioridad (en rojo si llevan más de 5 min), *ya vistas*, personas a salvo, radios en la red y otros mensajes. Se actualiza en vivo y suena con los críticos | La **interfaz gráfica** del sistema para quien atiende |
 | `web/fonts/` | Fuente Ubuntu Sans y su licencia, para que el panel se vea igual **sin internet** | — |
-| `ver.py` | Muestra en la terminal lo guardado (emergencias activas, a salvo, faltantes, mensajes) | Consulta rápida sin navegador |
-| `probar.py` | **Simula un punto de acceso**: envía mensajes de prueba (válidos, duplicados, con errores) al centro y muestra la respuesta | Probar el centro **sin radios** (pruebas UT-SW de la matriz) |
+| `herramientas/ver.py` | Muestra en la terminal lo guardado (emergencias activas, a salvo, faltantes, mensajes) | Consulta rápida sin navegador |
+| `herramientas/probar.py` | **Simula un punto de acceso**: envía mensajes de prueba (válidos, duplicados, con errores) al centro y muestra la respuesta | Probar el centro **sin radios** (pruebas UT-SW de la matriz) |
 
 **Uso** (sin `sudo`: los puertos 1234 y 8080 no lo necesitan, y con `sudo` la base quedaría a nombre del administrador):
 ```bash
 python3 centro.py                    # UDP 1234 + panel en http://localhost:8080
 python3 centro.py --pin 4321         # el panel pide un PIN
-python3 probar.py                    # prueba local, sin radios
-python3 ver.py [--todos]
+python3 herramientas/probar.py                    # prueba local, sin radios
+python3 herramientas/ver.py [--todos]
 ```
 
 ---

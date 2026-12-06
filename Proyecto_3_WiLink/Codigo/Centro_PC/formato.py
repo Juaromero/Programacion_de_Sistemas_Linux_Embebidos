@@ -7,7 +7,7 @@ El centro acepta DOS formatos de reporte (texto UDP, puerto 1234):
        PUNTO|turno|Tn|Cn|Sn|nombre|referencia|detalle
        ENEA|20|T1|C2|S1|Carlos Gomez|Frente a la iglesia|Persona herida
 
-   T = situación (T1..T6), C = cuántas personas (C1..C4, o C0 = sin dato),
+   T = situación (T1..T7), C = cuántas personas (C1..C4, o C0 = sin dato),
    S = dónde ocurre: S1..S5 si el punto está en PUNTOS, o el sector como texto libre ('_' = espacio).
    Por el límite de la consola del radio (255 caracteres con nodo_socket), el final puede llegar cortado:
    referencia y detalle son opcionales y se aceptan incompletos.
@@ -29,6 +29,7 @@ TIPOS = {
     "F": ("Incendio", "Fire", 1),
     "I": ("Infraestructura", "Infra", 2),
     "O": ("Otro", "Other", 3),
+    "P": ("Seguridad", "Security", 2),
     "B": ("Estoy a salvo", "Safety", 4),
 }
 TIPO_A_SALVO = "B"
@@ -41,6 +42,7 @@ SITUACIONES = {   # código del formulario -> (tipo interno, texto que vio el ci
     "T4": ("I", "Daño estructural / vía cerrada"),
     "T5": ("R", "Persona extraviada / búsqueda"),
     "T6": ("O", "Solicitud de agua / albergue / ayuda"),
+    "T7": ("P", "Seguridad / Policía"),       # robo, riña, amenaza… (agregado 2026-12-05)
 }
 CANTIDADES = {
     "C0": "",                       # el punto no preguntó cuántas personas (no se muestra)
@@ -65,6 +67,16 @@ PUNTOS = {
         },
     },
 }
+
+# Reportes de prueba: un punto cuyo nombre empieza con PRUEBA (PRUEBA, PRUEBA_PI…) se guarda y se
+# responde igual que cualquier otro, pero el panel lo muestra aparte: no suena, no cuenta como
+# emergencia sin ver y sus turnos no generan avisos de "turnos que no llegaron".
+PREFIJO_PRUEBA = "PRUEBA"
+
+
+def es_prueba(punto: str) -> bool:
+    return str(punto).upper().startswith(PREFIJO_PRUEBA)
+
 
 LIMITES = {"punto": 20, "ubicacion": 80, "nombre": 35, "referencia": 40, "detalle": 80}
 MAX_BYTES = 256

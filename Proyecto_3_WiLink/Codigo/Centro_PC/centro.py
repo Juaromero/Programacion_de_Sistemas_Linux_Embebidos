@@ -48,13 +48,21 @@ def firma(con):
     return f"{tuple(a)}{tuple(b)}{tuple(c)}"
 
 
+# Reportes de prueba (punto PRUEBA…): fuera de la cola de emergencias. GLOB distingue mayúsculas,
+# por eso se compara con UPPER(punto).
+REAL = f"UPPER(punto) NOT GLOB '{formato.PREFIJO_PRUEBA}*'"
+PRUEBA = f"UPPER(punto) GLOB '{formato.PREFIJO_PRUEBA}*'"
+
+
 def estado_general(con):
     ahora = time.time()
     sin_ver = filas(con.execute(
-        "SELECT * FROM reportes WHERE estado='nuevo' ORDER BY prioridad, recibido_en"))
+        f"SELECT * FROM reportes WHERE estado='nuevo' AND {REAL} ORDER BY prioridad, recibido_en"))
     vistos = filas(con.execute(
-        "SELECT * FROM reportes WHERE estado<>'nuevo' ORDER BY COALESCE(cambiado_en, recibido_en) DESC LIMIT 40"))
-    for r in sin_ver + vistos:
+        f"SELECT * FROM reportes WHERE estado<>'nuevo' AND {REAL}"
+        " ORDER BY COALESCE(cambiado_en, recibido_en) DESC LIMIT 40"))
+    pruebas = filas(con.execute(f"SELECT * FROM reportes WHERE {PRUEBA} ORDER BY recibido_en DESC LIMIT 20"))
+    for r in sin_ver + vistos + pruebas:
         r["nombre_tipo"] = formato.TIPOS[r["tipo"]][0]
         r["radicado"] = formato.radicado("reportes", r["n"])
     salvos = filas(con.execute("SELECT * FROM a_salvo ORDER BY recibido_en DESC"))
@@ -62,11 +70,12 @@ def estado_general(con):
         "ahora": ahora,
         "sin_ver": sin_ver,
         "vistos": vistos,
+        "pruebas": pruebas,
         "a_salvo": salvos,
-        "faltantes": almacen.huecos(con),
+        "faltantes": {p: n for p, n in almacen.huecos(con).items() if not formato.es_prueba(p)},
         "libres": filas(con.execute("SELECT * FROM mensajes_libres ORDER BY id DESC LIMIT 30")),
         "vistos_24h": con.execute(
-            "SELECT COUNT(*) FROM reportes WHERE estado<>'nuevo' AND cambiado_en >= ?",
+            f"SELECT COUNT(*) FROM reportes WHERE estado<>'nuevo' AND {REAL} AND cambiado_en >= ?",
             (ahora - 24 * 3600,)).fetchone()[0],
         "demora_seg": DEMORA_SEG,
     }
@@ -141,6 +150,8 @@ class Panel(BaseHTTPRequestHandler):
             return self.eventos()
         if url.path == "/api/red":
             return self.enviar(200, red.leer())
+        if url.path == "/api/salud":
+            return self.enviar(200, red.salud())
         con = almacen.abrir(self.db)
         try:
             if url.path == "/api/estado":

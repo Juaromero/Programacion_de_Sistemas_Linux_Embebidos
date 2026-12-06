@@ -211,8 +211,8 @@ Los comandos se escriben desde la carpeta `Proyecto_3_WiLink` del repositorio.
 | `python3 wisun_nodos.py [--todos] [--sin-ping]` | PC del centro, `Codigo/Scripts` | Radios conectados, padre, saltos, señal e IPv6 |
 | `bash revisar.sh` | PC del centro, `Codigo/Scripts` | Revisión rápida de la red, el receptor y el panel |
 | `sudo python3 medir_alcance.py [ipv6]` | PC del centro, `Codigo/Scripts` | Pruebas de alcance |
-| `python3 ver.py` | PC del centro, `Codigo/Centro_PC` | Ver lo guardado desde la terminal |
-| `python3 probar.py` | PC del centro, `Codigo/Centro_PC` | Simula un punto de acceso (11 mensajes) |
+| `python3 herramientas/ver.py` | PC del centro, `Codigo/Centro_PC` | Ver lo guardado desde la terminal |
+| `python3 herramientas/probar.py` | PC del centro, `Codigo/Centro_PC` | Simula un punto de acceso (11 mensajes) |
 | `wisun get wisun` | Consola del radio | Estado de unión |
 | `wisun udp_client` / `socket_write` / `socket_read` | Consola del radio | Enviar y leer UDP |
 | `echo hola \| nc -6 -u -w 10 <ipv6-del-radio> 1234` | PC del centro | Probar un radio con su servidor de eco UDP |

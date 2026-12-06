@@ -126,7 +126,7 @@ Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) 
 
 | ID | Procedimiento | Criterio de aceptación |
 |---|---|---|
-| UT-SW-01..04 | `python3 probar.py` contra `centro.py` en marcha | Cada uno de los 11 mensajes recibe la respuesta esperada (`OK`, `ERR` o ninguna) |
+| UT-SW-01..04 | `python3 herramientas/probar.py` contra `centro.py` en marcha | Cada uno de los 11 mensajes recibe la respuesta esperada (`OK`, `ERR` o ninguna) |
 | UT-SW-05 | Enviar un reporte con `<script>` en el detalle | El panel lo muestra como texto |
 | UT-SW-06 | Lanzar un segundo `centro.py` | Termina con un mensaje claro de puerto ocupado |
 

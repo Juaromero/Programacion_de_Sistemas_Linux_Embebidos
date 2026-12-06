@@ -9,6 +9,9 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let desfase = 0, datos = null, conocidos = null, sonido = false, audio = null;
+let caidoDesde = null;          // hora (local) en que se perdió la conexión con centro.py
+let salud = null;               // {kit, cpcd, wsbrd, tun0} de /api/salud
+const RECORDAR_CRITICA_SEG = 60, RECORDAR_OTRA_SEG = 180, RECORDAR_FALLA_SEG = 60;
 
 const ahora = () => Date.now() / 1000 + desfase;
 const horaDe = (t) => new Date(t * 1000).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
@@ -43,6 +46,58 @@ function marcarEnlace(estado) {
   const e = $("enlace");
   e.className = "enlace " + estado;
   e.textContent = { vivo: "En vivo", caido: "Sin conexión con el centro", "": "Conectando…" }[estado];
+  const antes = caidoDesde;
+  if (estado === "caido" && !caidoDesde) caidoDesde = Date.now();
+  if (estado === "vivo") caidoDesde = null;
+  if (Boolean(antes) !== Boolean(caidoDesde)) {
+    document.body.classList.toggle("desconectado", Boolean(caidoDesde));
+    if (datos) pintarSinVer(conocidos);
+  }
+  pintarAlertas();
+}
+
+/* ── Fallas que impiden recibir emergencias: franja roja a todo lo ancho ── */
+const horaSeg = (ms) => new Date(ms).toLocaleTimeString("es-CO", { hour12: false });
+function fallas() {
+  const f = [];
+  if (caidoDesde) {
+    f.push({ titulo: `Sin conexión con el centro desde las ${horaSeg(caidoDesde)}`,
+      texto: "Esta pantalla no está recibiendo datos: lo que ves puede estar desactualizado y las emergencias nuevas no aparecerán. Revisa que <code>centro.py</code> siga corriendo en el PC." });
+    return f;                                   // sin conexión no se sabe nada más
+  }
+  if (!salud) return f;
+  if (!salud.kit) {
+    f.push({ titulo: "El kit del centro está desconectado (USB)",
+      texto: "Sin el kit no hay red Wi-SUN: <b>no pueden llegar reportes</b>. Revisa el cable USB del kit y luego enciende la red: <code>sudo systemctl start wisun-borderrouter</code>" });
+  } else if (salud.wsbrd !== "active") {
+    f.push({ titulo: "La red Wi-SUN está apagada",
+      texto: `El router de borde ${{ failed: "falló", activating: "está intentando arrancar" }[salud.wsbrd] || "no está corriendo"}: <b>no pueden llegar reportes</b>. Enciéndela: <code>sudo systemctl start wisun-borderrouter</code>` });
+  } else if (!salud.tun0) {
+    f.push({ ambar: true, titulo: "La red Wi-SUN está arrancando",
+      texto: "Todavía no hay red: los radios tardan unos minutos en volver a conectarse." });
+  }
+  return f;
+}
+let firmaFallas = "";
+function pintarAlertas() {
+  const f = fallas();
+  $("alertas").innerHTML = f.map((a) => `<div class="alerta${a.ambar ? " ambar" : ""}">
+      <span class="alerta-icono" aria-hidden="true">!</span>
+      <div><strong class="alerta-titulo">${a.titulo}</strong>${a.texto}</div></div>`).join("");
+  const graves = f.filter((a) => !a.ambar).map((a) => a.titulo.split(" desde")[0]).join("|");
+  if (graves && graves !== firmaFallas) pitar("falla");          // suena al aparecer una falla nueva
+  firmaFallas = graves;
+}
+
+async function cargarSalud() {
+  try {
+    salud = await api("/api/salud");
+    if (caidoDesde && fuente && fuente.readyState === EventSource.OPEN) marcarEnlace("vivo");
+    else pintarAlertas();
+  } catch (e) {
+    // Solo un error de red es "sin conexión"; un HTTP 404 (centro.py viejo sin /api/salud) no lo es.
+    if (e instanceof TypeError) marcarEnlace("caido");
+  }
 }
 
 let fuente = null;
@@ -51,7 +106,10 @@ function conectarEventos() {
   fuente = new EventSource(`/api/eventos?pin=${encodeURIComponent(pin())}`);
   fuente.addEventListener("cambio", () => { marcarEnlace("vivo"); cargar(); });
   fuente.onopen = () => marcarEnlace("vivo");
-  fuente.onerror = () => marcarEnlace("caido");   // EventSource reintenta solo
+  // EventSource reintenta solo: un corte de un par de segundos no se anuncia como falla.
+  fuente.onerror = () => setTimeout(() => {
+    if (fuente.readyState !== EventSource.OPEN) marcarEnlace("caido");
+  }, 4000);
 }
 
 async function cargar() {
@@ -61,7 +119,7 @@ async function cargar() {
     const llegan = conocidos ? d.sin_ver.filter((r) => !conocidos.has(r.n)) : [];
     datos = d;
     pintarTodo(conocidos);
-    if (llegan.length) pitar(llegan.some((r) => r.prioridad === 1));
+    if (llegan.length) pitar(llegan.some((r) => r.prioridad === 1) ? "critica" : "normal");
     conocidos = new Set(d.sin_ver.map((r) => r.n));
   } catch (e) {
     if (e.message !== "pin") marcarEnlace("caido");
@@ -73,6 +131,7 @@ function pintarTodo(previos) {
   pintarSinVer(previos);
   pintarVistos();
   pintarSalvo();
+  pintarPruebas();
   pintarLibres();
   const n = datos.sin_ver.length;
   document.title = n ? `(${n}) Sin ver · WILINK` : "WILINK · Centro";
@@ -90,28 +149,55 @@ function donde(r) {
     : esc(r.ubicacion);
 }
 
+// La prioridad se dice con texto además del color (no depender solo del color).
+const NIVEL = { 1: "Crítica", 2: "Alta", 3: "Media", 4: "Baja" };
+const MUCHAS = new Set(["6 a 15 personas", "Más de 15 personas"]);   // C3 y C4 (formato.CANTIDADES)
+
 function tarjeta(r, esNueva) {
   const k = espera(r);
+  const que = esc(r.situacion || r.nombre_tipo);
+  const personas = r.cantidad
+    ? `<span class="personas${MUCHAS.has(r.cantidad) ? " muchas" : ""}">${esc(r.cantidad)}</span>` : "";
   const extra = [
-    r.cantidad ? `${esc(r.cantidad)}` : "",
     `Reporta ${esc(r.nombre) || "sin nombre"}`,
-    `Punto ${esc(r.punto)}, turno ${r.numero}`,
+    `${esc(r.punto)} · turno ${r.numero}`,
     r.recepciones > 1 ? `llegó ${r.recepciones} veces` : "",
   ].filter(Boolean).join(" · ");
-  return `<article class="tarjeta p${r.prioridad}${esNueva ? " nueva" : ""}">
+  return `<article class="tarjeta p${r.prioridad}${esNueva ? " nueva" : ""}" data-n="${r.n}">
     <div class="espera ${k.clase}" data-reloj="${r.n}"><span class="t">${k.texto}</span><span class="que">esperando</span></div>
     <div class="cuerpo">
-      <h3 class="situacion">${esc(r.situacion || r.nombre_tipo)}</h3>
+      <div class="linea-1">
+        <span class="nivel">${NIVEL[r.prioridad] || "—"}</span>
+        <h3 class="situacion">${que}</h3>
+        ${personas}
+      </div>
       <p class="donde">${donde(r)}</p>
-      ${r.detalle ? `<p class="cita">“${esc(r.detalle)}”</p>` : ""}
+      ${r.detalle ? `<p class="cita" title="${esc(r.detalle)}">“${esc(r.detalle)}”</p>` : ""}
       <p class="extra">${extra}</p>
       ${r.aviso ? `<p class="aviso">${esc(r.aviso)}</p>` : ""}
     </div>
-    <button class="boton-visto" type="button" data-visto="${r.n}" aria-label="Marcar como visto: ${esc(r.situacion || r.nombre_tipo)}">
+    <button class="boton-visto" type="button" data-visto="${r.n}" aria-label="Marcar como visto: ${que}">
       <span class="ojo" aria-hidden="true">✓</span>Visto
     </button>
   </article>`;
 }
+
+/* ── "Hay más abajo": que nada quede fuera de la vista sin avisar ── */
+function revisarAbajo() {
+  const aviso = $("mas-abajo");
+  if (!datos || caidoDesde) { aviso.hidden = true; return; }
+  const abajo = [...document.querySelectorAll("#sin-ver .tarjeta")]
+    .filter((t) => t.getBoundingClientRect().top > innerHeight - 40);
+  if (!abajo.length) { aviso.hidden = true; return; }
+  const criticas = abajo.filter((t) => t.classList.contains("p1")).length;
+  aviso.innerHTML = `↓ ${abajo.length} ${abajo.length === 1 ? "emergencia más" : "emergencias más"} abajo` +
+    (criticas ? ` <b>(${criticas} ${criticas === 1 ? "crítica" : "críticas"})</b>` : "");
+  aviso.classList.toggle("con-criticas", criticas > 0);
+  aviso.dataset.ir = abajo[0].dataset.n;
+  aviso.hidden = false;
+}
+addEventListener("scroll", revisarAbajo, { passive: true });
+addEventListener("resize", revisarAbajo);
 
 function pintarSinVer(previos) {
   const n = datos.sin_ver.length;
@@ -119,9 +205,13 @@ function pintarSinVer(previos) {
   $("n-sin-ver").classList.toggle("cero", n === 0);
   $("sin-ver").innerHTML = n
     ? datos.sin_ver.map((r) => tarjeta(r, previos && !previos.has(r.n))).join("")
-    : `<div class="todo-visto"><span class="marca-ok" aria-hidden="true">✓</span>
-        <div><b>Todo visto.</b><br>Las emergencias que lleguen por radio aparecen aquí.</div></div>`;
+    : caidoDesde
+      ? `<div class="todo-visto desconocido"><span class="marca-ok" aria-hidden="true">?</span>
+          <div><b>No se sabe si hay emergencias.</b><br>Esta pantalla perdió la conexión con el centro.</div></div>`
+      : `<div class="todo-visto"><span class="marca-ok" aria-hidden="true">✓</span>
+          <div><b>Todo visto.</b><br>Las emergencias que lleguen por radio aparecen aquí.</div></div>`;
 
+  revisarAbajo();
   const falt = Object.entries(datos.faltantes);
   $("aviso-faltantes").innerHTML = falt.length
     ? `<div class="faltantes"><b>Turnos que no llegaron:</b> ${falt.map(([p, n]) => `${esc(p)} ${n.join(", ")}`).join("; ")}
@@ -150,6 +240,16 @@ function pintarSalvo() {
       <span class="nombre">${esc(r.nombre) || "Sin nombre"}</span><span class="cuando">${horaDe(r.recibido_en)}</span>
       <span class="detalle">${esc(r.ubicacion)}, punto ${esc(r.punto)}</span></li>`).join("")
     || `<li class="vacio-chico">${q ? "Nadie con ese nombre o lugar." : "Todavía nadie ha reportado que está a salvo."}</li>`;
+}
+
+function pintarPruebas() {
+  const p = datos.pruebas || [];
+  $("n-pruebas").textContent = p.length;
+  $("pruebas").innerHTML = p.map((r) => `<li>
+      <span class="v-hora">${horaDe(r.recibido_en)}</span>
+      <span><b>${esc(r.situacion || r.nombre_tipo)}</b> · ${donde(r)}
+        <small>${esc(r.punto)} · turno ${r.numero} · ${esc(r.radicado)}${r.detalle ? ` · “${esc(r.detalle)}”` : ""}</small></span></li>`).join("")
+    || `<li class="vacio-chico">No han llegado reportes de prueba.</li>`;
 }
 
 function pintarLibres() {
@@ -202,39 +302,89 @@ async function cambiar(n, estado, boton) {
   }
   cargar();
 }
+const marcadas = [];            // las que se marcaron en ESTA pantalla, para deshacer con Z
+function marcarVisto(b) {
+  marcadas.push(+b.dataset.visto);
+  cambiar(+b.dataset.visto, "visto", b);
+}
 $("sin-ver").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-visto]");
-  if (b) cambiar(+b.dataset.visto, "visto", b);
+  if (b) marcarVisto(b);
+});
+
+/* ── Teclado: V = marcar vista la primera (la más urgente) · Z = deshacer la última que marqué ── */
+document.addEventListener("keydown", (ev) => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
+  if (ev.target.closest("input, textarea, select, dialog") || caidoDesde || !datos) return;
+  const k = ev.key.toLowerCase();
+  if (k === "v") {
+    const b = document.querySelector("#sin-ver button[data-visto]:not(:disabled)");
+    if (b) { ev.preventDefault(); marcarVisto(b); }
+  } else if (k === "z") {
+    const vistos = new Set(datos.vistos.map((r) => r.n));
+    while (marcadas.length && !vistos.has(marcadas[marcadas.length - 1])) marcadas.pop();
+    const n = marcadas.pop();
+    const b = n && document.querySelector(`#vistos button[data-deshacer="${n}"]`);
+    if (b) { ev.preventDefault(); cambiar(n, "nuevo", b); }
+  }
+});
+$("mas-abajo").addEventListener("click", (ev) => {
+  const t = document.querySelector(`#sin-ver .tarjeta[data-n="${ev.currentTarget.dataset.ir}"]`);
+  if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 $("vistos").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-deshacer]");
   if (b) cambiar(+b.dataset.deshacer, "nuevo", b);
 });
 
-/* ── Sonido: suena cuando llega una emergencia nueva ────────── */
-function pitar(critica) {
+/* ── Sonido ─────────────────────────────────────────────────────
+   critica: 3 pitidos agudos · normal: 1 pitido · falla: 2 tonos graves que bajan.
+   Mientras haya algo sin ver, se repite un recordatorio (las alarmas no se apagan solas). */
+const SONIDOS = {
+  critica: [[0, 880], [0.3, 880], [0.6, 880]],
+  normal: [[0, 880]],
+  falla: [[0, 660], [0.35, 440], [0.9, 660], [1.25, 440]],
+};
+let ultimoSonido = 0;
+function pitar(tipo) {
   if (!sonido) return;
   audio = audio || new AudioContext();
-  (critica ? [0, 0.3, 0.6] : [0]).forEach((t) => {
+  ultimoSonido = Date.now();
+  for (const [t, f] of SONIDOS[tipo] || SONIDOS.normal) {
     const o = audio.createOscillator(), g = audio.createGain();
-    o.frequency.value = 880; o.connect(g); g.connect(audio.destination);
+    o.frequency.value = f; o.connect(g); g.connect(audio.destination);
     g.gain.setValueAtTime(0.22, audio.currentTime + t);
-    g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + t + 0.22);
-    o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.25);
-  });
+    g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + t + 0.26);
+    o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.3);
+  }
 }
-$("sonido").addEventListener("click", (e) => {
-  sonido = !sonido;
-  e.currentTarget.setAttribute("aria-pressed", String(sonido));
-  e.currentTarget.textContent = sonido ? "Sonido activado" : "Activar sonido";
-  if (sonido) pitar(false);
-});
+function recordar() {
+  if (!sonido || !datos) return;
+  const pasado = (Date.now() - ultimoSonido) / 1000;
+  if (fallas().some((a) => !a.ambar)) { if (pasado >= RECORDAR_FALLA_SEG) pitar("falla"); return; }
+  if (caidoDesde) return;
+  if (datos.sin_ver.some((r) => r.prioridad === 1)) { if (pasado >= RECORDAR_CRITICA_SEG) pitar("critica"); }
+  else if (datos.sin_ver.length && pasado >= RECORDAR_OTRA_SEG) pitar("normal");
+}
+function ponerSonido(activo) {
+  sonido = activo;
+  const b = $("sonido");
+  b.setAttribute("aria-pressed", String(sonido));
+  b.textContent = sonido ? "Sonido activado" : "Activar sonido";
+  $("aviso-sonido").hidden = sonido;
+  if (sonido) pitar("normal");
+}
+$("sonido").addEventListener("click", () => ponerSonido(!sonido));
+$("activar-sonido").addEventListener("click", () => ponerSonido(true));
 $("buscar-salvo").addEventListener("input", () => datos && pintarSalvo());
 
 /* ── Arranque ───────────────────────────────────────────────── */
 setInterval(actualizarRelojes, 1000);
 setInterval(cargarRed, 60000);
+setInterval(cargarSalud, 10000);
+setInterval(recordar, 5000);
 conectarEventos();
 cargar();
 cargarRed();
+cargarSalud();
 actualizarRelojes();

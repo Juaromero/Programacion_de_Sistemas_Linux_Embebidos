@@ -1,6 +1,7 @@
 """Estado de la red Wi-SUN: radios que conoce wsbrd (D-Bus) y cuáles responden AHORA (ping cada 60 s)."""
 
 import json
+import os
 import subprocess
 import threading
 import time
@@ -47,6 +48,28 @@ def _revisar(ips):
         return {ip: _vivos[ip] for ip in ips}
 
 
+KIT = "/dev/serial/by-id/usb-Silicon_Labs_J-Link_Pro_OB_border_router_000440331480-if00"
+
+
+def _servicio(nombre):
+    """'active', 'inactive', 'failed', 'activating'… según systemd (no toca D-Bus de wsbrd)."""
+    try:
+        r = subprocess.run(["systemctl", "is-active", nombre], capture_output=True, text=True, timeout=3)
+        return r.stdout.strip() or "desconocido"
+    except Exception:
+        return "desconocido"
+
+
+def salud():
+    """Estado rápido de lo que necesita el centro para recibir reportes. Barato: se consulta cada 10 s."""
+    return {
+        "kit": os.path.exists(KIT),                         # kit RCP conectado por USB
+        "cpcd": _servicio("cpcd"),
+        "wsbrd": _servicio("wisun-borderrouter"),
+        "tun0": os.path.exists("/sys/class/net/tun0"),      # wsbrd terminó de arrancar
+    }
+
+
 def _leer(prop):
     r = subprocess.run(BUS + [prop], capture_output=True, text=True, timeout=5)
     if r.returncode != 0:
@@ -66,6 +89,9 @@ def _iid(mac):
 
 def leer():
     """Devuelve {"radios": [...]} o {"error": "..."} si wsbrd no está disponible."""
+    # Si wsbrd está apagado NO se consulta su D-Bus: la activación por D-Bus lo volvería a encender solo.
+    if _servicio("wisun-borderrouter") != "active":
+        return {"error": "la red Wi-SUN (wsbrd) está apagada"}
     try:
         nodos = _leer("Nodes")
     except Exception as e:                                  # wsbrd apagado, sin permisos, etc.

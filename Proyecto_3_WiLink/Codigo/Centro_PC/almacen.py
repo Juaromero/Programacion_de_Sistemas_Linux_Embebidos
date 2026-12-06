@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS reportes (
     punto        TEXT    NOT NULL,
     numero       INTEGER NOT NULL,
     huella       TEXT    NOT NULL,
-    tipo         TEXT    NOT NULL,                   -- R S F I O
+    tipo         TEXT    NOT NULL,                   -- R S F I O P
     categoria    TEXT    NOT NULL,                   -- CAP 1.2
     prioridad    INTEGER NOT NULL,                   -- 1 = más urgente
     ubicacion    TEXT    NOT NULL,

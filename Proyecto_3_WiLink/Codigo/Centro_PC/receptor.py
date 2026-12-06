@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Receptor del centro: escucha los mensajes UDP que llegan por la red Wi-SUN y los guarda.
 
-Uso (en la Pi 5, con cpcd y wsbrd corriendo):
+Lo usa centro.py. También se puede correr solo, sin panel (con cpcd y wsbrd corriendo):
     python3 receptor.py                       # puerto 1234, base de datos reportes.db
     python3 receptor.py --db /ruta/otra.db --puerto 1234
 
@@ -10,6 +10,7 @@ Reemplaza al "buzón" de prueba. Solo usa la biblioteca estándar de Python.
 
 import argparse
 import asyncio
+import os
 import socket
 import time
 
@@ -69,14 +70,15 @@ class Receptor(asyncio.DatagramProtocol):
             print(f"{hora()} 🟢 A SALVO   {codigo}  {rep['nombre'] or '(sin nombre)'} en {rep['ubicacion']}  [{quien}]")
         else:
             extra = f"  ({rep['cantidad']})" if rep.get("cantidad") else ""
-            print(f"{hora()} {ICONO[rep['prioridad']]} {codigo}  {(rep['situacion'] or rep['nombre_tipo']).upper()}{extra}"
+            icono = "🧪 PRUEBA" if formato.es_prueba(rep["punto"]) else ICONO[rep["prioridad"]]
+            print(f"{hora()} {icono} {codigo}  {(rep['situacion'] or rep['nombre_tipo']).upper()}{extra}"
                   f"  |  {rep['ubicacion']}  |  {rep['nombre'] or '(sin nombre)'}"
                   f"{'  |  ' + rep['detalle'] if rep.get('detalle') else ''}  [{quien}, desde {origen}]")
         self.responder(formato.respuesta_ok(rep, codigo), direccion)
         self.avisar_huecos()
 
     def avisar_huecos(self):
-        actuales = almacen.huecos(self.con)
+        actuales = {p: n for p, n in almacen.huecos(self.con).items() if not formato.es_prueba(p)}
         for punto, faltan in actuales.items():
             nuevos = [k for k in faltan if k not in self.faltaban.get(punto, [])]
             if nuevos:
@@ -113,7 +115,8 @@ async def escuchar(db: str, sock: socket.socket):
 async def main():
     ap = argparse.ArgumentParser(description="Receptor UDP del centro de recepción")
     ap.add_argument("--puerto", type=int, default=formato.PUERTO)
-    ap.add_argument("--db", default="reportes.db", help="archivo SQLite")
+    ap.add_argument("--db", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "reportes.db"),
+                    help="archivo SQLite")
     args = ap.parse_args()
     print("Ctrl+C para salir.")
     await escuchar(args.db, crear_socket(args.puerto))

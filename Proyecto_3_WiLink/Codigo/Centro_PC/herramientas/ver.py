@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Muestra lo que hay guardado en el centro (mientras se hace el panel web).
+"""Muestra en la terminal lo que hay guardado en el centro (la base real, solo lectura de datos).
 
 Uso:
     python3 ver.py                 # emergencias activas, a salvo, faltantes y mensajes
@@ -8,6 +8,12 @@ Uso:
 """
 
 import argparse
+import os
+import sys
+
+# Usa los módulos y la base de Centro_PC, la carpeta de arriba.
+CENTRO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, CENTRO)
 import time
 
 import almacen
@@ -23,7 +29,7 @@ def hace(t):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default="reportes.db")
+    ap.add_argument("--db", default=os.path.join(CENTRO, "reportes.db"))
     ap.add_argument("--todos", action="store_true", help="incluir reportes atendidos o descartados")
     args = ap.parse_args()
     con = almacen.abrir(args.db)

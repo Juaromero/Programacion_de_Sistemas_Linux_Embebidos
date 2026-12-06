@@ -3,10 +3,18 @@
 
 Uso:
     python3 probar.py                          # al centro en esta misma máquina
-    python3 probar.py --a fd12:3456::da7a:3bff:fe3d:ca11   # al centro por la red Wi-SUN
+    python3 probar.py --a fd12:3456::b635:22ff:fe98:2361   # a la IPv6 del centro en tun0
+
+OJO: lo que se envía al puerto 1234 del centro real se guarda como reporte real.
 """
 
 import argparse
+import os
+import sys
+
+# Usa los módulos y la base de Centro_PC, la carpeta de arriba.
+CENTRO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, CENTRO)
 import socket
 import time
 
