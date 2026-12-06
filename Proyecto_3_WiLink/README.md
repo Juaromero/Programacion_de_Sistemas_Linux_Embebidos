@@ -62,7 +62,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
 |---|---|---|
 | **Descripción del sistema** | [Documento 1](Documentos/01_Especificacion_tecnica_y_arquitectura.md) (secciones 1, 2 y 6) · [Documento 3: protocolo](Documentos/03_Protocolo_Punto_Centro.md) | Borrador |
 | **Análisis de requerimientos** | [Documento 1, sección 3](Documentos/01_Especificacion_tecnica_y_arquitectura.md#3-requerimientos-y-restricciones) | Borrador |
-| **Matriz de verificación** (pruebas unitarias y de integración, incluidas las de bring-up y factory reset, con quién implementa y quién prueba) | [Documento 2](Documentos/02_Matriz_verificacion_y_plan_de_pruebas.md) · [guía de ejecución](Documentos/Guia_ejecucion_pruebas.md) · [evidencias](Documentos/Resultados_Pruebas/) | Borrador: 23 de 43 requisitos verificados. Faltan los responsables y subir las evidencias |
+| **Matriz de verificación** (pruebas unitarias y de integración, incluidas las de bring-up y factory reset, con quién implementa y quién prueba) | [Documento 2](Documentos/02_Matriz_verificacion_y_plan_de_pruebas.md) · [guía de ejecución](Documentos/Guia_ejecucion_pruebas.md) · [evidencias](Documentos/Resultados_Pruebas/) | Borrador: 22 de 43 requisitos verificados y 1 que no cumple (privacidad de la API de la Pi). Faltan los responsables y subir las evidencias |
 | **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Subidos: firmware, centro, punto de acceso (Pi 4), configuración, scripts y pruebas unitarias |
 | **Reporte de roles, actividades y aportes** | [Documento 4](Documentos/04_Declaracion_participacion.md) | Pendiente |
 | **Declaración de uso de IA** (momentos, mecanismos, propósitos, chats y verificación) | [Documento 5](Documentos/05_Declaracion_uso_IA.md) · [Documento 6: registro de conversaciones](Documentos/06_Registro_conversaciones.md) | Borrador |
@@ -102,7 +102,7 @@ Proyecto_3_WiLink/
 
 ## Estado de la verificación
 
-**23 de 43 requisitos verificados** (5-dic-2026), 3 parciales, 4 en progreso y 13 por ejecutar.
+**22 de 43 requisitos verificados** (5-dic-2026), 3 parciales, 4 en progreso, 13 por ejecutar y 1 que no cumple: la API de la Pi deja leer reportes sin iniciar sesión (defecto 37).
 
 | Elemento | Estado |
 |---|---|

@@ -33,15 +33,15 @@ Se verifica la **arquitectura V2**: kit FG25-PK6011A + PC con Linux en el centro
 
 ## 2. Matriz de verificación
 
-| Grupo | Requisitos | ✅ | ⚠️ | 🔄 | ⏳ |
-|---|---|---|---|---|---|
-| Misión | 4 | 1 | 0 | 1 | 2 |
-| Sistema | 14 | 2 | 2 | 3 | 7 |
-| Centro de mando | 13 | 8 | 1 | 0 | 4 |
-| Punto de acceso | 12 | 12 | 0 | 0 | 0 |
-| **Total** | **43** | **23** | **3** | **4** | **13** |
+| Grupo | Requisitos | ✅ | ⚠️ | 🔄 | ⏳ | ❌ |
+|---|---|---|---|---|---|---|
+| Misión | 4 | 1 | 0 | 1 | 2 | 0 |
+| Sistema | 14 | 2 | 2 | 3 | 7 | 0 |
+| Centro de mando | 13 | 8 | 1 | 0 | 4 | 0 |
+| Punto de acceso | 12 | 11 | 0 | 0 | 0 | 1 |
+| **Total** | **43** | **22** | **3** | **4** | **13** | **1** |
 
-El punto de acceso está verificado por completo. Lo pendiente se concentra en el nivel de sistema: multisalto, recuperación sola de la red, bring-up, factory reset, sensado, instrumentación y carcasa.
+En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37). Lo pendiente se concentra en el nivel de sistema: multisalto, recuperación sola de la red, bring-up, factory reset, sensado, instrumentación y carcasa.
 
 ### 2.1 Misión
 
@@ -102,7 +102,7 @@ El punto de acceso está verificado por completo. Lo pendiente se concentra en e
 | **WL-PUN-07** Límite de reportes | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar | A, P | UT-PA-03, SG-02 | — / — | ✅ 05-dic |
 | **WL-PUN-08** Validación | Los 6 casos inválidos → 422 | A | UT-PA-03 | — / — | ✅ 05-dic |
 | **WL-PUN-09** Inicio de sesión | 6.º fallo → 429; la clave correcta entra desde otra IP; sesión > 12 h → 401 | A, P | UT-PA-03, SG-03 | — / — | ✅ 05-dic |
-| **WL-PUN-10** Privacidad | La consulta pública no muestra nombre ni contacto; Policía solo ve reportes de Policía | A | UT-PA-03 | — / — | ✅ 05-dic |
+| **WL-PUN-10** Privacidad | Sin sesión, `/api/reports/public` no existe y `/api/reports/{id}` solo da el estado de entrega; Policía solo ve sus reportes y sus estadísticas | A, P | UT-PA-03, SG-04 | — / — | ❌ Defecto 37 |
 | **WL-PUN-11** Firewall | El firewall carga antes que `hostapd`; desde el AP, SSH (22) y 111 no responden y el portal sí | I, P | SG-01 | — / — | ✅ 05-dic |
 | **WL-PUN-12** Estado del punto | `/api/health` muestra 0 clientes sin celulares y 1 con un celular conectado | D | IT-15 | — / — | ✅ 05-dic |
 
@@ -165,6 +165,7 @@ Cada prueba tiene un identificador, un objetivo y un criterio de aprobación. Lo
 | SG-01 | Firewall de la Wi-Fi abierta | Desde un celular solo responden DHCP, DNS, HTTP e ICMP; el firewall carga antes que el AP | PUN-11 |
 | SG-02 | Límite de reportes por celular | El 6.º reporte en 10 min recibe 429 | PUN-07 |
 | SG-03 | Intentos de inicio de sesión y sesiones | El 6.º fallo recibe 429; una sesión de más de 12 h recibe 401 | PUN-09 |
+| SG-04 | Privacidad de la API sin iniciar sesión | `/api/reports/public` → 404; `/api/reports/{id}` solo devuelve `id`, `delivery` y `recibido`; `/api/stats` de un organismo cuenta solo sus reportes | PUN-10 |
 
 ### 3.4 Robustez
 
@@ -307,6 +308,7 @@ Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del e
 | 34 | El kit se desconecta del USB y el router de borde queda apagado | USB del kit (ver defecto 18) | Visto 04-dic y dos veces el 05-dic. Reinicio automático al reconectar |
 | 35 | El portal dice «Reporte enviado a Policía Nacional», pero todo va a un único centro | No hay ruteo por organismo | Cambiar el texto o implementar el ruteo |
 | 36 | La prioridad que elige el ciudadano no viaja al centro | El contrato no tiene ese campo | Decidir si se agrega al Documento 3 |
+| 37 | Cualquier celular en la Wi-Fi abierta puede leer, sin iniciar sesión, el sector y la descripción de los reportes (`/api/reports/public` y `/api/reports/{id}`, con ID consecutivos), y `/api/stats` muestra a cada organismo los totales de todos | Rutas públicas del backend de la Pi | Plan en [`tarea-pi-privacidad-panel-2026-12-05.md`](../Codigo/Punto_Acceso_RPi4/docs/tarea-pi-privacidad-panel-2026-12-05.md) (hallazgos 8 a 10 del estado de la Pi). Sin confirmar si ya se aplicó en la Pi |
 
 ### 5.2 Corregidos
 

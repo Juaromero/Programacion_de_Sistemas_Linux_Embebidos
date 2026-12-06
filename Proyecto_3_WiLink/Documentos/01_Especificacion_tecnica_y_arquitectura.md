@@ -198,7 +198,7 @@ Cada requisito dice **qué** debe cumplir WiLink, en una sola frase con «debe»
 | WL-PUN-07 | MIS-02 | El portal debe aceptar hasta 5 reportes por celular cada 10 min y responder 429 a partir del 6.º; los rechazados por validación no cuentan. | Tarea 3 |
 | WL-PUN-08 | MIS-04 | El portal debe rechazar con 422 un reporte con organismo o situación inexistentes, una descripción de menos de 5 caracteres o sin nombre. | Diseño |
 | WL-PUN-09 | MIS-03 | El panel de la Pi debe bloquear el inicio de sesión tras 5 fallos en 15 min, por IP y por usuario + IP, y vencer las sesiones a las 12 h. | Tarea 4 |
-| WL-PUN-10 | MIS-03 | Cada organismo debe ver solo sus reportes en el panel de la Pi, y la consulta pública no debe mostrar el nombre ni el contacto de quien reporta. | Diseño |
+| WL-PUN-10 | MIS-03 | Sin iniciar sesión, la API del punto solo debe mostrar el estado de entrega de un reporte, nunca su sector, descripción, nombre ni contacto; cada organismo debe ver solo sus reportes y sus estadísticas. | Diseño |
 | WL-PUN-11 | SIS-06 | Desde la Wi-Fi del punto solo deben responder DHCP, DNS, HTTP e ICMP, y el firewall debe cargarse antes que el AP. | Tarea 5 |
 | WL-PUN-12 | MIS-03 | `/api/health` debe informar el estado del radio, la cola pendiente y el número de clientes conectados al AP. | Tarea 6 |
 
