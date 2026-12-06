@@ -137,38 +137,82 @@ Los campos de la base de datos siguen el *Common Alerting Protocol* 1.2 (categor
 
 ## 3. Requerimientos y restricciones
 
-### 3.1 Requerimientos funcionales
+Cada requisito dice **qué** debe cumplir WiLink, en una sola frase con «debe», y apunta a su requisito **padre**: misión → sistema → subsistema (centro de mando o punto de acceso). La columna **Fuente** indica de dónde sale: el enunciado del curso, el diseño del equipo, el protocolo del [Documento 3](03_Protocolo_Punto_Centro.md) o una tarea de campo del punto ([resumen de campo](../Codigo/Punto_Acceso_RPi4/RESUMEN-campo-20261205.md)). El criterio de aceptación, el método y el estado de cada uno están en la [matriz de verificación](02_Matriz_verificacion_y_plan_de_pruebas.md#2-matriz-de-verificación).
 
-| ID | Requerimiento |
-|---|---|
-| RF-01 | El centro debe formar una red Wi-SUN y autenticar los radios que se unen (EAP-TLS / 802.1X) |
-| RF-02 | El host del centro debe comunicarse con su radio por UART con un enlace confiable y cifrado (CPC + ECDH) |
-| RF-03 | La Raspberry Pi 4 del punto debe comunicarse con su radio por UART mediante la consola de comandos |
-| RF-04 | Un reporte enviado desde el punto debe llegar al centro, ya sea directo o a través de repetidores (multisalto) |
-| RF-05 | El centro debe validar cada reporte, asignarle un radicado `CR-NNNN` y una prioridad, y guardarlo |
-| RF-06 | El centro debe confirmar cada reporte (`OK\|punto\|turno\|CR-NNNN`) para que el punto deje de reenviarlo |
-| RF-07 | El centro debe reconocer los reenvíos (duplicados) y avisar de turnos faltantes |
-| RF-08 | El panel web debe mostrar los reportes por prioridad y permitir marcarlos como vistos |
-| RF-09 | El panel debe mostrar los radios conectados en ese momento y su ruta al centro |
-| RF-10 | El panel debe poder usarse sin internet, desde la red local del centro |
-| RF-11 | **Bring-up:** el sistema debe tener un procedimiento de configuración inicial documentado en un manual de usuario. *Por definir* |
-| RF-12 | **Factory reset:** debe existir un mecanismo para volver al estado de bring-up. *Por definir* |
-| RF-13 | **Sensado o actuación** de al menos una variable física. *Por definir* |
-| RF-14 | **Instrumentación soft:** monitoreo de memoria, CPU, acceso a periféricos y uso del canal de red (bytes de entrada y salida, puertos en uso). *Por definir* |
+### 3.1 Misión
 
-### 3.2 Requerimientos no funcionales
+| ID | Requisito | Fuente |
+|---|---|---|
+| WL-MIS-01 | WiLink debe permitir que un ciudadano envíe un reporte de emergencia desde su celular hasta el centro de mando sin usar internet, la red celular ni infraestructura externa. | Diseño |
+| WL-MIS-02 | WiLink debe entregar al centro **cada** reporte que el punto acepta, una sola vez, aunque el enlace de radio sea intermitente. | Diseño |
+| WL-MIS-03 | El centro debe permitir que Bomberos vea los reportes ordenados por prioridad y registre cuáles ya atendió. | Diseño |
+| WL-MIS-04 | Personas no expertas deben poder usar el sistema, ponerlo en marcha y restablecerlo siguiendo el manual. | Enunciado |
 
-| ID | Requerimiento |
-|---|---|
-| RNF-01 | Funcionar sin internet, sin red celular y sin infraestructura externa |
-| RNF-02 | Arranque autónomo del centro al encender (servicios `systemd` en orden y con reinicio automático) |
-| RNF-03 | Que lo usen personas no expertas: el formulario del punto con códigos simples y el panel de Bomberos sin pasos técnicos |
-| RNF-04 | Que el panel funcione en celular y en computador, y que escape el texto recibido (sin ejecutar código de un reporte) |
-| RNF-05 | Recuperarse sola si un nodo de la malla se cae |
-| RNF-06 | Usar pocos recursos, con herramientas nativas y pocas capas de abstracción |
-| RNF-07 | **Carcasa prototipo** para los equipos (punto de acceso y, si aplica, centro y repetidores) que los proteja sin afectar la radio, con conectores y antena accesibles. *Material por definir* |
+### 3.2 Sistema
 
-### 3.3 Restricciones del sistema
+| ID | Padre | Requisito | Fuente |
+|---|---|---|---|
+| WL-SIS-01 | MIS-01 | El centro debe formar una red Wi-SUN FAN 1.1 (NA, plan 1, PHY 2) y autenticar con EAP-TLS a cada radio que se une. | Diseño |
+| WL-SIS-02 | MIS-01 | Un radio encendido con el centro listo debe quedar unido (EAPOL → DHCPv6 → RPL DAO) en ≤ 5 min. | Diseño |
+| WL-SIS-03 | MIS-01 | Un reporte del punto debe llegar al centro, sea directo o a través de repetidores. | Diseño |
+| WL-SIS-04 | MIS-02 | La red debe recuperarse sola cuando un nodo cae, sin intervenir los radios, en ≤ **TBD-1** min. | Diseño |
+| WL-SIS-05 | MIS-01 | El centro debe arrancar solo al encender (cpcd → wsbrd → centro.py) y reiniciar un servicio que falle. | Diseño |
+| WL-SIS-06 | MIS-01 | El punto debe arrancar solo al encender, sin cable de red: firewall → AP → DHCP → portal → gt-mesh. | Tarea 2 |
+| WL-SIS-07 | MIS-02 | Un reporte creado en el portal debe quedar confirmado por el centro en ≤ **TBD-2** s. | Diseño |
+| WL-SIS-08 | MIS-02 | El sistema debe recibir sin pérdidas una ráfaga de 20 reportes en 1 min. | Diseño |
+| WL-SIS-09 | MIS-04 | Una persona ajena al proyecto debe enviar un reporte desde su celular, sin ayuda, en ≤ **TBD-3** min. | Diseño |
+| WL-SIS-10 | MIS-04 | El sistema debe tener un procedimiento de puesta en marcha (bring-up) documentado en un manual de usuario. | Enunciado |
+| WL-SIS-11 | MIS-04 | Debe existir un mecanismo de restablecimiento de fábrica (factory reset) que vuelva al estado de bring-up y esté protegido contra el uso accidental. | Enunciado |
+| WL-SIS-12 | MIS-01 | El sistema debe medir o actuar sobre al menos una variable física (**TBD-4**). | Enunciado |
+| WL-SIS-13 | MIS-01 | El sistema debe medir su uso de memoria, CPU, periféricos y canal de red (bytes de entrada y salida, puertos en uso). | Enunciado |
+| WL-SIS-14 | MIS-01 | Los equipos deben ir en una carcasa prototipo que deje accesibles la antena y los conectores y no empeore la señal en más de **TBD-5** dB. | Enunciado |
+
+### 3.3 Subsistema centro de mando
+
+| ID | Padre | Requisito | Fuente |
+|---|---|---|---|
+| WL-CEN-01 | SIS-01 | El PC debe comunicarse con el radio del kit por un enlace CPC cifrado (ECDH) a 921600 baudios con RTS/CTS, por la ruta fija `/dev/serial/by-id/…`. | Enunciado |
+| WL-CEN-02 | MIS-02 | El centro debe aceptar los formatos de reporte completo (`PUNTO\|turno\|Tn\|Cn\|sector\|nombre\|referencia\|detalle`) y corto (`tipo;punto;turno;ubicacion;nombre`), y guardar todo lo demás como mensaje libre. | Documento 3 |
+| WL-CEN-03 | MIS-03 | El centro debe asignar a cada reporte nuevo un radicado `CR-NNNN` (`AS-NNNN` si es «a salvo») y una prioridad según su tipo, que sube un nivel con C3/C4 sin pasar de 1. | Diseño |
+| WL-CEN-04 | MIS-02 | El centro debe responder `OK\|punto\|turno\|radicado` a cada reporte válido y `ERR\|punto\|turno\|motivo` a cada reporte inválido del que conozca punto y turno, a la dirección que lo envió. | Documento 3 |
+| WL-CEN-05 | MIS-02 | El centro debe reconocer un reenvío (mismo punto, turno y contenido) y devolver el mismo radicado sin guardarlo otra vez. | Documento 3 |
+| WL-CEN-06 | MIS-02 | El centro debe avisar de los turnos faltantes de cada punto. | Diseño |
+| WL-CEN-07 | MIS-02 | Un mensaje mal formado, binario o de más de 256 bytes no debe detener el receptor. | Diseño |
+| WL-CEN-08 | MIS-03 | El panel debe mostrar los reportes por prioridad y permitir marcarlos como vistos, dejando historial. | Enunciado |
+| WL-CEN-09 | MIS-03 | El panel debe mostrar solo los radios conectados en ese momento y su ruta al centro. | Diseño |
+| WL-CEN-10 | MIS-03 | El panel debe funcionar sin internet, desde un celular o un computador de la red local del centro. | Diseño |
+| WL-CEN-11 | MIS-03 | El panel debe mostrar como texto el contenido recibido, sin ejecutarlo. | Diseño |
+| WL-CEN-12 | MIS-02 | Solo debe poder correr un receptor en el UDP 1234; un segundo debe terminar con un mensaje claro. | Diseño |
+| WL-CEN-13 | MIS-01 | El software del centro debe usar solo herramientas nativas de Linux y la biblioteca estándar de Python, sin dependencias que instalar. | Diseño |
+
+### 3.4 Subsistema punto de acceso (GT01 «LaNubia»)
+
+| ID | Padre | Requisito | Fuente |
+|---|---|---|---|
+| WL-PUN-01 | SIS-03 | La Pi debe manejar su radio por la consola UART3 (115200, sin control de flujo): leer el estado, abrir un socket UDP y enviar y leer datagramas. | Enunciado |
+| WL-PUN-02 | MIS-02 | El punto debe codificar cada reporte en el formato del Documento 3: ASCII, sin espacios ni separadores extra y en ≤ 180 bytes. | Documento 3 |
+| WL-PUN-03 | MIS-03 | El punto debe asignar el código Tn según el organismo y la situación elegidos: Salud → T1, rescates e inundación → T2, incendio y gas → T3, infraestructura → T4, Policía → T7, otro o desconocido → T6. | Tarea T7 |
+| WL-PUN-04 | MIS-03 | El nombre de la situación elegida debe viajar al inicio del detalle (`Robo_en_curso:_…`) sin recortarse; si el mensaje no cabe, se recorta la descripción. | Tarea T7 |
+| WL-PUN-05 | MIS-02 | El punto debe reenviar el mismo texto hasta recibir `OK`, esperando 1, 2, 4, 8 y luego 10 min entre intentos, sin abandonar nunca el reporte. | Documento 3 |
+| WL-PUN-06 | MIS-02 | El punto debe marcar el reporte como confirmado al leer `OK` y como rechazado, sin reintentar, al leer `ERR`; solo cuenta una respuesta al inicio de una línea y de su propio punto. | Documento 3 |
+| WL-PUN-07 | MIS-02 | El portal debe aceptar hasta 5 reportes por celular cada 10 min y responder 429 a partir del 6.º; los rechazados por validación no cuentan. | Tarea 3 |
+| WL-PUN-08 | MIS-04 | El portal debe rechazar con 422 un reporte con organismo o situación inexistentes, una descripción de menos de 5 caracteres o sin nombre. | Diseño |
+| WL-PUN-09 | MIS-03 | El panel de la Pi debe bloquear el inicio de sesión tras 5 fallos en 15 min, por IP y por usuario + IP, y vencer las sesiones a las 12 h. | Tarea 4 |
+| WL-PUN-10 | MIS-03 | Cada organismo debe ver solo sus reportes en el panel de la Pi, y la consulta pública no debe mostrar el nombre ni el contacto de quien reporta. | Diseño |
+| WL-PUN-11 | SIS-06 | Desde la Wi-Fi del punto solo deben responder DHCP, DNS, HTTP e ICMP, y el firewall debe cargarse antes que el AP. | Tarea 5 |
+| WL-PUN-12 | MIS-03 | `/api/health` debe informar el estado del radio, la cola pendiente y el número de clientes conectados al AP. | Tarea 6 |
+
+### 3.5 Valores por definir
+
+| ID | Valor | Propuesta | Decide |
+|---|---|---|---|
+| TBD-1 | Tiempo máximo de recuperación de la red (SIS-04) | 10 min, el doble de la unión observada | Equipo |
+| TBD-2 | Tiempo máximo hasta la confirmación (SIS-07) | 120 s; hoy ~72 s con enlace débil | Equipo |
+| TBD-3 | Tiempo máximo de uso por una persona ajena (SIS-09) | 3 min | Equipo |
+| TBD-4 | Variable física que se mide o actúa (SIS-12) | Por ejemplo, el voltaje de la batería de un repetidor | Equipo |
+| TBD-5 | Pérdida máxima de señal por la carcasa (SIS-14) | 3 dB | Equipo |
+
+### 3.6 Restricciones del sistema
 
 | Restricción | Detalle |
 |---|---|

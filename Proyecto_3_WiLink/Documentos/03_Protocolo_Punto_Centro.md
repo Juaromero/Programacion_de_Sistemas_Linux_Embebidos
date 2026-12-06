@@ -5,7 +5,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 
 ## 1. Alcance
 
-Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT01 «LaNubia»**) le dicta los reportes a su radio, el formato de los reportes que viajan por UDP hasta el centro de mando, las respuestas del centro y la política de reintentos. Corresponde a la versión del 4-dic-2026 (centro V2), verificada de extremo a extremo con 7 reportes ([Documento 2, sección 5.4](02_Matriz_verificacion_y_plan_de_pruebas.md#54-v2-punto-gt01-lanubia--centro-4-de-diciembre-de-2026)).
+Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT01 «LaNubia»**) le dicta los reportes a su radio, el formato de los reportes que viajan por UDP hasta el centro de mando, las respuestas del centro y la política de reintentos. Corresponde a la versión del 4-dic-2026 (centro V2), verificada de extremo a extremo con 7 reportes ([Documento 2, sección 4.2](02_Matriz_verificacion_y_plan_de_pruebas.md#42-punto--centro-4-de-diciembre)).
 
 ## 2. Capa física y de enlace
 

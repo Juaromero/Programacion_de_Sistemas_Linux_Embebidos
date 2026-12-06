@@ -2,384 +2,232 @@
 
 **WiLink: red urbana resiliente Wi-SUN para reportes de emergencia**
 Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas Linux embebido · Diciembre de 2026
-Integrantes y roles: ver [Documento 4](04_Declaracion_participacion.md). Cómo ejecutar cada prueba: [guía de ejecución](Guia_ejecucion_pruebas.md).
+Integrantes y roles: [Documento 4](04_Declaracion_participacion.md) · Requisitos: [Documento 1, sección 3](01_Especificacion_tecnica_y_arquitectura.md#3-requerimientos-y-restricciones)
 
-**Contenido:** [1. Estrategia](#1-estrategia-de-verificación) · [2. Matriz](#2-matriz-de-verificación) · [3. Casos unitarios](#3-casos-de-prueba-unitarios) · [4. Casos de integración](#4-casos-de-prueba-de-integración) · [5. Registro de resultados](#5-registro-de-resultados) · [6. Defectos encontrados](#6-defectos-encontrados-y-corregidos)
+**Contenido:** [1. Estrategia](#1-estrategia-de-verificación) · [2. Matriz](#2-matriz-de-verificación) · [3. Plan de pruebas](#3-plan-de-pruebas) · [4. Resultados](#4-resultados) · [5. Defectos](#5-defectos)
 
 ---
 
 ## 1. Estrategia de verificación
 
-La matriz verifica la **arquitectura V2**: kit FG25-PK6011A como Border Router RCP + PC con Linux en el centro, y Raspberry Pi 4 + WS8858FLS en el punto ([Documento 1, sección 2.1](01_Especificacion_tecnica_y_arquitectura.md#21-evolución-de-la-arquitectura)). Las pruebas que ya se aprobaron en V1 (Raspberry Pi 5 + HAT) se **repiten en V2**. Sus resultados de V1 se conservan en la sección 5 como antecedente.
+Se verifica la **arquitectura V2**: kit FG25-PK6011A + PC con Linux en el centro de mando, y Raspberry Pi 4 + radio WS8858FLS en el punto de acceso GT01 «LaNubia». Cada requisito del Documento 1 tiene un criterio de aceptación medible y al menos una prueba. Las pruebas avanzan por niveles y no se pasa al siguiente sin aprobar el anterior:
 
-Las pruebas se ejecutan por capas, sin pasar a la capa siguiente hasta aprobar la anterior:
+| Nivel | Qué se prueba | Pruebas |
+|---|---|---|
+| U — Unitario | Lógica del software, sin radios (pruebas automáticas) | UT-SW, UT-PA, UT-PT |
+| S — Subsistema | Cada radio, el enlace computador ↔ microcontrolador y la red Wi-SUN | UT-RF, UT-SBC, IT-01 a IT-05, IT-10, IT-11, IT-13 |
+| E — Extremo a extremo | Celular → portal → malla → centro → confirmación → panel | IT-06 a IT-09, IT-12, IT-14, RB |
+| C — Campo y producto | Seguridad del punto, bring-up, factory reset, sensado, instrumentación, mediciones y carcasa | SG, BU, FR, SE, IS, ME, CA |
 
-1. **Radios aislados:** programación y verificación del firmware, identificación (ID), consola del SoC Socket.
-2. **Enlace computador ↔ microcontrolador:** USB/UART + CPC entre el PC con Linux y el kit en el centro; consola UART entre la Raspberry Pi 4 y su radio en el punto.
-3. **Red Wi-SUN:** Border Router listo, unión de nodos, ping, UDP en los dos sentidos, multisalto y recuperación.
-4. **Software del centro:** formatos, duplicados, prioridades, base de datos y API, con el simulador `probar.py` y sin radios.
-5. **Integración de extremo a extremo:** portal del punto → malla → centro → confirmación → panel.
-6. **Producto:** bring-up, factory reset, arranque autónomo, instrumentación soft y uso por personas no expertas.
-
-### 1.1 Herramientas de inspección
-
-| Herramienta | Para qué se usa |
+| Método | Significado |
 |---|---|
-| **Simplicity Commander** (`device info`, `flash`, `verify`) | Identificar radios y grabar y verificar el firmware |
-| Registro de **cpcd** y **wsbrd** (`trace = 15.4,icmp,dhcp,rpl,mpl,drop`) | Enlace con el RCP, unión de nodos, rutas RPL y tramas recibidas |
-| D-Bus de wsbrd | Lista de nodos y padres RPL (lo usan `wisun_nodos.py` y `red.py`) |
-| `ping` (desde el PC del centro) y `wisun ping` (desde el radio) | Alcanzabilidad y latencia |
-| `journalctl -k` | Desconexiones del USB del kit |
-| `probar.py` | Simulador de punto de acceso: 11 mensajes de prueba |
-| `medir_alcance.py` | Mediciones de alcance |
-| `curl` y el navegador | API y panel |
-| `unittest` | Pruebas unitarias automáticas del centro y del punto de acceso ([sección 2.4](#24-pruebas-unitarias-automáticas)) |
-| `top`, `/proc`, `ss`, `ip -s link`, `strace`, `valgrind`, `systemtap` | *Pendiente:* instrumentación soft (memoria, CPU, canal de red, puertos, periféricos) |
+| **I** — Inspección | Se revisa la configuración, el código o el equipo sin hacerlo funcionar |
+| **A** — Análisis | Pruebas unitarias automáticas o cálculo |
+| **D** — Demostración | Se hace funcionar y se observa si pasa o no |
+| **P** — Prueba | Se hace funcionar midiendo contra un umbral |
 
-### 1.2 Registro
-
-Cada prueba guarda su evidencia en [`Resultados_Pruebas/`](Resultados_Pruebas/) con su identificador, y se actualiza la columna *Estado* de la matriz.
+**Estados:** ✅ verificado · ⚠️ parcial · 🔄 en progreso (hay datos, falta completar) · ⏳ por ejecutar · ❌ no cumple.
+**Responsables:** quien implementó la función / quien la probó (deben ser personas distintas). *Pendiente de completar con el equipo.*
 
 ---
 
 ## 2. Matriz de verificación
 
-Esta sección sigue el manual de ingeniería de sistemas de la NASA y la guía de INCOSE: cada requisito (misión → sistema → subsistema) tiene un criterio de aceptación medible, un método de verificación y las pruebas que lo cubren. Los identificadores de prueba (UT, IT, RB, ME, BU, FR, IS, CA, SG) son los de las secciones 3 y 4 y de la [guía de ejecución](Guia_ejecucion_pruebas.md). Los resúmenes de campo de la Pi y el código de las pruebas automáticas están en [`Codigo/Punto_Acceso_RPi4`](../Codigo/Punto_Acceso_RPi4/) y [`Codigo/Centro_PC`](../Codigo/Centro_PC/).
-
-### 2.1 Cómo se lee esta matriz
-
-La estructura sigue el manual de ingeniería de sistemas de la NASA (Apéndices C y D) y la guía de INCOSE para escribir requisitos:
-
-- Cada requisito usa **«debe»**, expresa una sola idea y dice **qué** se necesita, no cómo se hace.
-- Cada requisito tiene un **criterio de aceptación medible** y un **método de verificación**.
-- Cada requisito **apunta a su requisito padre**: misión → sistema → subsistema.
-- Cada requisito **indica de dónde sale** (columna *Origen*): el requisito RF/RNF del Documento 1, el contrato del Documento 3 o la tarea de campo de la Pi.
-- Los valores que todavía no se han decidido se marcan **TBD**, con responsable, en la sección 2.6.
-
-#### 2.1.1 Identificadores
-
-| Prefijo | Nivel | Ejemplo |
-|---|---|---|
-| `WL-MIS-nn` | Misión: lo que WILINK debe lograr para el ciudadano y para Bomberos | WL-MIS-01 |
-| `WL-SIS-nn` | Sistema: la red, el centro y el punto como un todo | WL-SIS-03 |
-| `WL-CEN-nn` | Subsistema **centro de mando** (PC + kit) | WL-CEN-04 |
-| `WL-PUN-nn` | Subsistema **punto de acceso** (Pi 4 + radio) | WL-PUN-02 |
-| `UT-…`, `IT-…`, `SG-…`, etc. | Pruebas (ver la [guía](Guia_ejecucion_pruebas.md)) | IT-06 |
-
-#### 2.1.2 Métodos de verificación
-
-| Código | Método | Cuándo se usa | Ejemplo en WILINK |
-|---|---|---|---|
-| **I** | Inspección | Revisar archivos, configuración o el equipo, sin hacerlo funcionar | `cpcd.conf` a 921600 con RTS/CTS; firewall cargado antes que `hostapd` |
-| **A** | Análisis | Cálculo, revisión de código o pruebas unitarias automáticas sobre funciones aisladas | El mensaje del punto mide ≤ 180 bytes en todos los casos |
-| **D** | Demostración | Hacerlo funcionar y observar si pasa o no, sin medir | Un reporte del celular aparece en el panel |
-| **P** | Prueba | Hacerlo funcionar **midiendo** contra un umbral | 6.º reporte en 10 min → 429; unión en ≤ 5 min |
-
-Las pruebas unitarias automáticas se clasifican como **A** (análisis): verifican la lógica con entradas controladas, sin el hardware real.
-
-#### 2.1.3 Estados
-
-| Estado | Significado |
-|---|---|
-| ✅ Verificado | Se cumplió el criterio y hay evidencia con fecha |
-| ⚠️ Parcial | Se cumplió una parte o con observaciones |
-| 🔄 En progreso | Hay resultados, pero falta repetirlo en V2 o guardar la evidencia |
-| ⏳ Planeado | Aún no se ejecuta |
-| ❌ No cumple | Se ejecutó y falló (ver la sección 6, defectos) |
-
-
-### 2.2 Requisitos
-
-#### 2.2.1 Misión
-
-| ID | Requisito | Origen |
-|---|---|---|
-| WL-MIS-01 | WILINK debe permitir que un ciudadano envíe un reporte de emergencia desde su celular hasta el centro de mando sin usar internet, la red celular ni infraestructura externa. | RNF-01, RF-04 |
-| WL-MIS-02 | WILINK debe entregar al centro **cada** reporte que el punto acepta, una sola vez, aunque el enlace de radio sea intermitente. | RF-06, RF-07 |
-| WL-MIS-03 | El centro debe permitir que Bomberos vea los reportes ordenados por prioridad y registre cuáles ya atendió. | RF-08 |
-| WL-MIS-04 | Personas no expertas deben poder usar el sistema e instalarlo y restablecerlo siguiendo el manual. | RNF-03, RF-11, RF-12 |
-
-#### 2.2.2 Sistema
-
-| ID | Padre | Requisito | Origen |
-|---|---|---|---|
-| WL-SIS-01 | MIS-01 | El centro debe formar una red Wi-SUN FAN 1.1 (NA, plan 1, PHY 2) y autenticar con EAP-TLS a cada radio que se une. | RF-01 |
-| WL-SIS-02 | MIS-01 | Un radio encendido con el centro listo debe quedar unido (EAPOL → DHCPv6 → RPL DAO) en ≤ 5 min. | RF-01, Doc. 1 §3.3 |
-| WL-SIS-03 | MIS-01 | Un reporte del punto debe llegar al centro, sea directo o a través de repetidores. | RF-04 |
-| WL-SIS-04 | MIS-02 | La red debe recuperarse sola cuando un nodo cae, sin intervenir los radios, en ≤ **TBD-1** min. | RNF-05 |
-| WL-SIS-05 | MIS-01 | El centro debe arrancar solo al encender (cpcd → wsbrd → centro.py) y reiniciar un servicio que falle. | RNF-02 |
-| WL-SIS-06 | MIS-01 | El punto debe arrancar solo al encender, sin cable de red: firewall → AP → DHCP → portal → gt-mesh. | RNF-02, tarea 2 |
-| WL-SIS-07 | MIS-02 | Un reporte creado en el portal debe quedar confirmado por el centro (`synced`) en ≤ **TBD-2** s, con el enlace actual. | RF-06 |
-| WL-SIS-08 | MIS-02 | El sistema debe recibir sin pérdidas una ráfaga de 20 reportes en 1 min. | RB-05 |
-| WL-SIS-09 | MIS-04 | Una persona ajena al proyecto debe enviar un reporte desde su celular, sin ayuda, en ≤ **TBD-3** min. | RNF-03 |
-| WL-SIS-10 | MIS-04 | El sistema debe tener un procedimiento de puesta en marcha (bring-up) documentado en el manual. | RF-11 |
-| WL-SIS-11 | MIS-04 | Debe existir un mecanismo de restablecimiento de fábrica, protegido contra el uso accidental. | RF-12 |
-| WL-SIS-12 | MIS-01 | El sistema debe medir o actuar sobre al menos una variable física. **TBD-4** | RF-13 |
-| WL-SIS-13 | MIS-01 | El sistema debe medir su uso de memoria, CPU, periféricos y canal de red. | RF-14 |
-| WL-SIS-14 | MIS-01 | Los equipos deben ir en una carcasa que no empeore la señal de radio en más de **TBD-5** dB. | RNF-07 |
-
-#### 2.2.3 Subsistema centro de mando
-
-| ID | Padre | Requisito | Origen |
-|---|---|---|---|
-| WL-CEN-01 | SIS-01 | El PC debe comunicarse con el radio del kit por un enlace CPC cifrado (ECDH) a 921600 baudios con RTS/CTS, por la ruta fija `/dev/serial/by-id/…`. | RF-02 |
-| WL-CEN-02 | MIS-02 | El centro debe aceptar los dos formatos de reporte (`PUNTO\|turno\|Tn\|Cn\|sector\|nombre\|referencia\|detalle` y `tipo;punto;turno;ubicacion;nombre`) y guardar todo lo demás como mensaje libre. | RF-05, Doc. 3 |
-| WL-CEN-03 | MIS-03 | El centro debe asignar a cada reporte nuevo un radicado `CR-NNNN` (o `AS-NNNN` si es «a salvo») y una prioridad según su tipo, subiéndola un nivel con C3/C4, sin pasar de 1. | RF-05 |
-| WL-CEN-04 | MIS-02 | El centro debe responder `OK\|punto\|turno\|radicado` a cada reporte válido y `ERR\|punto\|turno\|motivo` a cada reporte inválido del que conozca punto y turno, a la dirección que lo envió. | RF-06, Doc. 3 |
-| WL-CEN-05 | MIS-02 | El centro debe reconocer un reenvío (mismo punto, turno y contenido) y devolver el mismo radicado sin guardarlo otra vez. | RF-07 |
-| WL-CEN-06 | MIS-02 | El centro debe avisar de los turnos faltantes de cada punto. | RF-07 |
-| WL-CEN-07 | MIS-02 | Un mensaje mal formado, binario o de más de 256 bytes no debe detener el receptor. | RB-04 |
-| WL-CEN-08 | MIS-03 | El panel debe mostrar los reportes por prioridad y permitir marcarlos como vistos, dejando historial. | RF-08 |
-| WL-CEN-09 | MIS-03 | El panel debe mostrar solo los radios conectados en ese momento y su ruta. | RF-09 |
-| WL-CEN-10 | MIS-03 | El panel debe funcionar sin internet desde otro equipo de la red local del centro. | RF-10 |
-| WL-CEN-11 | MIS-03 | El panel debe mostrar como texto el contenido recibido, sin ejecutarlo. | RNF-04 |
-| WL-CEN-12 | MIS-02 | Solo debe poder correr un receptor en el UDP 1234; un segundo debe terminar con un mensaje claro. | Defecto 15 |
-
-#### 2.2.4 Subsistema punto de acceso (GT01 «LaNubia»)
-
-| ID | Padre | Requisito | Origen |
-|---|---|---|---|
-| WL-PUN-01 | SIS-03 | La Pi debe manejar su radio por la consola UART3 (115200, sin control de flujo): leer el estado, abrir un socket UDP y enviar y leer datagramas. | RF-03 |
-| WL-PUN-02 | MIS-02 | El punto debe codificar cada reporte en el formato del contrato (`PUNTO\|turno\|Tn\|Cn\|sector\|nombre\|referencia\|detalle`): ASCII, sin espacios ni separadores extra y en ≤ 180 bytes. | Doc. 3, restricción de 255 caracteres |
-| WL-PUN-03 | MIS-03 | El punto debe asignar el código Tn según el organismo y la situación elegidos: Salud → T1, Inundación y rescates → T2, incendio y gas → T3, infraestructura → T4, Policía → T7, otro o desconocido → T6. | Tarea T7 |
-| WL-PUN-04 | MIS-03 | El nombre de la situación elegida debe viajar al inicio del detalle (`Robo_en_curso:_…`) y no recortarse nunca; si el mensaje no cabe, se recorta la descripción. | Tarea T7 |
-| WL-PUN-05 | MIS-02 | El punto debe reenviar **el mismo texto** hasta recibir `OK`, esperando 1, 2, 4, 8 y luego 10 min entre intentos, sin abandonar nunca el reporte. | RF-06, Doc. 3 |
-| WL-PUN-06 | MIS-02 | El punto debe marcar el reporte como confirmado (`synced`, con su radicado) al leer `OK`, y como rechazado, sin reintentar, al leer `ERR`. Una respuesta solo cuenta si está al inicio de una línea y es de su propio punto. | RF-06, defecto 25 |
-| WL-PUN-07 | MIS-02 | El portal debe aceptar hasta 5 reportes por celular cada 10 min y responder 429 con `Retry-After` a partir del 6.º; los rechazados por validación no cuentan. | Tarea 3 |
-| WL-PUN-08 | MIS-04 | El portal debe rechazar con 422 un reporte con organismo o situación inexistentes, una descripción de menos de 5 caracteres o sin nombre. | Validación del portal |
-| WL-PUN-09 | MIS-03 | El panel de la Pi debe bloquear el inicio de sesión tras 5 fallos en 15 min, por IP y por usuario + IP (un celular no bloquea al organismo en otro), y vencer las sesiones a las 12 h. | Tarea 4 |
-| WL-PUN-10 | MIS-03 | Cada organismo debe ver solo sus reportes en el panel de la Pi, y la consulta pública no debe mostrar el nombre ni el contacto de quien reporta. | Privacidad |
-| WL-PUN-11 | SIS-06 | Desde la Wi-Fi del punto solo deben responder DHCP, DNS, HTTP e ICMP, y el firewall debe cargarse antes que el AP (si falla, el AP no sube). | Tarea 5 |
-| WL-PUN-12 | MIS-03 | `/api/health` debe informar el estado del radio, la cola pendiente y el número de clientes conectados al AP. | Tarea 6, defecto 29 |
-
-
-### 2.3 Matriz de verificación
-
-**Fase:** U = unitaria (sin hardware), S = subsistema, E = extremo a extremo, C = campo.
-**Implementa / Prueba:** quién hizo la función y quién la verificó (deben ser personas distintas). *Pendiente de completar con el equipo.*
-**Evidencia:** archivo en `Resultados_Pruebas/` con el formato `<ID>_<descripcion>.<ext>` (ver la guía, sección 0.1), o el resumen de campo de la Pi.
-
-#### 2.3.1 Sistema y misión
-
-| Req. | Método | Criterio de aceptación | Pruebas | Fase | Implementa | Prueba | Estado | Evidencia |
-|---|---|---|---|---|---|---|---|---|
-| WL-MIS-01 | D | Un reporte hecho desde un celular conectado a `RED-EMERGENCIA-GT01` aparece en el panel del centro con el PC sin internet | IT-06, IT-14 | E | | | ✅ 05-dic: NUBIA-000021 → CR-0022 | RESUMEN-campo-20261205 (T7, paso 4) |
-| WL-MIS-02 | P | 100 % de los reportes aceptados por el punto quedan `synced` y el centro tiene un solo registro por reporte | IT-12, RB-01, RB-05 | E | | | 🔄 22 de 22 confirmados (CR-0001…0022), sin duplicados; falta RB-01 y RB-05 | RESUMEN-campo (tarea 1: 14 synced, sin duplicados) |
-| WL-MIS-03 | D | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | IT-07 | E | | | ⏳ | |
-| WL-MIS-04 | D | Se cumplen WL-SIS-09, SIS-10 y SIS-11 | ME-05, BU-01, FR-01 | C | | | ⏳ | |
-| WL-SIS-01 | I | Registro de wsbrd: `Wi-SUN Border Router is ready`; cada radio pasa por EAPOL antes de recibir dirección | UT-SBC-04, IT-01 | S | | | ✅ 04-dic: BR listo y nodos autenticados | *subir `UT-SBC-04_wsbrd.log`* |
-| WL-SIS-02 | P | Unión en ≤ 5 min, en 3 repeticiones | IT-01, ME-03 | S | | | 🔄 82–108 s (04-dic) y 60–140 s tras reiniciar el BR; falta la tabla de 3 repeticiones | `tiempo_union.py` |
-| WL-SIS-03 | P | Directo: ping desde el centro con < 5 % de pérdida en 100 paquetes. Con repetidor: la ruta pasa por él (2 saltos) | IT-02, IT-04, IT-05 | S | | | ⚠️ Directo ✅ (d0df 0 %; d0de 5/5). Multisalto no logrado en V2: RPL prefiere el enlace directo (defecto 27) | §5.4 |
-| WL-SIS-04 | P | Al apagar un repetidor o desconectar el USB del kit, los nodos vuelven solos en ≤ TBD-1 min | IT-05, IT-11 | S | | | ⚠️ 05-dic: tras reiniciar la Pi, el radio no volvió hasta reiniciar el BR (`frame cnt < cnt-min`). Ver defecto 33 | RESUMEN-campo (riesgos) |
-| WL-SIS-05 | D | Tras reiniciar el PC con el kit conectado, el panel responde sin tocar nada | IT-10 | S | | | ⏳ (los servicios existen, pero no están habilitados al arranque a propósito) | |
-| WL-SIS-06 | D | Tras reiniciar la Pi sin cable: firewall → `hostapd` → DHCP y portal accesible desde un celular | IT-13 | S | | | ✅ 05-dic 16:35: firewall 16:35:42 → hostapd 16:35:48 → AP 16:35:50 | RESUMEN-campo (tarea 2) |
-| WL-SIS-07 | P | Tiempo desde «Enviar» en el portal hasta `synced` ≤ TBD-2 s en 10 de 10 reportes | IT-06, ME-02 | E | | | 🔄 1 medición: ~72 s (NUBIA-000007); el 05-dic los reportes se confirmaron al primer intento | §5.4 |
-| WL-SIS-08 | P | 20 reportes en 1 min: 20 de 20 en el centro y sin avisos falsos de turnos faltantes | RB-05, ME-04 | E | | | 🔄 5 reportes seguidos confirmados al primer intento (CR-0015…0019, 05-dic); falta la ráfaga de 20 | RESUMEN-campo (tarea 3) |
-| WL-SIS-09 | P | Lo logra sin ayuda en ≤ TBD-3 min | ME-05 | C | | | ⏳ | |
-| WL-SIS-10 | D | Un equipo nuevo queda funcionando solo con el manual | BU-01 | C | | | ⏳ (manual de la Pi corregido: `MANUAL-wilink-corregido.md`) | |
-| WL-SIS-11 | D | El restablecimiento lleva el equipo al estado de bring-up y no se activa por accidente | FR-01, FR-02, FR-03 | C | | | ⏳ (mecanismo por definir) | |
-| WL-SIS-12 | P | TBD-4 | SE-01 | C | | | ⏳ | |
-| WL-SIS-13 | P | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | IS-01…IS-04 | S | | | ⏳ | |
-| WL-SIS-14 | P | Diferencia de RSSI caja cerrada / abierta ≤ TBD-5 dB y Pi ≤ 80 °C en 30 min | CA-01, CA-02 | C | | | ⏳ | |
-
-#### 2.3.2 Centro de mando
-
-| Req. | Método | Criterio de aceptación | Pruebas | Fase | Implementa | Prueba | Estado | Evidencia |
-|---|---|---|---|---|---|---|---|---|
-| WL-CEN-01 | I, D | `cpcd.conf` con 921600 y `hardflow true`; `Binding successful`; cpcd muestra la versión del radio sin errores de E/S | UT-SBC-01…03 | S | | | ✅ 04-dic | *subir los registros* |
-| WL-CEN-02 | A, D | Pruebas automáticas en OK y `probar.py`: los 11 mensajes reciben lo esperado | UT-SW-07, UT-SW-01 | U, S | | | ✅ UT-SW-07 (05-dic). UT-SW-01: ✅ en V1, falta repetir | `UT-SW-07_unittest.log` |
-| WL-CEN-03 | A | Radicados consecutivos `CR-0001…`, `AS-…` para «a salvo»; T7 → prioridad 2; C3/C4 suben un nivel; T1 + C4 queda en 1 | UT-SW-07, UT-SW-04 | U | | | ✅ 05-dic | `UT-SW-07_unittest.log` |
-| WL-CEN-04 | A, D | `OK\|LANUBIA\|21\|CR-0022` vuelve a la IPv6 del radio del punto; `ERR` solo cuando hay punto y turno | UT-SW-07, IT-04, IT-06 | U, E | | | ✅ 05-dic (unitarias y CR-0021/0022 en campo) | `UT-SW-07_unittest.log`, RESUMEN-campo |
-| WL-CEN-05 | A, P | Reenvío idéntico → mismo radicado y `recepciones` sube; mismo turno con otro contenido → reporte nuevo con aviso | UT-SW-07, UT-SW-02, IT-12 | U, E | | | ✅ Unitarias 05-dic; en campo: NUBIA-000005 llegó 2 veces → un solo CR-0004 (04-dic) | §5.4 |
-| WL-CEN-06 | A | Turnos 6, 8 y 11 → aviso «faltan 7, 9, 10» | UT-SW-07, UT-SW-03 | U | | | ✅ 05-dic | `UT-SW-07_unittest.log` |
-| WL-CEN-07 | A, P | Binario, `LANUBIA\|abc`, vacío y más de 256 bytes → `ERR` o mensaje libre; el receptor sigue | UT-SW-07, RB-04 | U, S | | | ✅ Unitarias 05-dic; RB-04 ⏳ | `UT-SW-07_unittest.log` |
-| WL-CEN-08 | D | El reporte pasa de «Emergencias sin ver» a «Ya vistas» y queda una fila en `historial` | IT-07, UT-SW-07 | U, E | | | ⚠️ La lógica pasa; la primera nota queda con un salto de línea al inicio (defecto 32). IT-07 ⏳ | `UT-SW-07_unittest.log` |
-| WL-CEN-09 | D | Solo aparecen los radios que responden al ping | IT-08 | E | | | ⏳ (✅ en V1) | |
-| WL-CEN-10 | D | El panel abre desde un celular en la red local del centro con internet desconectado | IT-09 | E | | | ⏳ | |
-| WL-CEN-11 | D | Con `<script>alert(1)</script>` en el detalle no aparece ninguna ventana y se ve el texto literal | UT-SW-05 | S | | | ⏳ (✅ en V1) | |
-| WL-CEN-12 | D | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | UT-SW-06 | S | | | ⏳ (✅ en V1) | |
-
-#### 2.3.3 Punto de acceso
-
-| Req. | Método | Criterio de aceptación | Pruebas | Fase | Implementa | Prueba | Estado | Evidencia |
-|---|---|---|---|---|---|---|---|---|
-| WL-PUN-01 | A, D | `[Socket created: N]` se interpreta como el socket N; `Operational (5)` y la IPv6 se leen bien; con `gt-mesh` activo el radio queda Operational y abre su socket | UT-PA-02, UT-SBC-05, UT-PT-01 | U, S | | | ✅ Unitarias 05-dic; socket 37 abierto al segundo tras reiniciar (05-dic 18:04); autoprueba 26/26 (04-dic) | `UT-PA_unittest.log`, RESUMEN-campo (T7 paso 3) |
-| WL-PUN-02 | A | En todos los casos probados: 8 campos, sin espacios ni `;`, ASCII y ≤ 180 bytes; el centro lo acepta (prueba de contrato) | UT-PA-02, UT-PA-04 | U | | | ✅ 05-dic | `UT-PA_unittest.log` |
-| WL-PUN-03 | A, D | Las 26 situaciones del portal dan el Tn de la tabla; Policía / «Robo en curso» llega al panel como «Seguridad / Policía» | UT-PA-01, UT-PA-04, IT-14 | U, E | | | ✅ 05-dic: unitarias y CR-0022 en el panel | `UT-PA_unittest.log`, RESUMEN-campo (T7 paso 4) |
-| WL-PUN-04 | A | Con descripción, sector y nombre largos, el mensaje mide ≤ 180 bytes y conserva `Violencia_intrafamiliar:_` | UT-PA-02 | U | | | ✅ 05-dic (en la Pi: texto largo → 179 bytes con el nombre intacto) | `UT-PA_unittest.log` |
-| WL-PUN-05 | A, P | Espera 1, 1, 2, 4, 8, 10, 10… min; con más intentos que el tope sigue en la cola; el texto guardado se reenvía igual aunque cambie la base | UT-PA-02, IT-12 | U, E | | | ✅ Unitarias 05-dic; en campo: 7 de 14 envíos con reintento, todos confirmados (04-dic) | §5.4 |
-| WL-PUN-06 | A, P | `OK` → `synced` con radicado; `ERR` → `rejected` sin reintento; el eco del comando y las respuestas de otro punto no cuentan; un `ERR` tardío no deshace un `OK` | UT-PA-02, UT-PT-02 | U, S | | | ✅ Unitarias 05-dic. UT-PT-02 con el centro real ⏳ | `UT-PA_unittest.log` |
-| WL-PUN-07 | A, P | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar; 10 reportes inválidos no gastan cupo | UT-PA-03, SG-02 | U, C | | | ✅ 05-dic 16:59: 1–5 → 201, 6–7 → 429 de nginx, 8.º → 429 del backend; IP del celular separada (17:02) | RESUMEN-campo (tarea 3) |
-| WL-PUN-08 | A | Los 6 casos inválidos → 422 | UT-PA-03 | U | | | ✅ 05-dic | `UT-PA_unittest.log` |
-| WL-PUN-09 | A, P | 5 fallos → 401 y el 6.º → 429; la clave correcta entra desde otra IP; sesión de más de 12 h → 401; usuario inexistente responde igual | UT-PA-03, SG-03 | U, C | | | ✅ 05-dic (unitarias y en el panel desde el iPhone, 17:34) | RESUMEN-campo (tarea 4) |
-| WL-PUN-10 | A | `/api/reports/{id}` no contiene `reporter_name` ni `contact`; Policía solo ve reportes de Policía | UT-PA-03 | U | | | ✅ 05-dic | `UT-PA_unittest.log` |
-| WL-PUN-11 | I, P | `gt-firewall.service` tiene `Before=hostapd…`; desde un celular en el AP, SSH (22) y 111 no responden y el portal sí | SG-01 | C | | | ✅ 05-dic (tarea 5) | RESUMEN-campo (tarea 5) |
-| WL-PUN-12 | D | `clients` = 0 sin celulares y 1 con un iPhone conectado | IT-15 | C | | | ✅ 05-dic 17:45 | RESUMEN-campo (tarea 6) |
-
-#### 2.3.4 Pruebas nuevas que agrega esta versión
-
-| ID | Qué se hace | Aprobada si |
-|---|---|---|
-| UT-PA-01 | `test_situaciones.py`: tabla organismo → situación → Tn | Todas en OK |
-| UT-PA-02 | `test_mesh.py`: mensaje, respuestas, consola y cola de `gt-mesh` | Todas en OK |
-| UT-PA-03 | `test_main.py`: API del portal (reportes, límites, login, sesiones, privacidad) | Todas en OK (necesita FastAPI y httpx) |
-| UT-PA-04 | Prueba de contrato: cada mensaje que arma `mesh.py` lo acepta `formato.py` del centro, y la Pi reconoce el `OK` que devuelve | Todas en OK |
-| IT-14 | Portal → Policía / «Robo en curso» → centro | El panel muestra «Seguridad / Policía» con el detalle `Robo_en_curso:…` |
-| IT-15 | `curl http://192.168.50.1/api/health` sin y con un celular conectado | `ap.clients` cambia de 0 a 1 |
-| SG-01 | Firewall antes que el AP; puertos desde un celular en `RED-EMERGENCIA-GT01` | Solo DHCP, DNS, HTTP e ICMP responden |
-| SG-02 | Límite de reportes por celular | 6.º en 10 min → 429 |
-| SG-03 | Límite de intentos de login y vencimiento de sesiones | 6.º fallo → 429; sesión > 12 h → 401 |
-
-
-### 2.4 Pruebas unitarias automáticas
-
-Usan solo la biblioteca estándar `unittest`, una **base temporal** (no tocan `reportes.db` ni `/opt/gt/data`) y ningún radio.
-
-#### 2.4.1 Cómo se ejecutan
-
-Centro (UT-SW-07), en el PC:
-```bash
-cd Codigo/Centro_PC && python3 -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-SW-07_unittest.log
-```
-
-Punto de acceso (UT-PA-01 a UT-PA-04), en el PC o en la Pi. Sin FastAPI, las 20 pruebas de `test_main.py` se saltan:
-```bash
-cd Codigo/Punto_Acceso_RPi4 && python3 -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-PA_unittest.log
-```
-
-Para correr también `test_main.py` en el PC (entorno temporal con las versiones de la Pi):
-```bash
-python3 -m venv /tmp/venv-gt && /tmp/venv-gt/bin/pip install -r Codigo/Punto_Acceso_RPi4/requirements.txt httpx
-```
-```bash
-cd Codigo/Punto_Acceso_RPi4 && /tmp/venv-gt/bin/python -m unittest discover -s tests -v 2>&1 | tee ~/evidencias/UT-PA_unittest.log
-```
-
-#### 2.4.2 Qué cubre cada archivo
-
-| Archivo | Pruebas | Requisitos | Qué verifica |
-|---|---|---|---|
-| `Centro_PC/tests/test_formato.py` | 27 | CEN-02, CEN-03, CEN-04, CEN-07 | Formatos `\|` y `;`, los 7 códigos T, el mensaje T7 real, campos opcionales y largos, prioridades, errores con y sin turno, binario, más de 256 bytes, respuestas `OK`/`ERR` |
-| `Centro_PC/tests/test_almacen.py` | 15 | CEN-05, CEN-06, CEN-08 | Duplicados, turno repetido con aviso, «a salvo», huecos por punto, cambio de estado e historial, persistencia al reabrir. Incluye el defecto 32 como *fallo esperado* |
-| `Centro_PC/tests/test_receptor.py` | 8 | CEN-04, CEN-05, CEN-06, CEN-07 | Respuesta a cada datagrama con un transporte falso, destino de la respuesta, reenvíos, `ERR`, texto libre, aviso de turno faltante |
-| `Centro_PC/tests/test_centro.py` | 4 | CEN-08 | Estado que recibe el panel: los puntos `PRUEBA…` van aparte, no generan turnos faltantes ni cuentan como vistos |
-| `Punto_Acceso_RPi4/tests/test_situaciones.py` | 8 | PUN-03 | Tabla organismo → Tn, Policía → T7, Inundación → T2, y que el centro conoce todos los códigos |
-| `Punto_Acceso_RPi4/tests/test_mesh.py` | 31 | PUN-01, PUN-02, PUN-04, PUN-05, PUN-06 | Mensaje del contrato (incluido el de la prueba T7), recortes a 180 bytes, reenvío idéntico, `OK`/`ERR`, eco, sockets, estados de la cola, espera creciente, alternancia nuevo/reintento y prueba de contrato con el centro |
-| `Punto_Acceso_RPi4/tests/test_main.py` | 20 | PUN-07, PUN-08, PUN-09, PUN-10, PUN-12 | API del portal: tipo según la situación, validaciones, límite de reportes, `RateWindow`, login, sesiones, privacidad y catálogo |
-
-#### 2.4.3 Resultado de la ejecución (5 de diciembre de 2026, PC, Python 3.12.3)
-
-| Conjunto | Resultado |
-|---|---|
-| Centro (`Centro_PC/tests`) | 54 pruebas: **53 OK** y 1 fallo esperado (defecto 32) |
-| Punto, sin FastAPI | **39 OK**, 20 saltadas |
-| Punto, con FastAPI 0.165.1 (entorno temporal) | **59 OK** |
-
-> Falta correrlas en la Pi (Python 3.13.5) y guardar los `.log` en `Resultados_Pruebas/`.
-
-
-### 2.5 Cobertura
-
 | Grupo | Requisitos | ✅ | ⚠️ | 🔄 | ⏳ |
 |---|---|---|---|---|---|
 | Misión | 4 | 1 | 0 | 1 | 2 |
 | Sistema | 14 | 2 | 2 | 3 | 7 |
-| Centro | 12 | 7 | 1 | 0 | 4 |
+| Centro de mando | 13 | 8 | 1 | 0 | 4 |
 | Punto de acceso | 12 | 12 | 0 | 0 | 0 |
-| **Total** | **42** | **22** | **3** | **4** | **13** |
+| **Total** | **43** | **23** | **3** | **4** | **13** |
 
-El punto de acceso es el subsistema más verificado gracias a las tareas de campo del 5 de diciembre. Lo más débil es el nivel de sistema: multisalto (SIS-03), recuperación sola (SIS-04), bring-up y factory reset (SIS-10, SIS-11), sensado (SIS-12) y carcasa (SIS-14).
+El punto de acceso está verificado por completo. Lo pendiente se concentra en el nivel de sistema: multisalto, recuperación sola de la red, bring-up, factory reset, sensado, instrumentación y carcasa.
 
+### 2.1 Misión
 
-### 2.6 Valores por definir (TBD)
+| Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
+|---|---|---|---|---|---|
+| **WL-MIS-01** Reporte sin internet | Un reporte hecho desde un celular en `RED-EMERGENCIA-GT01` aparece en el panel del centro con el PC sin internet | D | IT-06, IT-14 | — / — | ✅ 05-dic |
+| **WL-MIS-02** Cada reporte, una vez | 100 % de los reportes aceptados por el punto quedan confirmados y el centro guarda uno por reporte | P | IT-12, RB-01, RB-05, RB-06 | — / — | 🔄 Faltan RB |
+| **WL-MIS-03** Atención por prioridad | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | D | IT-07 | — / — | ⏳ |
+| **WL-MIS-04** Uso por no expertos | Se cumplen SIS-09, SIS-10 y SIS-11 | D | ME-05, BU-01, FR-01 | — / — | ⏳ |
 
-| ID | Valor | Propuesta | Responsable |
+### 2.2 Sistema
+
+| Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
+|---|---|---|---|---|---|
+| **WL-SIS-01** Red y autenticación | `Wi-SUN Border Router is ready`; cada radio pasa por EAPOL antes de recibir dirección | I | UT-RF-01, UT-RF-02, UT-SBC-04, IT-01 | — / — | ✅ 04-dic |
+| **WL-SIS-02** Unión ≤ 5 min | Unión en ≤ 5 min en 3 repeticiones | P | IT-01, ME-03 | — / — | 🔄 1 de 3 |
+| **WL-SIS-03** Directo o multisalto | Directo: < 5 % de pérdida en 100 pings. Multisalto: la ruta pasa por el repetidor | P | IT-02 a IT-05, ME-01 | — / — | ⚠️ Solo directo |
+| **WL-SIS-04** Recuperación sola | Los nodos vuelven solos en ≤ TBD-1 min tras apagar un repetidor o desconectar el kit | P | IT-05, IT-11, ME-03 | — / — | ⚠️ Defecto 33 |
+| **WL-SIS-05** Arranque del centro | Tras reiniciar el PC con el kit conectado, el panel responde sin intervención | D | IT-10 | — / — | ⏳ |
+| **WL-SIS-06** Arranque del punto | Tras reiniciar la Pi sin cable: firewall → AP → DHCP, y el portal abre en un celular | D | IT-13 | — / — | ✅ 05-dic |
+| **WL-SIS-07** Confirmación ≤ TBD-2 | De «Enviar» a confirmado en ≤ TBD-2 s, en 10 de 10 reportes | P | IT-06, ME-02 | — / — | 🔄 1 medición |
+| **WL-SIS-08** Ráfaga de 20 | 20 de 20 reportes en el centro, sin avisos falsos de turnos faltantes | P | RB-05, ME-04 | — / — | 🔄 5 de 20 |
+| **WL-SIS-09** Uso sin ayuda | Una persona ajena envía un reporte sola en ≤ TBD-3 min | P | ME-05 | — / — | ⏳ |
+| **WL-SIS-10** Bring-up | Un equipo nuevo queda funcionando solo con el manual | D | BU-01 | — / — | ⏳ |
+| **WL-SIS-11** Factory reset | Vuelve al estado de bring-up y no se activa por accidente | D | FR-01 a FR-03 | — / — | ⏳ |
+| **WL-SIS-12** Sensado o actuación | TBD-4 | P | SE-01 | — / — | ⏳ |
+| **WL-SIS-13** Instrumentación | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | P | IS-01 a IS-04, RB-06 | — / — | ⏳ |
+| **WL-SIS-14** Carcasa | RSSI con la caja cerrada ≤ TBD-5 dB peor que abierta; Pi ≤ 80 °C en 30 min | P | CA-01, CA-02 | — / — | ⏳ |
+
+### 2.3 Centro de mando
+
+| Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
+|---|---|---|---|---|---|
+| **WL-CEN-01** Enlace CPC cifrado | `cpcd.conf` a 921600 con `hardflow true`; `Binding successful`; sin errores de E/S | I, D | UT-SBC-01 a UT-SBC-03 | — / — | ✅ 04-dic |
+| **WL-CEN-02** Formatos aceptados | Pruebas automáticas en OK; los 11 mensajes de `probar.py` reciben la respuesta esperada | A, D | UT-SW-07, UT-SW-01 | — / — | ✅ 05-dic |
+| **WL-CEN-03** Radicado y prioridad | `CR-0001…` consecutivos, `AS-…` para «a salvo»; T7 → prioridad 2; C3/C4 suben un nivel sin pasar de 1 | A | UT-SW-07, UT-SW-04 | — / — | ✅ 05-dic |
+| **WL-CEN-04** Respuesta OK / ERR | `OK\|LANUBIA\|21\|CR-0022` vuelve a la IPv6 del radio del punto; `ERR` solo con punto y turno | A, D | UT-SW-07, IT-04, IT-06 | — / — | ✅ 05-dic |
+| **WL-CEN-05** Reenvíos | Reenvío idéntico → mismo radicado; mismo turno con otro contenido → reporte nuevo con aviso | A, P | UT-SW-07, UT-SW-02, IT-12 | — / — | ✅ 05-dic |
+| **WL-CEN-06** Turnos faltantes | Turnos 6, 8 y 11 → aviso «faltan 7, 9, 10» | A | UT-SW-07, UT-SW-03 | — / — | ✅ 05-dic |
+| **WL-CEN-07** Mensajes inválidos | Binario, `LANUBIA\|abc`, vacío o > 256 bytes → `ERR` o mensaje libre, y el receptor sigue | A, P | UT-SW-07, RB-03, RB-04 | — / — | ✅ 05-dic |
+| **WL-CEN-08** Panel: visto e historial | El reporte pasa a «Ya vistas» y queda una fila en `historial` | A, D | UT-SW-07, IT-07 | — / — | ⚠️ Defecto 32 |
+| **WL-CEN-09** Radios en línea | Solo aparecen los radios que responden al ping | D | IT-08 | — / — | ⏳ |
+| **WL-CEN-10** Panel sin internet | El panel abre desde un celular de la red local del centro sin internet | D | IT-09 | — / — | ⏳ |
+| **WL-CEN-11** Texto sin ejecutar | Con `<script>alert(1)</script>` en el detalle se ve el texto literal y no se abre ninguna ventana | D | UT-SW-05 | — / — | ⏳ |
+| **WL-CEN-12** Un solo receptor | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | D | UT-SW-06 | — / — | ⏳ |
+| **WL-CEN-13** Sin dependencias | `Centro_PC` solo importa módulos de la biblioteca estándar de Python y sus propios archivos | I | — | — / — | ✅ 06-dic |
+
+### 2.4 Punto de acceso
+
+| Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
+|---|---|---|---|---|---|
+| **WL-PUN-01** Consola del radio | Lee `Operational (5)`, la IPv6 y `[Socket created: N]`; con `gt-mesh` activo abre su socket | A, D | UT-PA-02, UT-RF-03, UT-SBC-05, UT-PT-01, RB-02 | — / — | ✅ 05-dic |
+| **WL-PUN-02** Formato del contrato | 8 campos, ASCII, sin espacios ni `;`, ≤ 180 bytes, y el centro lo acepta | A | UT-PA-02, UT-PA-04, RB-03 | — / — | ✅ 05-dic |
+| **WL-PUN-03** Código Tn | Las 26 situaciones del portal dan su Tn; Policía llega al panel como «Seguridad / Policía» | A, D | UT-PA-01, UT-PA-04, IT-14 | — / — | ✅ 05-dic |
+| **WL-PUN-04** Situación en el detalle | Con textos largos el mensaje mide ≤ 180 bytes y conserva el nombre de la situación | A | UT-PA-02 | — / — | ✅ 05-dic |
+| **WL-PUN-05** Reenvío sin abandono | Esperas de 1, 1, 2, 4, 8, 10… min; el reporte sigue en cola tras el tope; el texto se reenvía idéntico | A, P | UT-PA-02, IT-12 | — / — | ✅ 05-dic |
+| **WL-PUN-06** OK / ERR en el punto | `OK` → confirmado con radicado; `ERR` → rechazado sin reintento; el eco y otros puntos no cuentan | A, P | UT-PA-02, UT-PT-02 | — / — | ✅ 05-dic |
+| **WL-PUN-07** Límite de reportes | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar | A, P | UT-PA-03, SG-02 | — / — | ✅ 05-dic |
+| **WL-PUN-08** Validación | Los 6 casos inválidos → 422 | A | UT-PA-03 | — / — | ✅ 05-dic |
+| **WL-PUN-09** Inicio de sesión | 6.º fallo → 429; la clave correcta entra desde otra IP; sesión > 12 h → 401 | A, P | UT-PA-03, SG-03 | — / — | ✅ 05-dic |
+| **WL-PUN-10** Privacidad | La consulta pública no muestra nombre ni contacto; Policía solo ve reportes de Policía | A | UT-PA-03 | — / — | ✅ 05-dic |
+| **WL-PUN-11** Firewall | El firewall carga antes que `hostapd`; desde el AP, SSH (22) y 111 no responden y el portal sí | I, P | SG-01 | — / — | ✅ 05-dic |
+| **WL-PUN-12** Estado del punto | `/api/health` muestra 0 clientes sin celulares y 1 con un celular conectado | D | IT-15 | — / — | ✅ 05-dic |
+
+---
+
+## 3. Plan de pruebas
+
+Cada prueba tiene un identificador, un objetivo y un criterio de aprobación. Los resultados están en la [sección 4](#4-resultados), y la evidencia (registros, capturas y tablas) se guarda en [`Resultados_Pruebas/`](Resultados_Pruebas/) con el nombre `<ID>_<descripcion>`. El procedimiento paso a paso de cada prueba, para el equipo, está en la [guía de ejecución](Guia_ejecucion_pruebas.md).
+
+### 3.1 Pruebas unitarias
+
+| ID | Objetivo | Aprobada si | Requisitos |
 |---|---|---|---|
-| TBD-1 | Tiempo máximo de recuperación de la red (SIS-04) | 10 min (el doble de la unión observada) | Equipo |
-| TBD-2 | Tiempo máximo hasta la confirmación (SIS-07) | 120 s (hoy ~72 s con enlace débil) | Equipo |
-| TBD-3 | Tiempo máximo de uso por una persona ajena (SIS-09) | 3 min | Equipo |
-| TBD-4 | Variable física que se mide o actúa (SIS-12) | Por definir (p. ej. voltaje de la batería de un repetidor) | Equipo |
-| TBD-5 | Pérdida máxima de señal por la carcasa (SIS-14) | 3 dB | Equipo |
+| UT-RF-01 | Grabar y verificar el firmware RCP en el kit del centro | `commander verify` sin errores en el radio …2361 | SIS-01 |
+| UT-RF-02 | Grabar y verificar `nodo_socket` en los radios d0de, d0df y d117 | `commander verify` sin errores en el radio correcto | SIS-01 |
+| UT-RF-03 | Consola de un radio a 115200 | `wisun get wisun` → `Operational (5)` | PUN-01 |
+| UT-SBC-01 | El PC reconoce el kit | Aparece su ruta en `/dev/serial/by-id/` | CEN-01 |
+| UT-SBC-02 | cpcd se comunica con el radio | Muestra la versión del radio, sin errores de E/S | CEN-01 |
+| UT-SBC-03 | Vinculación cifrada ECDH | `Binding successful` | CEN-01 |
+| UT-SBC-04 | Router de borde listo | `Wi-SUN Border Router is ready` y `tun0` con la dirección del centro | SIS-01 |
+| UT-SBC-05 | La Pi se comunica con su radio por UART3 | `[Socket created: N]`, `socket_write` y respuesta del radio | PUN-01 |
+| UT-PT-01 | Autoprueba de `mesh.py` con simulador del radio y del centro | Todas las comprobaciones en OK | PUN-01, PUN-05, PUN-06 |
+| UT-PT-02 | El punto respeta un `ERR` del centro real | Reporte `rechazado` con su motivo y sin reintentos | PUN-06 |
+| UT-SW-01 | Formatos completo, corto y libre (`probar.py`) | Cada mensaje recibe `OK`, `ERR` o ninguna respuesta, según lo esperado | CEN-02 |
+| UT-SW-02 | Duplicados | Reenvío idéntico → mismo radicado; otro contenido → nuevo con aviso | CEN-05 |
+| UT-SW-03 | Turnos faltantes | Al pasar de 6 a 8 avisa que falta el 7 | CEN-06 |
+| UT-SW-04 | Prioridad por cantidad de personas | C3 y C4 suben un nivel | CEN-03 |
+| UT-SW-05 | El panel no ejecuta lo recibido | El `<script>` se ve como texto | CEN-11 |
+| UT-SW-06 | Un solo receptor | El segundo `centro.py` termina con un mensaje claro | CEN-12 |
+| UT-SW-07 | Pruebas automáticas del centro (`Codigo/Centro_PC/tests`) | Todas en OK (los fallos esperados documentan defectos abiertos) | CEN-02 a CEN-08 |
+| UT-PA-01 | Tabla organismo → situación → Tn (`test_situaciones.py`) | Todas en OK | PUN-03 |
+| UT-PA-02 | Mensaje, respuestas, consola y cola de `gt-mesh` (`test_mesh.py`) | Todas en OK | PUN-01, PUN-02, PUN-04 a PUN-06 |
+| UT-PA-03 | API del portal: reportes, límites, sesiones y privacidad (`test_main.py`) | Todas en OK | PUN-07 a PUN-10, PUN-12 |
+| UT-PA-04 | Contrato punto ↔ centro: el centro acepta cada mensaje del punto y el punto reconoce el `OK` | Todas en OK | PUN-02, PUN-03 |
+
+### 3.2 Pruebas de integración
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| IT-01 | Unión de un radio | EAPOL, DHCP y DAO en el registro de wsbrd; aparece en `wisun_nodos.py` en ≤ 5 min | SIS-01, SIS-02 |
+| IT-02 | Ping del centro a cada radio (100 paquetes) | Pérdida < 5 % | SIS-03 |
+| IT-03 | UDP centro → radio (eco en el puerto 1234) | El radio devuelve el mismo texto | SIS-03 |
+| IT-04 | UDP radio → centro con un reporte | El centro lo radica y responde `OK` | SIS-03, CEN-04 |
+| IT-05 | Multisalto y recuperación | Ruta por el repetidor (2 saltos); al apagarlo, el punto busca otra ruta | SIS-03, SIS-04 |
+| IT-06 | Celular → portal → malla → centro → confirmación | El reporte queda confirmado en la Pi y aparece en el panel | MIS-01, SIS-07, CEN-04 |
+| IT-07 | Marcar un reporte como visto | Pasa a «Ya vistas» y queda `nuevo → visto` en el historial | MIS-03, CEN-08 |
+| IT-08 | Radios en línea en el panel | Un radio apagado sale de la lista en unos 2 min | CEN-09 |
+| IT-09 | Panel desde otro equipo, sin internet | El panel se usa desde un celular de la red local | CEN-10 |
+| IT-10 | Arranque autónomo del centro | cpcd → wsbrd → centro suben solos, y un servicio detenido a la fuerza se reinicia | SIS-05 |
+| IT-11 | Desconexión del USB del kit | Al reconectarlo, los radios vuelven a unirse sin tocarlos | SIS-04 |
+| IT-12 | Reintentos con enlace débil | Todos los reportes se confirman y ninguno se guarda dos veces | MIS-02, CEN-05, PUN-05 |
+| IT-13 | Arranque autónomo del punto | Tras reiniciar la Pi, el AP y el portal vuelven solos, con el firewall primero | SIS-06 |
+| IT-14 | Policía / «Robo en curso» de extremo a extremo | El panel muestra «Seguridad / Policía» con el detalle `Robo_en_curso:…` | MIS-01, PUN-03 |
+| IT-15 | Clientes del AP en `/api/health` | `clients` cambia de 0 a 1 al conectar un celular | PUN-12 |
+
+### 3.3 Seguridad del punto de acceso
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| SG-01 | Firewall de la Wi-Fi abierta | Desde un celular solo responden DHCP, DNS, HTTP e ICMP; el firewall carga antes que el AP | PUN-11 |
+| SG-02 | Límite de reportes por celular | El 6.º reporte en 10 min recibe 429 | PUN-07 |
+| SG-03 | Intentos de inicio de sesión y sesiones | El 6.º fallo recibe 429; una sesión de más de 12 h recibe 401 | PUN-09 |
+
+### 3.4 Robustez
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| RB-01 | Corte del centro con 3 reportes en cola en el punto | Al volver llegan los 3, sin duplicados | MIS-02 |
+| RB-02 | Reinicio del radio del punto | `gt-mesh` reabre el socket y el siguiente reporte llega | PUN-01 |
+| RB-03 | Reporte con un detalle de 120 caracteres | Se recorta de forma predecible y el centro no falla | CEN-07, PUN-02 |
+| RB-04 | Mensajes mal formados (`LANUBIA\|abc`, vacío, binario) | `ERR` o mensaje libre, sin caídas | CEN-07 |
+| RB-05 | Ráfaga de 20 reportes en 1 min | Llegan los 20, sin avisos falsos de turnos faltantes | MIS-02, SIS-08 |
+| RB-06 | Una hora con un reporte por minuto | 60 de 60 y memoria estable | MIS-02, SIS-13 |
+
+### 3.5 Producto: bring-up, factory reset y sensado
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| BU-01 | Puesta en marcha siguiendo el manual, por un integrante que no la implementó | El centro queda funcionando sin ayuda | SIS-10 |
+| FR-01 | Restablecimiento de fábrica | Se borra lo configurado en la puesta en marcha y el equipo la pide de nuevo | SIS-11 |
+| FR-02 | Puesta en marcha después del restablecimiento | Igual que BU-01 | SIS-11 |
+| FR-03 | Protección contra un restablecimiento accidental | Una pulsación corta (o el comando sin confirmar) no borra nada | SIS-11 |
+| SE-01 | Sensado o actuación de la variable física | Error dentro de la tolerancia frente a un instrumento de referencia, o el actuador responde siempre | SIS-12 |
+
+### 3.6 Instrumentación por software
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| IS-01 | Memoria y CPU de cpcd, wsbrd y centro.py, en reposo y con carga | Se obtienen promedio y máximo, y la memoria no crece sin parar | SIS-13 |
+| IS-02 | Uso del canal (`tun0`) y puertos en uso | Los bytes por reporte cuadran con lo enviado; se ven UDP 1234 y TCP 8080 | SIS-13 |
+| IS-03 | Acceso a los puertos serie (kit en el PC y UART3 en la Pi) | Se ven las lecturas y escrituras cuando pasa un reporte | SIS-13 |
+| IS-04 | Fugas de memoria en cpcd | `definitely lost` = 0 bytes, o explicado | SIS-13 |
+
+### 3.7 Mediciones y carcasa
+
+| ID | Objetivo | Aprobada si | Requisitos |
+|---|---|---|---|
+| ME-01 | Señal y pérdida según la distancia, con y sin línea de vista | Tabla `distancia, RSSI, pérdida, latencia` hasta perder el radio | SIS-03 |
+| ME-02 | Latencia a 1 y 2 saltos (100 pings cada una) | Tabla con promedio y máximo | SIS-07 |
+| ME-03 | Tiempo de unión y de recuperación (3 repeticiones) | Tabla con promedio y máximo | SIS-02, SIS-04 |
+| ME-04 | Capacidad: 10, 20, 40 y 80 reportes por minuto | Mayor tasa sin pérdidas | SIS-08 |
+| ME-05 | Una persona ajena envía un reporte sin explicaciones | Lo logra sola; se anota el tiempo | SIS-09 |
+| CA-01 | Inspección de la carcasa | Equipos fijos; antena y conectores accesibles; Pi ≤ 80 °C en 30 min | SIS-14 |
+| CA-02 | La red con la caja cerrada | Pérdida y RSSI parecidos a los de la caja abierta | SIS-14 |
 
 ---
 
-## 3. Casos de prueba unitarios
+## 4. Resultados
 
-### 3.1 Radios EFR32FG25
+### 4.1 Resumen por fecha
 
-| ID | Procedimiento | Criterio de aceptación |
-|---|---|---|
-| UT-RF-01/02 | `commander device info` (comprobar los últimos 4 caracteres del ID) → `commander flash` → `commander verify`. Para los módulos, retirar antes la BRD4270B | Verificación exitosa en el radio correcto |
-| UT-RF-03 | Abrir la consola a 115200 y ejecutar `wisun get wisun` | `join_state = Operational (5)` |
+| Fecha | Versión | Pruebas | Resultado | Evidencia |
+|---|---|---|---|---|
+| 19-nov | PC + módulo RCP | Primer enlace | Ping a un radio: ~190 ms, 0 % de pérdida | — |
+| 20 y 21-nov | V1 (Pi 5 + HAT) | Red, multisalto, portal → centro | Funcionando; antecedente ([4.6](#46-antecedente-v1-raspberry-pi-5--hat)) | — |
+| 04-dic | V2, centro | UT-SBC-02 a 04, IT-02 | Router de borde listo; ping al repetidor d0df 323–365 ms, 0 % | *Por subir* |
+| 04-dic | V2, punto → centro | UT-SBC-05, UT-PT-01, IT-04, IT-06, IT-12, IT-05 | 7 de 7 reportes con radicado; autoprueba 26/26; multisalto parcial ([4.2](#42-punto--centro-4-de-diciembre)) | [Resumen 04-dic](../Codigo/Punto_Acceso_RPi4/docs/RESUMEN-centro-v2-20261204.md) |
+| 05-dic | V2, punto en campo | IT-13, SG-01 a 03, IT-14, IT-15 | Todo aprobado; reportes confirmados hasta CR-0022 ([4.3](#43-punto-de-acceso-en-campo-5-de-diciembre)) | [Resumen de campo 05-dic](../Codigo/Punto_Acceso_RPi4/RESUMEN-campo-20261205.md) |
+| 05 y 06-dic | Software | UT-SW-07, UT-PA-01 a 04 | Centro 53 OK + 1 fallo esperado; punto 59 OK ([4.4](#44-pruebas-automáticas)) | *Por subir* |
 
-### 3.2 Enlace computador ↔ radio
+> Los registros de consola de cada prueba todavía no están en [`Resultados_Pruebas/`](Resultados_Pruebas/).
 
-| ID | Procedimiento | Criterio de aceptación |
-|---|---|---|
-| UT-SBC-01 | `ls -l /dev/serial/by-id/` con el kit conectado | Aparece la ruta del J-Link del kit |
-| UT-SBC-02 | `sudo cpcd --conf /usr/local/etc/cpcd.conf` | Muestra la versión CPC/APP del secundario, sin errores de E/S |
-| UT-SBC-03 | `sudo cpcd --conf … --bind ecdh` | `Binding successful` |
-| UT-SBC-04 | `sudo wsbrd -F /etc/wsbrd.conf`, luego `ip -br addr show tun0` | `Wi-SUN Border Router is ready` y `tun0` con la dirección del centro |
-| UT-SBC-05 | Consola UART3 de la Pi 4 con el radio del punto (con `gt-mesh` detenido) | El radio responde a `wisun get wisun` |
+### 4.2 Punto → centro (4 de diciembre)
 
-### 3.3 Software del centro
-
-| ID | Procedimiento | Criterio de aceptación |
-|---|---|---|
-| UT-SW-01..04 | `python3 herramientas/probar.py` contra `centro.py` en marcha | Cada uno de los 11 mensajes recibe la respuesta esperada (`OK`, `ERR` o ninguna) |
-| UT-SW-05 | Enviar un reporte con `<script>` en el detalle | El panel lo muestra como texto |
-| UT-SW-06 | Lanzar un segundo `centro.py` | Termina con un mensaje claro de puerto ocupado |
-
----
-
-## 4. Casos de prueba de integración
-
-| ID | Procedimiento | Criterio de aceptación |
-|---|---|---|
-| IT-01 | Encender un nodo con el centro listo | `wsbrd` registra EAPOL, DHCP y DAO; `wisun_nodos.py` lo lista en 2 a 5 minutos |
-| IT-02 | `ping -c 100 fd12:3456::…` desde el PC del centro | Menos del 5 % de pérdida |
-| IT-03 | Enviar desde el centro al puerto 1234 del nodo (`nc -6 -u`); el firmware `nodo_socket` trae un servidor de eco UDP en ese puerto | El nodo devuelve el mismo texto |
-| IT-04 | `wisun socket_write <id> fd12:3456::b635:22ff:fe98:2361 1234 <reporte>` | El centro lo radica y responde `OK` |
-| IT-05 | Punto fuera del alcance directo del centro pero al alcance del repetidor; luego apagar el repetidor | Ruta vía el repetidor (2 saltos); al apagarlo, el punto busca otra ruta o queda sin conexión hasta volver a encenderlo |
-| IT-06 | Enviar un reporte desde un celular conectado a `RED-EMERGENCIA-GT01` | El reporte pasa a `synced` en la Pi con su radicado, y el panel del centro lo muestra |
-| IT-12 | Enviar varios reportes con el enlace débil y contrastar los intentos de la Pi con la columna `recepciones` del centro | Todos se confirman; ningún reporte se guarda dos veces |
-| IT-13 | Apagar y encender la Pi 4 | `gt-backend` y `gt-mesh` arrancan solos y el portal responde |
-| IT-11 | Desconectar el USB del kit 10 s y volver a conectarlo; arrancar de nuevo la red con `sudo systemctl start wisun-borderrouter` | Los nodos vuelven a unirse sin intervención en los radios |
-
----
-
-## 5. Registro de resultados
-
-### 5.1 Red de punta a punta en el PC (19 de noviembre de 2026)
-
-Border Router en un PC con Linux y un módulo como RCP conectado por el BRD4002A (921600 con RTS/CTS). Primer nodo (`d0de`, SoC Empty): ping de ~190 ms con 0 % de pérdida.
-
-### 5.2 V1: Border Router en la Raspberry Pi 5 con la HAT (20 y 21 de noviembre de 2026)
-
-Antecedente: esta arquitectura ya no se usa, porque la Pi 5 no era del equipo.
-
-- La HAT usa GPIO12/13 (UART4), no GPIO14/15, y no tiene RTS/CTS. Hubo que hacer un firmware RCP propio (`centro_rcp_hat`).
-- `cpcd` y `wsbrd` funcionaron; los nodos se unieron (EAPOL → DHCP → DAO).
-- Señal en el centro: -89 a -101 dBm sin antena y -42 a -57 dBm con antena (radios en el mismo lugar).
-- Ping a 1 salto: 136–240 ms; a 2 saltos: ~477 ms.
-- Primer reporte real por radio el 20-nov a las 23:35; las 13 repeticiones se reconocieron como duplicados.
-- Multisalto (21-nov): un repetidor llegaba al centro a través del punto (2 saltos) y, al quitar el punto, se recuperó a 1 salto tras unos minutos.
-- Portal del punto → centro → confirmación `OK` y panel por Wi-Fi propio: funcionando.
-
-### 5.3 V2: Border Router con el kit FG25-PK6011A y el PC (4 de diciembre de 2026)
-
-- `cpcd` corriendo desde las 14:12 y `wsbrd` desde las 14:13: `Wi-SUN Border Router is ready`.
-- `tun0` activa con `fd12:3456::b635:22ff:fe98:2361/64`.
-- Ping al repetidor d0df: **323–365 ms, 0 % de pérdida**.
-- Antes de las 14:12 los nodos nuevos no se unían: el kit se desconectaba del USB y la red se reiniciaba. Se resolvió cambiándolo de puerto (defecto 18).
-
-### 5.4 V2: punto GT01 «LaNubia» → centro (4 de diciembre de 2026)
-
-**Montaje:** Raspberry Pi 4 con el radio d0de (punto GT01 «LaNubia», Wi-Fi `RED-EMERGENCIA-GT01`), repetidor d0df y centro V2. En la Pi corren `gt-backend` (portal y API) y `gt-mesh` (`mesh.py`, que le dicta los reportes al radio).
-
-**Cambios en la Pi antes de la prueba** (respaldados con `.bak-20261204`): `mesh.py` pasó a enviar el formato del [Documento 3](03_Protocolo_Punto_Centro.md) (antes mandaba JSON y el centro no respondía), a reconocer `OK`/`ERR`, a llevar la cuenta de sus sockets y a reintentar con espera creciente. La autoprueba `mesh-selftest.sh` ahora corre aislada y dio **26/26 OK** (UT-PT-01).
-
-**Resultado (IT-04, IT-06, IT-12): los 7 reportes llegaron al centro y la Pi recibió su radicado.**
+Montaje: Pi 4 con el radio d0de, repetidor d0df y centro V2.
 
 | Reporte | Situación | Radicado | Intentos (Pi) | Recepciones (centro) |
 |---|---|---|---|---|
@@ -391,73 +239,102 @@ Antecedente: esta arquitectura ya no se usa, porque la Pi 5 no era del equipo.
 | NUBIA-000006 | T6 | CR-0006 | 4 | 1 |
 | **NUBIA-000007** (desde un celular) | T2 | **CR-0007** | 2 | 1 |
 
-- **Duplicados:** NUBIA-000005 llegó 2 veces; el centro ya lo había guardado con el primer datagrama y al reintento le devolvió el mismo CR-0004, sin duplicar.
-- **Pérdidas:** 7 de los 14 envíos necesitaron reintento. NUBIA-000006 llegó al 4.º intento. Los reintentos (1, 2, 4… min) recuperaron todo.
-- **Respuestas tardías:** el `OK` de NUBIA-000007 que leyó la Pi era la respuesta del **primer** envío, que tardó más de 20 s; el reintento nunca llegó al centro. Por eso la espera se subió a 40 s.
-- **Desde el celular (NUBIA-000007):** portal → `POST /api/reports` → centro (desde `fd12:3456::4e97:a1ff:fe68:d0de`, en el primer datagrama) → CR-0007, visible en el panel como "sin ver". El reporte quedó `synced` en la Pi unos 72 s después de crearse.
-- **Enlace de radio:** el punto habla directo con el centro en **−93 dBm**, cerca del límite; el ping tardó entre 0,1 y 5,7 s.
+- **Sin duplicados:** NUBIA-000005 llegó 2 veces y el centro devolvió el mismo CR-0004.
+- **Reintentos:** 7 de 14 envíos necesitaron reintento; todos los reportes se recuperaron. El enlace directo estaba en −93 dBm.
+- **Desde el celular:** NUBIA-000007 quedó confirmado unos 72 s después de crearse.
+- **Multisalto (IT-05, parcial):** con d0df cerca del punto, este volvió a elegir el enlace directo con el centro: para RPL sale más barato que el camino de 2 saltos (defecto 27).
 
-**Intento de multisalto con d0df (IT-05, parcial):**
-- d0df se acercó al punto: desde el centro pasó de −17 dBm a −67/−73 dBm, con ping 5/5 (~150 ms).
-- El radio del punto se reconectó con `wisun disconnect` + `wisun join_fan11` y llegó a `Operational (5)` en 82–108 s (`wisun reset` no se usó porque borra la configuración).
-- **Volvió a escoger al centro como padre**, no a d0df: para RPL el enlace directo, aunque débil, sale más barato que el camino de 2 saltos. Después de reconectarse, el punto quedó en −91/−96 dBm, con ping 5/5 y ~2,3 s.
-- El firmware del radio no muestra vecinos ni su señal, solo el padre (`ip_address_primary_parent`).
-- Opciones pendientes: acercar más d0df al punto; probar con `wisun mac_deny` de la MAC del centro **sin `save`**; o subir la sensibilidad mínima del radio en el firmware (`sl_wisun_set_phy_sensitivity`), con el riesgo de que el punto no pueda hablar directo con el centro si d0df cae.
+### 4.3 Punto de acceso en campo (5 de diciembre)
 
-> Pendiente: subir a [`Resultados_Pruebas/`](Resultados_Pruebas/) los registros de consola de cada prueba.
+| Prueba | Resultado |
+|---|---|
+| IT-13 — Arranque autónomo | Reinicio sin cable a las 16:35: firewall 16:35:42 → `hostapd` 16:35:48 → AP 16:35:50; portal accesible desde un iPhone |
+| SG-01 — Firewall | Desde el iPhone en el AP, el portal abre; SSH (22) y 111 no responden |
+| SG-02 — Límite de reportes | Envíos 1–5 → 201; 6.º y 7.º → 429 de nginx; 8.º → 429 del backend. Otro celular sí envía. Los 5 confirmados al primer intento (CR-0015 a 0019) |
+| SG-03 — Inicio de sesión | 5 fallos → 401 y el 6.º → 429; la clave vieja falla y la nueva entra desde el iPhone |
+| IT-15 — Clientes del AP | `clients` = 0 sin celulares y 1 con el iPhone |
+| IT-14 — Policía (T7) | Prueba manual `OK\|LANUBIA\|901\|CR-0021`; desde el portal, NUBIA-000021 → **CR-0022**, mostrado como «Seguridad / Policía» |
+| Entrega | Todos los reportes del punto confirmados (radicados hasta CR-0022; CR-0021 fue la prueba manual), ninguno duplicado ni atascado |
 
-### 5.5 Resumen de mediciones
+### 4.4 Pruebas automáticas
+
+Ejecutadas en el PC con Python 3.12.3, sin radios y con bases temporales.
+
+| Archivo | Pruebas | Resultado |
+|---|---|---|
+| `Centro_PC/tests/test_formato.py` | 27 | OK |
+| `Centro_PC/tests/test_almacen.py` | 15 | 14 OK + 1 fallo esperado (defecto 32) |
+| `Centro_PC/tests/test_receptor.py` | 8 | OK |
+| `Centro_PC/tests/test_centro.py` | 4 | OK |
+| `Punto_Acceso_RPi4/tests/test_situaciones.py` | 8 | OK |
+| `Punto_Acceso_RPi4/tests/test_mesh.py` | 31 | OK |
+| `Punto_Acceso_RPi4/tests/test_main.py` | 20 | OK (con FastAPI 0.165.1; sin FastAPI se saltan) |
+
+Falta ejecutarlas en la Pi (Python 3.13.5).
+
+### 4.5 Mediciones
 
 | Medición | V1 (Pi 5 + HAT) | V2 (kit + PC) |
 |---|---|---|
-| Ping, 1 salto | 136–240 ms | d0df cerca del centro: 323–365 ms; d0df a −67/−73 dBm: ~150 ms; punto d0de a −91/−96 dBm: ~2,3 s (0,1–5,7 s) |
-| Ping, 2 saltos | ~477 ms | *Por medir* (el punto no tomó la ruta por d0df) |
-| RSSI en el centro, con antena | -42 a -57 dBm | d0df: −17 dBm (al lado) y −67/−73 dBm (lejos); punto d0de: −91 a −96 dBm |
-| Tiempo de unión | 2 a 5 minutos | Punto, tras `join_fan11`: 82–108 s |
-| Reportes confirmados | — | 7 de 7; 7 de 14 envíos con reintento |
-| Tiempo hasta la confirmación (celular) | — | ~72 s (NUBIA-000007) |
+| Ping, 1 salto | 136–240 ms | d0df: 150–365 ms; punto d0de (−91/−96 dBm): ~2,3 s (0,1–5,7 s) |
+| Ping, 2 saltos | ~477 ms | Por medir (el punto no tomó la ruta por d0df) |
+| RSSI en el centro, con antena | −42 a −57 dBm | d0df: −17 dBm (al lado) y −67/−73 dBm (lejos); d0de: −91 a −96 dBm |
+| Tiempo de unión | 2 a 5 min | 82–108 s; 60–140 s tras reiniciar el router de borde |
+| Tiempo hasta la confirmación | — | ~72 s (NUBIA-000007) |
+| Reportes confirmados | — | Todos los del punto (hasta CR-0022) |
 
-**No medido todavía:** potencia de transmisión, alcance en metros, cobertura, capacidad (reportes por minuto) y consumo de energía.
+**No medido todavía:** potencia de transmisión, alcance en metros, cobertura, capacidad y consumo de energía.
+
+### 4.6 Antecedente: V1 (Raspberry Pi 5 + HAT)
+
+Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del equipo. Con el mismo `wsbrd` y el mismo `centro.py`: los nodos se unieron, el primer reporte real llegó el 20-nov a las 23:35 (sus 13 repeticiones se reconocieron como duplicados), y el 21-nov un repetidor llegó al centro a 2 saltos y se recuperó a 1 salto al quitar el radio intermedio. Estas pruebas se repiten en V2.
 
 ---
 
-## 6. Defectos encontrados y corregidos
+## 5. Defectos
+
+### 5.1 Abiertos
+
+| # | Problema | Causa | Propuesta |
+|---|---|---|---|
+| 26 | Enlace punto → centro en −93 dBm, con pérdidas y latencias de hasta 5,7 s | Distancia u obstáculos | Mitigado con reintentos. Mejorar la antena o la ubicación, o que el punto use d0df |
+| 27 | El punto no usa el repetidor d0df | RPL prefiere el enlace directo | Acercar d0df, probar `wisun mac_deny` sin `save`, o subir la sensibilidad mínima del radio |
+| 28 | El reloj de la Pi se atrasa | Sin RTC, y en modo AP sin NTP ni ruta IP a la malla | Módulo RTC DS3231 |
+| 30 | Contraseñas del panel de la Pi (cerrado en parte) | Prototipo | Ya cambiadas en la Pi (tarea 4). `main.py` conserva las de prueba para instalaciones nuevas. El Wi-Fi es abierto por diseño |
+| 31 | Con la cola vacía, `gt-mesh` reabre su socket cada ~2 min | `GT_MESH_REOPEN_AFTER=25` | Inofensivo; solo llena el registro |
+| 32 | La primera nota de un reporte en el centro empieza con un salto de línea | `TRIM()` de SQLite solo quita espacios | `TRIM(notas \|\| char(10) \|\| ?, char(10))` en `almacen.cambiar_estado`. Lo detecta `test_almacen.py` |
+| 33 | Tras reiniciar la Pi, su radio no vuelve hasta reiniciar el router de borde | El router descarta sus tramas (`frame cnt < cnt-min`) | Reiniciar `wisun-borderrouter`. Visto una vez (05-dic) |
+| 34 | El kit se desconecta del USB y el router de borde queda apagado | USB del kit (ver defecto 18) | Visto 04-dic y dos veces el 05-dic. Reinicio automático al reconectar |
+| 35 | El portal dice «Reporte enviado a Policía Nacional», pero todo va a un único centro | No hay ruteo por organismo | Cambiar el texto o implementar el ruteo |
+| 36 | La prioridad que elige el ciudadano no viaja al centro | El contrato no tiene ese campo | Decidir si se agrega al Documento 3 |
+
+### 5.2 Corregidos
 
 | # | Versión | Problema | Causa | Solución |
 |---|---|---|---|---|
-| 1 | PC (19-nov) | cpcd: `secondary seems unresponsive` | VCOM del kit a 115200 sin control de flujo | `serial vcom config speed 921600` + `handshake rtscts` |
-| 2 | PC | La clave de vinculación no coincide | El radio tenía otra clave guardada | Borrado total del radio + `--bind ecdh` |
+| 1 | PC | cpcd: `secondary seems unresponsive` | VCOM del kit a 115200 sin control de flujo | VCOM a 921600 con RTS/CTS |
+| 2 | PC | La clave de vinculación no coincide | El radio tenía otra clave | Borrado total del radio + `--bind ecdh` |
 | 3 | Todas | `RPL storage out-of-date` | Almacenamiento viejo de wsbrd | Arrancar una vez con `wsbrd -D` |
-| 4 | Todas | Chip medio grabado, `DP read/write failed` | Un `commander rtt connect` abierto bloqueaba el J-Link | Cerrar RTT + `commander device recover` |
-| 5 | Pi 4 | CTS (pin 31 / GPIO6) siempre en alto | Falla del lado de la Raspberry | La Pi 4 se usa en el punto, sin RTS/CTS |
-| 6 | V1 | HAT: cpcd no respondía en `ttyAMA0` | La HAT usa GPIO12/13 (UART4) | `dtoverlay=uart4-pi5` → `/dev/ttyAMA4` |
-| 7 | V1 | HAT: el firmware RCP no respondía | Pines distintos a los de la HAT (PB00/PB01, sin RTS/CTS) | Firmware `centro_rcp_hat.s37` |
+| 4 | Todas | Chip medio grabado, `DP read/write failed` | Un `commander rtt connect` bloqueaba el J-Link | Cerrar RTT + `commander device recover` |
+| 5 | Pi 4 | CTS (pin 31) siempre en alto | Falla del lado de la Raspberry | La Pi 4 se usa en el punto, sin RTS/CTS |
+| 6 | V1 | cpcd no respondía en `ttyAMA0` | La HAT usa GPIO12/13 (UART4) | `dtoverlay=uart4-pi5` → `/dev/ttyAMA4` |
+| 7 | V1 | El firmware RCP no respondía en la HAT | Pines distintos (PB00/PB01, sin RTS/CTS) | Firmware `centro_rcp_hat.s37` |
 | 8 | V1 | Error de compilación sin control de flujo | El driver CPC exige más de 2 buffers RX | `SL_CPC_RX_BUFFER_MAX_COUNT = 6` |
-| 9 | V1 | Primer barrido de GPIO "sin conexión" | Prueba no concluyente | Nueva prueba controlada Pi ↔ SWD |
-| 10 | V1 | cpcd: `Failed to open key file` | No existía `/root/.cpcd` | `sudo mkdir -p /root/.cpcd` |
-| 11 | V1 | Señal débil (-89 a -101 dBm) | HAT sin antena | Antena en el u.FL |
-| 12 | Todas | Mensajes del punto cortados | Consola del SoC Socket de 128 caracteres | Firmware `nodo_socket.s37` recompilado con `SL_CLI_INPUT_BUFFER_SIZE = 256` (4-dic), grabado en d0de, d0df y d117 |
-| 13 | Todas | Reportes del punto guardados como "mensajes libres" | El punto usa su propio formato (`\|`, T/C/S) | El centro acepta los dos formatos |
+| 9 | V1 | Barrido de GPIO «sin conexión» | Prueba no concluyente | Nueva prueba controlada Pi ↔ SWD |
+| 10 | V1 | cpcd: `Failed to open key file` | No existía `/root/.cpcd` | Crear la carpeta |
+| 11 | V1 | Señal débil (−89 a −101 dBm) | HAT sin antena | Antena en el u.FL |
+| 12 | Todas | Mensajes del punto cortados | Consola de 128 caracteres | `nodo_socket.s37` con consola de 256, grabado en d0de, d0df y d117 |
+| 13 | Todas | Reportes del punto guardados como mensajes libres | El punto usa su propio formato | El centro acepta los dos formatos |
 | 14 | Todas | El punto reenviaba cada ~35 s | El centro no respondía | El centro responde `OK\|…\|CR-…` |
-| 15 | Todas | `Address already in use` | Otro `centro.py` seguía corriendo | Mensaje claro en el código; `sudo pkill -f centro.py` |
-| 16 | Todas | La lista de radios mostraba radios apagados | wsbrd recuerda registros viejos | Ping a cada radio; se muestran solo los conectados |
-| 17 | Todas | `neighbor not found` tras reiniciar wsbrd | El centro aún no había vuelto a oír a los radios | Esperar 2 a 5 minutos y no reiniciar seguido |
-| 18 | **V2** | cpcd termina con "I/O error" y los nodos nuevos no se unen | El kit se desconectaba del USB; cpcd y wsbrd caían y la red se reiniciaba | Cambiar el kit de puerto y no tocar sus pines. Diagnóstico: `journalctl -k \| grep "USB disconnect"` |
-| 19 | **V2** | Al reconectar, el kit aparece como `ttyACM1` | Linux reasigna el número del puerto | Usar la ruta fija `/dev/serial/by-id/…` en `cpcd.conf` |
+| 15 | Todas | `Address already in use` | Otro `centro.py` corriendo | Mensaje claro al arrancar |
+| 16 | Todas | La lista de radios mostraba radios apagados | wsbrd recuerda registros viejos | Ping a cada radio; solo se muestran los conectados |
+| 17 | Todas | `neighbor not found` tras reiniciar wsbrd | El centro aún no oía a los radios | Esperar 2 a 5 min y no reiniciar seguido |
+| 18 | V2 | cpcd termina con «I/O error» y los nodos no se unen | El kit se desconectaba del USB | Otro puerto USB y nada conectado a los pines del kit |
+| 19 | V2 | Al reconectar, el kit aparece como `ttyACM1` | Linux reasigna el número | Ruta fija `/dev/serial/by-id/…` |
 | 20 | PC | wsbrd no arranca | Faltaba `/var/lib/wsbrd` | Crearla con dueño `wisun:wisun` |
-| 21 | **V2, punto** | El centro no respondía a la Pi | La Pi enviaba JSON | `mesh.py` envía el formato `PUNTO\|turno\|Tn\|Cn\|…` del Documento 3 |
-| 22 | **V2, punto** | La Pi reenviaba aunque el centro sí había respondido | Respuestas de más de 20 s por el enlace débil | Espera subida a 40 s (`GT_MESH_ACK_WAIT=40`) |
-| 23 | **V2, punto** | Sockets huérfanos y barrido de 1 a 160 al arrancar | La Pi no llevaba la cuenta de sus sockets | `mesh-sockets.json`; al arrancar cierra los propios, nunca el servidor UDP del radio; si el radio dice `invalid socket`, abre otro |
-| 24 | **V2, punto** | El tipo B del punto se convertía en T5 | En el centro `B` significa "a salvo" y el portal no tiene tipo B | Se quitó B→T5; B o desconocido → T6 |
-| 25 | **V2, punto** | Las respuestas no siempre se detectaban | Se descartaba lo que llegaba entre comandos | Se lee todo, y `OK`/`ERR` solo cuentan al inicio de una línea (el eco no cuenta) |
-| 26 | **V2** | **Abierto:** enlace punto → centro en −93 dBm, con pérdidas y latencias de hasta 5,7 s | Distancia u obstáculos | Mitigado con reintentos. Pendiente mejorar el enlace (antena, ubicación o que el punto use d0df) |
-| 27 | **V2** | **Abierto:** el punto no usa el repetidor d0df | RPL prefiere el enlace directo | Ver las opciones de la sección 5.4 |
-| 28 | **V2, punto** | **Abierto:** el reloj de la Pi va atrasado | La Pi no tiene RTC, y en modo AP no tiene NTP ni ruta IP a la malla | No afecta la entrega (el centro usa su hora). Propuesta: módulo RTC DS3231 |
-| 29 | **V2, punto** | **Cerrado 05-dic:** el panel de la Pi mostraba "—" en clientes del AP | `main.py` consultaba `iw dev SoftAp0` y la interfaz es `wlan0` | `GT_AP_IFACE=wlan0` e `iw` con ruta completa (tarea 6) |
-| 30 | **V2, punto** | **Cerrado en parte 05-dic:** contraseñas iniciales del panel de la Pi | Prototipo | Cambiadas en la Pi con `cambiar_claves.py` + límite de intentos (tarea 4). `main.py` conserva las de prueba para instalaciones nuevas. El Wi-Fi sigue abierto **por diseño** |
-| 31 | **V2, punto** | **Abierto:** con la cola vacía, `gt-mesh` cierra y abre su socket cada ~2 min | `GT_MESH_REOPEN_AFTER=25` ciclos | Inofensivo, pero llena el registro |
-| 32 | **V2, centro** | **Abierto:** la primera nota de un reporte empieza con un salto de línea | `TRIM()` de SQLite solo quita espacios | En `almacen.cambiar_estado`: `TRIM(notas \|\| char(10) \|\| ?, char(10))`. Lo detecta `test_almacen.py` |
-| 33 | **V2** | **Abierto:** tras reiniciar la Pi, su radio no vuelve hasta reiniciar el router de borde | El BR descarta las tramas: `drop 15.4: frame cnt < cnt-min` | Mitigación: reiniciar `wisun-borderrouter`. Visto una vez (05-dic 16:35) |
-| 34 | **V2, centro** | **Abierto:** el kit se desconecta del USB y el BR queda apagado hasta arrancarlo a mano | USB del kit (defecto 18) | Visto 04-dic 15:05 y 05-dic 14:55 y 18:38. Proponer reinicio automático al reconectar |
-| 35 | **V2, punto** | **Abierto:** el portal dice «Reporte enviado a Policía Nacional», pero todo va a un único centro | No hay ruteo por organismo | Cambiar el texto o implementar el ruteo (aplazado) |
-| 36 | **V2** | **Abierto:** la prioridad que elige el ciudadano no viaja al centro | El contrato no tiene ese campo | Decidir si se agrega al contrato |
+| 21 | V2, punto | El centro no respondía a la Pi | La Pi enviaba JSON | `mesh.py` envía el formato del Documento 3 |
+| 22 | V2, punto | La Pi reenviaba aunque el centro respondía | Respuestas de más de 20 s | Espera de 40 s (`GT_MESH_ACK_WAIT=40`) |
+| 23 | V2, punto | Sockets huérfanos en el radio | La Pi no llevaba la cuenta | `mesh-sockets.json`; al arrancar cierra solo los propios |
+| 24 | V2, punto | El tipo B se convertía en T5 | En el centro `B` es «a salvo» | B o desconocido → T6 |
+| 25 | V2, punto | Respuestas sin detectar | Se descartaba lo que llegaba entre comandos | Se lee todo; `OK`/`ERR` solo cuentan al inicio de una línea |
+| 29 | V2, punto | El panel de la Pi no mostraba los clientes del AP | Consultaba `SoftAp0`, no `wlan0` | `GT_AP_IFACE=wlan0` (tarea 6) |

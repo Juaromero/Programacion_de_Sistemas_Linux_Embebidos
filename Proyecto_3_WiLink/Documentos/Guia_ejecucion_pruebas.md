@@ -29,13 +29,13 @@ Salvo que se diga otra cosa, los comandos se ejecutan **en el PC del centro**. L
 | **Foto del montaje** | `.jpg` (reducida a unos 1600 px) | `ME-01_repetidor_50m.jpg` | Sí, en `Imagenes/` |
 | **Tabla de mediciones** | `.csv` | `ME-01_rssi_distancia.csv` | Sí, en `Resultados_Pruebas/` |
 | **Fragmento de video** | `.mp4` | `FR-01_restablecimiento.mp4` | **No** (se usa para el video final) |
-| **Ficha de la prueba** | Fila en la sección 5 del Documento 2 | — | Sí |
+| **Ficha de la prueba** | Fila en la sección 4 del Documento 2 | — | Sí |
 
 **Nombre de los archivos:** `<ID>_<descripcion_corta>.<ext>`, sin espacios ni tildes.
 
 ### 0.2 Ficha de cada prueba
 
-Anoten esto en cada ejecución. Después se pasa al [Documento 2, sección 5](02_Matriz_verificacion_y_plan_de_pruebas.md#5-registro-de-resultados).
+Anoten esto en cada ejecución. Después se pasa al [Documento 2, sección 4](02_Matriz_verificacion_y_plan_de_pruebas.md#4-resultados).
 
 ```
 ID:             IT-05
@@ -375,7 +375,7 @@ El firmware `nodo_socket` trae un **servidor de eco UDP en el puerto 1234** (y u
 2. Esperar a que todos queden `synced` en la Pi (puede tardar varios minutos: espera de 40 s y reintentos a 1, 2, 4, 8 y 10 min).
 3. Contrastar, reporte por reporte, los **intentos** de la Pi (registro de `gt-mesh` o su base) con las **recepciones** del centro (columna `recepciones` de su base, o `ver.py`).
 
-**Guardar:** el registro de `gt-mesh`, la salida de `ver.py` y una tabla `IT-12_reintentos.csv` con `reporte, radicado, intentos_pi, recepciones_centro`, como la de la sección 5.4 del Documento 2.
+**Guardar:** el registro de `gt-mesh`, la salida de `ver.py` y una tabla `IT-12_reintentos.csv` con `reporte, radicado, intentos_pi, recepciones_centro`, como la de la sección 4.2.4 del Documento 2.
 **Aprobada si:** todos los reportes tienen radicado y ninguno aparece dos veces en el centro. *Aprobada el 4-dic: 7/7, con 7 de 14 envíos reintentados y NUBIA-000005 recibido 2 veces con el mismo CR-0004.*
 
 ### IT-13 — Arranque automático del punto
@@ -701,5 +701,5 @@ Una persona ajena al proyecto se conecta a `RED-EMERGENCIA-GT01` y envía un rep
 
 1. Copiar la carpeta `~/evidencias` del PC del centro (y la de la Pi 4 del punto) a `Proyecto_3_WiLink/Documentos/Resultados_Pruebas/` del repositorio, por USB o con `scp`.
 2. Revisar que ningún archivo tenga claves (`binding.key`, llaves privadas, contraseñas, PIN).
-3. Pasar cada ficha al [Documento 2](02_Matriz_verificacion_y_plan_de_pruebas.md): actualizar *Estado*, *Implementa*, *Prueba* y *Evidencia* en la matriz, y agregar los resultados en la sección 5.
+3. Pasar cada ficha al [Documento 2](02_Matriz_verificacion_y_plan_de_pruebas.md): actualizar *Estado* y *Responsables* en la matriz (sección 2), y agregar los resultados con su evidencia en la sección 4.
 4. Las fotos van a `Imagenes/`; los videos, a la carpeta del video final (no al repositorio).
