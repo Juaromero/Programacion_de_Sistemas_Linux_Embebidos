@@ -2,7 +2,7 @@
 
 ## De qué trata el proyecto
 
-**WiLink** es una red que sigue funcionando cuando las demás fallan. Después de un sismo o un apagón, sin energía, sin celular y sin internet, un ciudadano llega a un **punto de encuentro** (un parque o un campus; en las pruebas, el punto GT01 «LaNubia»), se conecta al Wi-Fi `RED-EMERGENCIA-GT01` y llena un formulario para pedir ayuda (heridos, personas atrapadas, incendio, daño estructural, persona extraviada, agua o albergue) o para avisar que está a salvo.
+**WiLink** es una red que sigue funcionando cuando las demás fallan. Después de un sismo o un apagón, sin energía, sin celular y sin internet, un ciudadano llega a un **punto de encuentro** (un parque o un campus; en las pruebas, el punto GT01 «LaNubia»), se conecta al Wi-Fi `RED-EMERGENCIA-GT01` y llena un formulario para pedir ayuda: elige el organismo (Bomberos y Gestión del Riesgo, Salud o Policía) y la situación (por ejemplo, incendio, persona atrapada, inundación, persona inconsciente o robo en curso), y describe lo que pasa.
 
 El punto de encuentro es una **Raspberry Pi 4 Model B** con un módulo de radio **Wi-SUN WS8858FLS** (chip **Silicon Labs EFR32FG25**, 902–928 MHz) conectado por **UART**. La Pi 4 le dicta el reporte a su radio. El reporte viaja **de poste en poste** por una malla Wi-SUN, con módulos WS8858FLS que hacen de repetidores, hasta el **centro de mando** (Bomberos Manizales, Estación Fundadores).
 
@@ -62,8 +62,8 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
 |---|---|---|
 | **Descripción del sistema** | [Documento 1](Documentos/01_Especificacion_tecnica_y_arquitectura.md) (secciones 1, 2 y 6) · [Documento 3: protocolo](Documentos/03_Protocolo_Punto_Centro.md) | Borrador |
 | **Análisis de requerimientos** | [Documento 1, sección 3](Documentos/01_Especificacion_tecnica_y_arquitectura.md#3-requerimientos-y-restricciones) | Borrador |
-| **Matriz de verificación** (pruebas unitarias y de integración, incluidas las de bring-up y factory reset, con quién implementa y quién prueba) | [Documento 2](Documentos/02_Matriz_verificacion_y_plan_de_pruebas.md) · [guía de ejecución](Documentos/Guia_ejecucion_pruebas.md) · [evidencias](Documentos/Resultados_Pruebas/) | Borrador |
-| **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Subidos: firmware, centro, configuración y scripts. Pendiente: código del punto de acceso (Pi 4) |
+| **Matriz de verificación** (pruebas unitarias y de integración, incluidas las de bring-up y factory reset, con quién implementa y quién prueba) | [Documento 2](Documentos/02_Matriz_verificacion_y_plan_de_pruebas.md) · [guía de ejecución](Documentos/Guia_ejecucion_pruebas.md) · [evidencias](Documentos/Resultados_Pruebas/) | Borrador: 23 de 43 requisitos verificados. Faltan los responsables y subir las evidencias |
+| **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Subidos: firmware, centro, punto de acceso (Pi 4), configuración, scripts y pruebas unitarias |
 | **Reporte de roles, actividades y aportes** | [Documento 4](Documentos/04_Declaracion_participacion.md) | Pendiente |
 | **Declaración de uso de IA** (momentos, mecanismos, propósitos, chats y verificación) | [Documento 5](Documentos/05_Declaracion_uso_IA.md) · [Documento 6: registro de conversaciones](Documentos/06_Registro_conversaciones.md) | Borrador |
 | **Video explicativo** | [Video/](Video/) | Pendiente |
@@ -102,16 +102,20 @@ Proyecto_3_WiLink/
 
 ## Estado de la verificación
 
+**23 de 43 requisitos verificados** (5-dic-2026), 3 parciales, 4 en progreso y 13 por ejecutar.
+
 | Elemento | Estado |
 |---|---|
-| Border Router V2 (kit + PC): `cpcd` + `wsbrd` listos, `tun0` activa | Verificado (4-dic-2026) |
-| Ping del centro al repetidor d0df (V2) | 323–365 ms, 0 % de pérdida (4-dic-2026) |
-| **Celular → portal → Pi 4 → malla → centro → radicado → confirmación** (punto GT01 «LaNubia») | **Verificado en V2 (4-dic-2026): 7 de 7 reportes con radicado**, incluido uno desde un celular (CR-0007, ~72 s) |
-| Reintentos sin duplicados con un enlace débil (−93 dBm) | Verificado (4-dic-2026): 7 de 14 envíos reintentados, ningún duplicado |
-| Autoprueba del programa del punto (`mesh-selftest.sh`) | 26/26 OK (4-dic-2026) |
+| Border Router V2 (kit + PC): `cpcd` + `wsbrd` listos, `tun0` activa | Verificado (4-dic) |
+| **Celular → portal → Pi 4 → malla → centro → radicado → confirmación** (punto GT01 «LaNubia») | **Verificado**: todos los reportes del punto confirmados, sin duplicados (radicados hasta CR-0022, 5-dic) |
+| Reintentos sin duplicados con un enlace débil (−93 dBm) | Verificado (4-dic): 7 de 14 envíos reintentados, ningún duplicado |
+| Código T7 «Seguridad / Policía» de extremo a extremo | Verificado (5-dic): NUBIA-000021 → CR-0022 |
+| Punto de acceso: arranque solo, firewall, límite de reportes y de inicio de sesión | Verificado en campo (5-dic) |
+| Pruebas unitarias automáticas | Centro: 53 OK + 1 fallo esperado (defecto 32). Punto: 59 OK |
 | Multisalto por el repetidor d0df | Parcial: el punto siguió eligiendo el enlace directo con el centro (4-dic). Verificado en V1 (21-nov) |
-| Unión de nodos, UDP centro → nodo, panel (estados, red) | Verificado en V1 (Pi 5, 20 y 21-nov). **Por repetir en V2** |
-| Servicios `systemd` del centro (arranque autónomo) | `cpcd` y `wsbrd` con servicio (`Codigo/Configuracion/`); `centro.py` todavía a mano. En el punto ya existen `gt-backend` y `gt-mesh` (por verificar el arranque) |
+| Recuperación sola de la red | Parcial: tras reiniciar la Pi, su radio no volvió hasta reiniciar el Border Router (defecto 33) |
+| Unión de nodos, UDP centro → nodo, panel (visto, radios en línea) | Verificado en V1 (20 y 21-nov). **Por repetir en V2** |
+| Arranque autónomo del centro | `cpcd` y `wsbrd` con servicio `systemd`; `centro.py` todavía a mano |
 | Bring-up, factory reset, sensado, instrumentación soft, carcasa | Pendiente |
 | Alcance, potencia de transmisión, consumo | No medido (`medir_alcance.py` listo) |
 

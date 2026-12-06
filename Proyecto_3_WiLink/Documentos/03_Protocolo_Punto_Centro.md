@@ -5,7 +5,7 @@ Universidad Nacional de Colombia — Sede Manizales · Programación de sistemas
 
 ## 1. Alcance
 
-Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT01 «LaNubia»**) le dicta los reportes a su radio, el formato de los reportes que viajan por UDP hasta el centro de mando, las respuestas del centro y la política de reintentos. Corresponde a la versión del 4-dic-2026 (centro V2), verificada de extremo a extremo con 7 reportes ([Documento 2, sección 4.2](02_Matriz_verificacion_y_plan_de_pruebas.md#42-punto--centro-4-de-diciembre)).
+Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT01 «LaNubia»**) le dicta los reportes a su radio, el formato de los reportes que viajan por UDP hasta el centro de mando, las respuestas del centro y la política de reintentos. Corresponde a la versión del 5-dic-2026, que agrega el código **T7 (Seguridad / Policía)** y el nombre de la situación al inicio del detalle. Se verificó de extremo a extremo el 4-dic con 7 reportes ([Documento 2, sección 4.2](02_Matriz_verificacion_y_plan_de_pruebas.md#42-punto--centro-4-de-diciembre)) y el 5-dic con T7 ([sección 4.3](02_Matriz_verificacion_y_plan_de_pruebas.md#43-punto-de-acceso-en-campo-5-de-diciembre)).
 
 ## 2. Capa física y de enlace
 
@@ -41,22 +41,22 @@ Este documento define cómo la Raspberry Pi 4 del punto de encuentro (punto **GT
 PUNTO|turno|Tn|Cn|sector|nombre|referencia|detalle
 ```
 
-Ejemplo real (NUBIA-000007, enviado desde un celular):
+Ejemplo con el formato de NUBIA-000021 (Policía / «Robo en curso», confirmado como CR-0022; sector y nombre ilustrativos):
 
 ```
-LANUBIA|7|T2|C0|Bloque_Y|Sin_nombre||Me_estan_robando
+LANUBIA|21|T7|C0|Bloque_H|Juan||Robo_en_curso:_Prueba_T7
 ```
 
 | Campo | Contenido | Reglas del punto |
 |---|---|---|
 | `PUNTO` | Nombre del punto | `LANUBIA`. Debe ser el mismo en todos los formatos |
 | `turno` | Número consecutivo del reporte en el punto | El texto completo se guarda (`payload`) y se reenvía idéntico |
-| `Tn` | Situación (tabla 4.3) | Tipo del portal → situación: S→T1, R→T2, F→T3, I→T4; O, B o desconocido → T6 |
+| `Tn` | Situación (tabla 4.3) | Sale del organismo y la situación elegidos en el portal (tabla 4.4). Sin organismo, del tipo: S→T1, R→T2, F→T3, I→T4, P→T7; O, B o desconocido → T6 |
 | `Cn` | Cantidad de personas | Hoy siempre `C0` (sin especificar) |
 | `sector` | Texto libre | Máximo 60 caracteres; si falta, `Sin_sector` |
 | `nombre` | Texto libre | Máximo 35 caracteres; si falta, `Sin_nombre` |
 | `referencia` | Texto libre | Puede ir vacío |
-| `detalle` | Texto libre | — |
+| `detalle` | Nombre de la situación + descripción | Empieza con el nombre de la situación elegida y `:_` (`Robo_en_curso:_…`). Si el mensaje no cabe en 180 bytes se recorta la descripción, nunca el nombre de la situación |
 
 Reglas de texto: solo ASCII, sin `|`, `;`, `"` ni caracteres de control, y espacios convertidos en `_`. Tope total de 180 bytes. El centro convierte `_` en espacio.
 
@@ -77,15 +77,32 @@ Reglas de texto: solo ASCII, sin `|`, `;`, `"` ni caracteres de control, y espac
 | T4 Daño estructural / vía cerrada | I (Infraestructura) | C3: 6 a 15 |
 | T5 Persona extraviada / búsqueda | R (Rescate) | C4: más de 15 |
 | T6 Agua / albergue / ayuda | O (Otro) | |
+| T7 Seguridad / Policía | P (Seguridad) | |
 
 > El punto ya **no** usa T5: el portal no tiene ese tipo y en el centro la letra `B` significa "a salvo", así que se quitó la conversión B→T5.
 
-### 4.4 Prioridad en el centro
+### 4.4 Organismo y situación → código
+
+El portal pide primero el **organismo** y luego la **situación**. La tabla vive en `situaciones.py` de la Pi y la usan el portal y `mesh.py`.
+
+| Organismo | Situaciones | Código |
+|---|---|---|
+| Bomberos y Gestión del Riesgo | Incendio en vivienda, forestal o de vehículo; fuga de gas; materiales peligrosos | T3 |
+| | Persona atrapada en altura o en un vehículo; estructura colapsada; rescate en agua; inundación | T2 |
+| | Árbol caído; cable o poste con riesgo eléctrico | T4 |
+| Salud (CRUE) | Las 9 situaciones (persona inconsciente, dificultad para respirar, dolor en el pecho, herida por arma, caída, intoxicación, parto, accidente de tránsito con heridos, convulsión) | T1 |
+| Policía Nacional | Las 5 situaciones (robo en curso, agresión o riña, alteración del orden público, amenaza o persona sospechosa, violencia intrafamiliar) | T7 |
+
+Si se elige el organismo sin situación, se usa su código por defecto: Bomberos T3, Salud T1, Policía T7.
+
+> Todos los reportes van al mismo centro de mando, sea cual sea el organismo elegido (defecto 35 del Documento 2).
+
+### 4.5 Prioridad en el centro
 
 | Prioridad | Tipos |
 |---|---|
 | 1 | Rescate, salud e incendio |
-| 2 | Infraestructura |
+| 2 | Infraestructura y seguridad (T7) |
 | 3 | Otro |
 | 4 | A salvo |
 

@@ -36,7 +36,7 @@ flowchart LR
 
 ## 2. Recorrido de un reporte por el código
 
-1. El ciudadano llena el formulario en la Raspberry Pi 4 del punto (código del punto, pendiente).
+1. El ciudadano llena el formulario en la Raspberry Pi 4 del punto ([`Punto_Acceso_RPi4/`](Punto_Acceso_RPi4/)).
 2. La Pi escribe por UART en la consola de su radio: `wisun socket_write … LANUBIA|7|T2|C0|…`. El firmware **`nodo_socket`** lo convierte en un datagrama UDP/IPv6.
 3. El datagrama salta por la malla. Cada **`nodo_socket`** que está en el camino lo retransmite (enrutamiento RPL).
 4. El radio del kit, con **`centro_rcp_kit`**, lo recibe y lo pasa al PC por USB, cifrado con CPC.
@@ -133,7 +133,7 @@ Programa en **Python 3, solo con la biblioteca estándar** (no hay que instalar 
 |---|---|---|
 | `centro.py` | **Programa principal.** En un solo proceso levanta el receptor UDP (puerto 1234) y el servidor web del panel (puerto 8080). Expone la API `/api/estado`, `/api/red` y `/api/eventos`, que avisa al panel en vivo con *Server-Sent Events*, y `POST /api/reportes/<n>/estado` para marcar un reporte como visto. PIN opcional (`--pin`) | Punto de llegada de todos los reportes y puerta de entrada de Bomberos |
 | `receptor.py` | Escucha en UDP 1234 por IPv6 (`tun0`). Por cada datagrama: lo interpreta, lo guarda y **responde al punto** `OK\|punto\|turno\|CR-NNNN` (o `ERR\|…` si está mal formado). Avisa de turnos faltantes. No deja abrir dos receptores en el mismo puerto | La **confirmación** que hace que el punto deje de reenviar: es la base de la confiabilidad de extremo a extremo |
-| `formato.py` | Define los **formatos aceptados**: completo `PUNTO\|turno\|Tn\|Cn\|Sn\|nombre\|referencia\|detalle`, corto `tipo;punto;turno;ubicacion;nombre` y mensaje libre. Traduce los códigos (T1–T6 situación, C0–C4 cantidad, S1–S5 sector), convierte `_` en espacio, calcula la **prioridad** (1 = rescate/salud/incendio … 4 = a salvo; C3/C4 suben un nivel) y genera los radicados `CR-0001` | El **"idioma"** común entre el punto y el centro |
+| `formato.py` | Define los **formatos aceptados**: completo `PUNTO\|turno\|Tn\|Cn\|Sn\|nombre\|referencia\|detalle`, corto `tipo;punto;turno;ubicacion;nombre` y mensaje libre. Traduce los códigos (T1–T7 situación, C0–C4 cantidad, S1–S5 sector), convierte `_` en espacio, calcula la **prioridad** (1 = rescate/salud/incendio … 4 = a salvo; C3/C4 suben un nivel) y genera los radicados `CR-0001` | El **"idioma"** común entre el punto y el centro |
 | `almacen.py` | Base **SQLite** (`reportes.db`) con las tablas `reportes`, `a_salvo`, `mensajes_libres`, `historial` y `secuencia`. Aplica la **regla de duplicados**: mismo punto + turno + contenido = duplicado, y se responde con el mismo radicado. Detecta **huecos** en los turnos ("falta el 8") y migra bases de la versión anterior | La **memoria** del centro: ningún reporte se pierde ni se cuenta dos veces aunque el punto lo reenvíe |
 | `red.py` | Lee de `wsbrd` por **D-Bus** los radios conocidos y el árbol de rutas RPL. Calcula la IPv6 de cada uno, su padre, los saltos al centro y la señal, y les hace **ping cada 60 s** para mostrar solo los que están en línea | El **estado de la malla** que ve Bomberos en el panel |
 | `web/index.html`, `app.js`, `app.css` | **Panel de Bomberos**: emergencias *sin ver* ordenadas por prioridad (en rojo si llevan más de 5 min), *ya vistas*, personas a salvo, radios en la red y otros mensajes. Se actualiza en vivo y suena con los críticos | La **interfaz gráfica** del sistema para quien atiende |
