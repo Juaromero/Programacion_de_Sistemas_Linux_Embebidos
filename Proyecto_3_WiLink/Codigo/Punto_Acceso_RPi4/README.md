@@ -68,7 +68,7 @@ reales de la Pi: `raiz/opt/gt/app/main.py` va en `/opt/gt/app/main.py`, y así c
 | `arquitectura-accespoint.md` | Contrato Pi ↔ centro (formato, `T1`–`T7`, respuestas `OK`/`ERR`) y tareas 1–8 del 2026-12-04 |
 | `arquitectura-accespoint.diagnostico-original.md` | Diagnóstico inicial de la Pi |
 | `RESUMEN-centro-v2-20261204.md` | Resumen de la integración con el centro v2, corregido con los datos del centro |
-| `estado-gt-wilink-2026-12-05.md` | Revisión de código de la Pi (hallazgos 1–7) |
+| `estado-gt-wilink-2026-12-05.md` | Estado de la Pi al cierre del 5-dic: servicios, historial y hallazgos de la revisión de código con su estado |
 | `tareas-pi-2026-12-05.md` | Plan de puesta a punto para campo (tareas 1–6) |
 | `tarea-pi-T7-2026-12-05.md` | Código `T7` "Seguridad / Policía" |
 
