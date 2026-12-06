@@ -375,7 +375,7 @@ El firmware `nodo_socket` trae un **servidor de eco UDP en el puerto 1234** (y u
 2. Esperar a que todos queden `synced` en la Pi (puede tardar varios minutos: espera de 40 s y reintentos a 1, 2, 4, 8 y 10 min).
 3. Contrastar, reporte por reporte, los **intentos** de la Pi (registro de `gt-mesh` o su base) con las **recepciones** del centro (columna `recepciones` de su base, o `ver.py`).
 
-**Guardar:** el registro de `gt-mesh`, la salida de `ver.py` y una tabla `IT-12_reintentos.csv` con `reporte, radicado, intentos_pi, recepciones_centro`, como la de la sección 4.2.4 del Documento 2.
+**Guardar:** el registro de `gt-mesh`, la salida de `ver.py` y una tabla `IT-12_reintentos.csv` con `reporte, radicado, intentos_pi, recepciones_centro`, como la de la sección 4.2 del Documento 2.
 **Aprobada si:** todos los reportes tienen radicado y ninguno aparece dos veces en el centro. *Aprobada el 4-dic: 7/7, con 7 de 14 envíos reintentados y NUBIA-000005 recibido 2 veces con el mismo CR-0004.*
 
 ### IT-13 — Arranque automático del punto
