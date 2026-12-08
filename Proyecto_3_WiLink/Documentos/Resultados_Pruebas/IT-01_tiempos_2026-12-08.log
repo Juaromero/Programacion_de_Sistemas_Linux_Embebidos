@@ -1,0 +1,17 @@
+== Medición 1 (encendido 17:51:38)
+Repetidor 1            d0df      10.3s      10.3s          —      94.2s      95.3s      81.4s      95.3s
+Punto de acceso Wi-Fi  d0de      25.4s          —          —          —          —          —          —
+
+Sin conectar todavía: Punto de acceso Wi-Fi (d0de)
+
+'—' = esa etapa no pasó.  * = el radio no se reinició: siguió con su conexión anterior.
+
+== Medición 2 (encendido 17:58:34)
+Radio                  ID         oído   pide cfg  autentic.       dhcp   registro      datos  CONECTADO
+---------------------  ----  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+Repetidor 1            d0df      14.2s          —          —      31.1s      32.2s      14.2s      32.2s
+
+== Medición 3 (encendido 18:03:44)
+Radio                  ID         oído   pide cfg  autentic.       dhcp   registro      datos  CONECTADO
+---------------------  ----  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+Repetidor 1            d0df      18.2s      18.2s          —      74.1s      75.5s      38.8s      75.5s

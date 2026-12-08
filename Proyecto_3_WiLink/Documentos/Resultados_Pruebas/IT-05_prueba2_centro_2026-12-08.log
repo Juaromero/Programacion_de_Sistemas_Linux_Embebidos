@@ -1,0 +1,10 @@
+15:09:47 Panel de despacho en http://localhost:8080. Ctrl+C para salir.
+15:09:47 Receptor escuchando en UDP 1234 — 40 reportes y 0 personas a salvo en /home/ing_juanvrg/WILINK_V2/03_centro/reportes.db.
+16:06:32 ♻️  DUPLICADO LANUBIA #37: mismo turno y mismo contenido (ya estaba guardado como CR-0040)
+16:06:32    ↩︎ respuesta al punto: OK|LANUBIA|37|CR-0040
+16:34:56 🟡 CR-0041  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  Prueba A1 vigilante antes del corte  [LANUBIA #39, desde fd12:3456::4e97:a1ff:fe68:d0de]
+16:34:56    ↩︎ respuesta al punto: OK|LANUBIA|39|CR-0041
+16:46:54 🟡 CR-0042  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  Prueba A2 Despues del corte  [LANUBIA #40, desde fd12:3456::4e97:a1ff:fe68:d0de]
+16:46:54    ↩︎ respuesta al punto: OK|LANUBIA|40|CR-0042
+
+Centro detenido.

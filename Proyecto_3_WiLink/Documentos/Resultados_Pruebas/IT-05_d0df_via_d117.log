@@ -1,0 +1,23 @@
+lun 07 dic 2026 16:52:04 -05
+dic 07 16:48:36.932931 PCdeJUAN wsbrd[60842]: 1796680116.932726: rx-15.4 cfg-sol   src:4c:97:a1:ff:fe:68:d0:df panid:cc87 (-84dBm)
+dic 07 16:48:37.974008 PCdeJUAN wsbrd[60842]: 1796680117.973806: rx-15.4 cfg-sol   src:4c:97:a1:ff:fe:68:d0:df panid:cc87 (-90dBm)
+dic 07 16:50:04.441414 PCdeJUAN wsbrd[60842]: 1796680204.441330: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=0
+dic 07 16:51:33.249056 PCdeJUAN wsbrd[60842]: 1796680293.249025: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0df
+dic 07 16:51:34.652163 PCdeJUAN wsbrd[60842]: 1796680294.651600: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 07 16:51:34.652163 PCdeJUAN wsbrd[60842]: 1796680294.651608: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=1
+dic 07 16:51:34.652163 PCdeJUAN wsbrd[60842]: 1796680294.651760: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=2
+Preguntando a cada radio si está encendido ahora (unos segundos)…
+
+=== CONECTADOS AHORA ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro        Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  --------------------------  ------------  -----------  ------------------------------
+Centro (PC + kit Silicon Labs)  2361  Centro (BR)  —        —                           —             —            fd12:3456::b635:22ff:fe98:2361
+Repetidor 1                     d0df  Router       sí       directo al centro, 1 salto  -83 dBm       2383 ms      fd12:3456::4e97:a1ff:fe68:d0df
+Repetidor 2                     d117  Router       sí       directo al centro, 1 salto  -93 dBm       2589 ms      fd12:3456::4e97:a1ff:fe68:d117
+
+=== NO RESPONDEN (wsbrd los recuerda de antes) ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro        Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  --------------------------  ------------  -----------  ------------------------------
+Punto de acceso (Juan David)    d0de  Router       sí       directo al centro, 1 salto  —             NO responde  fd12:3456::4e97:a1ff:fe68:d0de
+
+Radios conectados ahora: 2

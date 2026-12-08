@@ -1,0 +1,35 @@
+IT-11 — desconectar y reconectar el USB del kit (8-dic-2026)
+Kit desenchufado 18:36:55 (kernel: USB disconnect); enchufado 18:37:21
+dic 08 18:36:55 PCdeJUAN systemd[1]: wisun-borderrouter.service: Failed with result 'exit-code'.
+dic 08 18:37:00 PCdeJUAN systemd[1]: wisun-borderrouter.service: Scheduled restart job, restart counter is at 1.
+dic 08 18:37:21 PCdeJUAN systemd[1]: Starting cpcd.service - CPC daemon (kit Silicon Labs RCP) - WILINK v2...
+dic 08 18:37:22 PCdeJUAN cpcd[28054]: [2026-12-08T23:37:21.178110Z] INF :   restart_cpcd = false
+dic 08 18:37:22 PCdeJUAN cpcd[28054]: [2026-12-08T23:37:21.210278Z] INF : Starting daemon in normal mode
+dic 08 18:37:22 PCdeJUAN cpcd[28054]: [2026-12-08T23:37:21.544191Z] INF : Daemon startup was successful. Waiting for client connections
+dic 08 18:37:23 PCdeJUAN systemd[1]: Started cpcd.service - CPC daemon (kit Silicon Labs RCP) - WILINK v2.
+dic 08 18:37:23 PCdeJUAN systemd[1]: Starting wisun-borderrouter.service - Wi-SUN Border Router Service...
+dic 08 18:37:23 PCdeJUAN systemd[1]: Started wisun-borderrouter.service - Wi-SUN Border Router Service.
+dic 08 18:37:23 PCdeJUAN wsbrd[28078]: Wi-SUN Border Router is ready
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:37 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:38 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:38 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+dic 08 18:37:38 PCdeJUAN wsbrd[28078]: [ERR ][6lo ]: Adaptation Layer Data req fail
+
+Tiempos desde 18:37:23 (wsbrd listo); * = el radio no se reinició y retomó su conexión
+Segundo 0 = 18:37:23 (desde las 18:37:23); han pasado 918 s
+Radio                  ID         oído   pide cfg  autentic.       dhcp   registro      datos  CONECTADO
+---------------------  ----  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+Repetidor 2            d117      26.2s          —          —          —          —      68.5s     68.5s*
+Repetidor 1            d0df      74.4s          —          —          —          —      83.8s     83.8s*
+Punto de acceso Wi-Fi  d0de      99.0s          —          —          —          —     104.4s    104.4s*
+'—' = esa etapa no pasó.  * = el radio no se reinició: siguió con su conexión anterior.
+
+Ping a los tres radios, 18:39:29
+d117: time=320 time=301 time=310 3 received 
+d0df: time=147 time=109 time=105 3 received 
+d0de: time=99 time=103 time=108 3 received 

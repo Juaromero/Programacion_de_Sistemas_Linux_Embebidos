@@ -1,0 +1,93 @@
+lun 07 dic 2026 15:39:57 -05
+Segundo 0 = 15:31:00 (desde las 15:31); han pasado 537 s
+
+Radio                         ID         oído   pide cfg  autentic.       dhcp   registro      datos  CONECTADO
+----------------------------  ----  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+Repetidor 1                   d0df       7.1s          —          —     196.4s     197.5s       7.1s     197.5s
+Repetidor 2                   d117      55.2s          —          —          —     201.9s     201.9s     201.9s
+Punto de acceso (Juan David)  d0de     175.4s          —          —          —          —     531.1s    531.1s*
+
+'—' = esa etapa no pasó.  * = el radio no se reinició: siguió con su conexión anterior.
+
+--- eventos del BR 15:29-ahora (sin adv/cfg/data de rutina)
+dic 07 15:29:39 PCdeJUAN wsbrd[22327]: 1796675379.225737: rx-icmp rpl-dio       src=fe80::4e97:a1ff:fe68:d0df
+dic 07 15:31:18 PCdeJUAN wsbrd[22327]: 1796675478.807522: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:31:29 PCdeJUAN wsbrd[22327]: 1796675489.532741: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:31:40 PCdeJUAN wsbrd[22327]: 1796675500.143289: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:31:51 PCdeJUAN wsbrd[22327]: 1796675511.651688: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:02 PCdeJUAN wsbrd[22327]: 1796675522.394372: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:13 PCdeJUAN wsbrd[22327]: 1796675533.818285: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:24 PCdeJUAN wsbrd[22327]: 1796675544.610589: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:29 PCdeJUAN wsbrd[22327]: 1796675549.714129: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:36 PCdeJUAN wsbrd[22327]: 1796675556.845919: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:41 PCdeJUAN wsbrd[22327]: 1796675561.146638: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:45 PCdeJUAN wsbrd[22327]: 1796675565.213680: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:50 PCdeJUAN wsbrd[22327]: 1796675570.802216: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:54 PCdeJUAN wsbrd[22327]: 1796675574.407006: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:32:58 PCdeJUAN wsbrd[22327]: 1796675578.745731: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:03 PCdeJUAN wsbrd[22327]: 1796675583.601806: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:07 PCdeJUAN wsbrd[22327]: 1796675587.665673: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:11 PCdeJUAN wsbrd[22327]: 1796675591.758748: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:20 PCdeJUAN wsbrd[22327]: 1796675600.685688: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:31 PCdeJUAN wsbrd[22327]: 1796675611.144842: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:33:38 PCdeJUAN wsbrd[22327]: 1796675618.336764: rx-icmp rpl-dis       src=fe80::4e97:a1ff:fe68:d0df
+dic 07 15:33:38 PCdeJUAN wsbrd[22327]: 1796675618.336837: tx-icmp rpl-dio       dst=fe80::4e97:a1ff:fe68:d0df
+dic 07 15:33:42 PCdeJUAN wsbrd[22327]: 1796675622.539477: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 15:34:13 PCdeJUAN wsbrd[22327]: 1796675653.297821: rx-icmp ns        src:fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:16 PCdeJUAN wsbrd[22327]: 1796675656.375692: dhcp: rx sol       src=fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:16 PCdeJUAN wsbrd[22327]: 1796675656.375750: dhcp: tx rply      dst=fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:17 PCdeJUAN wsbrd[22327]: 1796675657.466383: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0df
+dic 07 15:34:19 PCdeJUAN wsbrd[22327]: 1796675659.037287: rx-icmp rpl-dao       src=fd12:3456::4e97:a1ff:fe68:d0df
+dic 07 15:34:19 PCdeJUAN wsbrd[22327]: 1796675659.037313: rpl: target  update prefix=fd12:3456::4e97:a1ff:fe68:d0df/128 path-seq=247
+dic 07 15:34:19 PCdeJUAN wsbrd[22327]: 1796675659.037322: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 07 15:34:19 PCdeJUAN wsbrd[22327]: 1796675659.037544: tx-icmp rpl-dao-ack   dst=fd12:3456::4e97:a1ff:fe68:d0df
+dic 07 15:34:19 PCdeJUAN wsbrd[22327]: 1796675659.595158: rx-icmp na        src:fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:21 PCdeJUAN wsbrd[22327]: 1796675661.880690: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:34:22 PCdeJUAN wsbrd[22327]: 1796675662.665197: rx-icmp na        src:fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:24 PCdeJUAN wsbrd[22327]: 1796675664.320345: rx-icmp rpl-dao       src=fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:34:24 PCdeJUAN wsbrd[22327]: 1796675664.320382: rpl: target  update prefix=fd12:3456::4e97:a1ff:fe68:d117/128 path-seq=247
+dic 07 15:34:24 PCdeJUAN wsbrd[22327]: 1796675664.320395: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 07 15:34:24 PCdeJUAN wsbrd[22327]: 1796675664.320815: tx-icmp rpl-dao-ack   dst=fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:34:25 PCdeJUAN wsbrd[22327]: 1796675665.713937: rx-icmp na        src:fe80::4e97:a1ff:fe68:d0df
+dic 07 15:34:28 PCdeJUAN wsbrd[22327]: 1796675668.697040: rx-icmp ns        src:fe80::4e97:a1ff:fe68:d0df
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: 1796675724.310888: rx-icmp rpl-dao       src=fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: 1796675724.310922: rpl: target  update prefix=fd12:3456::4e97:a1ff:fe68:d117/128 path-seq=248
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: 1796675724.310937: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::4e97:a1ff:fe68:d0df path-ctl-bit=0
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:2166
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: [DBG ][rout]:      next-hop fd12:3456::4e97:a1ff:fe68:d117 (met 32)
+dic 07 15:35:24 PCdeJUAN wsbrd[22327]: 1796675724.311698: tx-icmp rpl-dao-ack   dst=fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:35:27 PCdeJUAN wsbrd[22327]: 1796675727.537010: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d117
+dic 07 15:35:27 PCdeJUAN wsbrd[22327]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:60
+dic 07 15:35:27 PCdeJUAN wsbrd[22327]: [DBG ][rout]:      next-hop fd12:3456::4e97:a1ff:fe68:d117 (met 32)
+dic 07 15:36:27 PCdeJUAN wsbrd[22327]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:0
+dic 07 15:36:27 PCdeJUAN wsbrd[22327]: [DBG ][rout]:      next-hop fd12:3456::4e97:a1ff:fe68:d117 (met 32)
+dic 07 15:37:26 PCdeJUAN wsbrd[22327]: [DBG ][rout]:  fe80::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:2044
+dic 07 15:37:26 PCdeJUAN wsbrd[22327]: [DBG ][rout]:      next-hop fe80::4e97:a1ff:fe68:d117 (met 32)
+dic 07 15:39:51 PCdeJUAN wsbrd[22327]: 1796675991.096560: rx-icmp rpl-dio       src=fe80::4e97:a1ff:fe68:d0de
+
+=== Revisión 15:44:48
+lun 07 dic 2026 15:44:48 -05
+Repetidor 1                     d0df  Router       sí       directo al centro, 1 salto         -70 dBm       995 ms       fd12:3456::4e97:a1ff:fe68:d0df
+Punto de acceso (Juan David)    d0de  Router       sí       vía Repetidor 1 (…d0df), 2 saltos  —             NO responde  fd12:3456::4e97:a1ff:fe68:d0de
+Repetidor 2                     d117  Router       sí       vía Repetidor 1 (…d0df), 2 saltos  —             NO responde  fd12:3456::4e97:a1ff:fe68:d117
+
+[exited with code 0]
+--- últimas tramas de d0de
+dic 07 15:43:57 PCdeJUAN wsbrd[22327]: 1796676237.234965: rx-15.4 adv       src:4c:97:a1:ff:fe:68:d0:de panid:cc87 (-100dBm)
+dic 07 15:43:58 PCdeJUAN wsbrd[22327]: 1796676238.270704: rx-15.4 adv       src:4c:97:a1:ff:fe:68:d0:de panid:cc87 (-103dBm)
+dic 07 15:44:53 PCdeJUAN wsbrd[22327]: 1796676293.558065: rx-15.4 adv       src:4c:97:a1:ff:fe:68:d0:de panid:cc87 (-101dBm)
+
+=== Reinicio de la Pi (d0de) ~15:46
+inicio vigilancia 15:45:55
+REGISTRADO: dic 07 15:49:42.240714 PCdeJUAN wsbrd[22327]: 1796676582.240679: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+lun 07 dic 2026 15:49:55 -05
+dic 07 15:48:33.885749 PCdeJUAN wsbrd[22327]: 1796676513.884517: rx-icmp rpl-dis       src=fe80::4e97:a1ff:fe68:d0de
+dic 07 15:48:52.344283 PCdeJUAN wsbrd[22327]: 1796676532.343133: dhcp: rx sol       src=fe80::4e97:a1ff:fe68:d0de
+dic 07 15:48:52.344283 PCdeJUAN wsbrd[22327]: 1796676532.343204: dhcp: tx rply      dst=fe80::4e97:a1ff:fe68:d0de
+dic 07 15:48:55.617257 PCdeJUAN wsbrd[22327]: 1796676535.617227: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0de
+dic 07 15:49:16.431592 PCdeJUAN wsbrd[22327]: 1796676556.431548: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0de
+dic 07 15:49:39.431998 PCdeJUAN wsbrd[22327]: 1796676579.431352: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0de
+dic 07 15:49:42.240714 PCdeJUAN wsbrd[22327]: 1796676582.240679: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+
+[exited with code 0]
+--- ping 15:49:57: 5 enviados, 1 recibido (80 % pérdida), 2574 ms

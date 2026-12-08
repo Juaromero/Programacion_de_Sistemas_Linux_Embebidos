@@ -1,0 +1,118 @@
+17:03:40 Panel de despacho en http://localhost:8080. Ctrl+C para salir.
+17:03:40 Receptor escuchando en UDP 1234 — 42 reportes y 0 personas a salvo en /home/ing_juanvrg/WILINK_V2/03_centro/reportes.db.
+17:09:41 🟡 CR-0043  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  Prueba B1 vigilante sin centro  [LANUBIA #41, desde fd12:3456::4e97:a1ff:fe68:d0de]
+17:09:41    ↩︎ respuesta al punto: OK|LANUBIA|41|CR-0043
+17:47:16 👁  CR-0038 VISTO en el centro
+17:47:20 👁  CR-0039 VISTO en el centro
+17:47:21 👁  CR-0040 VISTO en el centro
+17:47:22 👁  CR-0041 VISTO en el centro
+17:47:23 👁  CR-0042 VISTO en el centro
+17:47:26 👁  CR-0043 VISTO en el centro
+18:07:43 🟡 CR-0044  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 1  [LANUBIA #42, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:07:43    ↩︎ respuesta al punto: OK|LANUBIA|42|CR-0044
+18:08:00 🟡 CR-0045  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 2  [LANUBIA #43, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:08:00    ↩︎ respuesta al punto: OK|LANUBIA|43|CR-0045
+18:10:41 🟡 CR-0046  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 1  [LANUBIA #44, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:10:41    ↩︎ respuesta al punto: OK|LANUBIA|44|CR-0046
+18:11:04 🟡 CR-0047  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 2  [LANUBIA #45, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:11:04    ↩︎ respuesta al punto: OK|LANUBIA|45|CR-0047
+18:11:21 🟡 CR-0048  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 3  [LANUBIA #46, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:11:21    ↩︎ respuesta al punto: OK|LANUBIA|46|CR-0048
+18:11:43 🟡 CR-0049  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 4  [LANUBIA #47, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:11:43    ↩︎ respuesta al punto: OK|LANUBIA|47|CR-0049
+18:12:00 🟡 CR-0050  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 5  [LANUBIA #48, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:12:00    ↩︎ respuesta al punto: OK|LANUBIA|48|CR-0050
+18:12:23 🟡 CR-0051  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 6  [LANUBIA #49, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:12:23    ↩︎ respuesta al punto: OK|LANUBIA|49|CR-0051
+18:12:40 🟡 CR-0052  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 7  [LANUBIA #50, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:12:40    ↩︎ respuesta al punto: OK|LANUBIA|50|CR-0052
+18:13:02 🟡 CR-0053  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 8  [LANUBIA #51, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:13:02    ↩︎ respuesta al punto: OK|LANUBIA|51|CR-0053
+18:13:19 🟡 CR-0054  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 9  [LANUBIA #52, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:13:19    ↩︎ respuesta al punto: OK|LANUBIA|52|CR-0054
+18:13:42 🟡 CR-0055  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 10  [LANUBIA #53, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:13:42    ↩︎ respuesta al punto: OK|LANUBIA|53|CR-0055
+18:20:56 🟡 CR-0056  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 1  [LANUBIA #54, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:20:56    ↩︎ respuesta al punto: OK|LANUBIA|54|CR-0056
+18:21:07 👁  CR-0056 VISTO en el centro
+18:21:09 👁  CR-0054 VISTO en el centro
+18:21:09 👁  CR-0055 VISTO en el centro
+18:21:10 👁  CR-0053 VISTO en el centro
+18:21:10 👁  CR-0052 VISTO en el centro
+18:21:11 👁  CR-0050 VISTO en el centro
+18:21:12 👁  CR-0049 VISTO en el centro
+18:21:12 👁  CR-0051 VISTO en el centro
+18:21:13 🟡 CR-0057  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 2  [LANUBIA #55, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:21:13    ↩︎ respuesta al punto: OK|LANUBIA|55|CR-0057
+18:21:14 👁  CR-0048 VISTO en el centro
+18:21:15 👁  CR-0047 VISTO en el centro
+18:21:15 👁  CR-0046 VISTO en el centro
+18:21:16 👁  CR-0045 VISTO en el centro
+18:21:16 👁  CR-0044 VISTO en el centro
+18:21:21 👁  CR-0057 VISTO en el centro
+18:21:37 🟡 CR-0058  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 3  [LANUBIA #56, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:21:37    ↩︎ respuesta al punto: OK|LANUBIA|56|CR-0058
+18:21:53 🟡 CR-0059  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 4  [LANUBIA #57, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:21:53    ↩︎ respuesta al punto: OK|LANUBIA|57|CR-0059
+18:22:16 🟡 CR-0060  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 5  [LANUBIA #58, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:22:16    ↩︎ respuesta al punto: OK|LANUBIA|58|CR-0060
+18:22:33 🟡 CR-0061  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 6  [LANUBIA #59, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:22:33    ↩︎ respuesta al punto: OK|LANUBIA|59|CR-0061
+18:22:51 👁  CR-0061 VISTO en el centro
+18:22:51 👁  CR-0060 VISTO en el centro
+18:22:52 👁  CR-0059 VISTO en el centro
+18:22:52 👁  CR-0058 VISTO en el centro
+18:22:56 🟡 CR-0062  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 7  [LANUBIA #60, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:22:56    ↩︎ respuesta al punto: OK|LANUBIA|60|CR-0062
+18:23:13 🟡 CR-0063  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 8  [LANUBIA #61, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:23:13    ↩︎ respuesta al punto: OK|LANUBIA|61|CR-0063
+18:23:30 👁  CR-0063 VISTO en el centro
+18:23:32 👁  CR-0062 VISTO en el centro
+18:23:36 🟡 CR-0064  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 9  [LANUBIA #62, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:23:36    ↩︎ respuesta al punto: OK|LANUBIA|62|CR-0064
+18:23:40 👁  CR-0064 VISTO en el centro
+18:23:52 🟡 CR-0065  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  SIS-07 prueba 10  [LANUBIA #63, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:23:52    ↩︎ respuesta al punto: OK|LANUBIA|63|CR-0065
+18:23:56 👁  CR-0065 VISTO en el centro
+18:28:37 🟡 CR-0066  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 1  [LANUBIA #64, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:28:37    ↩︎ respuesta al punto: OK|LANUBIA|64|CR-0066
+18:28:48 🟡 CR-0067  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 2  [LANUBIA #65, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:28:48    ↩︎ respuesta al punto: OK|LANUBIA|65|CR-0067
+18:28:59 🟡 CR-0068  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 3  [LANUBIA #66, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:28:59    ↩︎ respuesta al punto: OK|LANUBIA|66|CR-0068
+18:29:11 🟡 CR-0069  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 4  [LANUBIA #67, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:29:11    ↩︎ respuesta al punto: OK|LANUBIA|67|CR-0069
+18:29:22 🟡 CR-0070  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 5  [LANUBIA #68, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:29:22    ↩︎ respuesta al punto: OK|LANUBIA|68|CR-0070
+18:29:32 🟡 CR-0071  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 6  [LANUBIA #69, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:29:32    ↩︎ respuesta al punto: OK|LANUBIA|69|CR-0071
+18:29:43 🟡 CR-0072  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 7  [LANUBIA #70, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:29:43    ↩︎ respuesta al punto: OK|LANUBIA|70|CR-0072
+18:29:54 🟡 CR-0073  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 8  [LANUBIA #71, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:29:54    ↩︎ respuesta al punto: OK|LANUBIA|71|CR-0073
+18:30:05 🟡 CR-0074  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 9  [LANUBIA #72, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:30:05    ↩︎ respuesta al punto: OK|LANUBIA|72|CR-0074
+18:30:16 🟡 CR-0075  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 10  [LANUBIA #73, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:30:16    ↩︎ respuesta al punto: OK|LANUBIA|73|CR-0075
+18:30:27 🟡 CR-0076  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 11  [LANUBIA #74, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:30:27    ↩︎ respuesta al punto: OK|LANUBIA|74|CR-0076
+18:30:39 🟡 CR-0077  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 12  [LANUBIA #75, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:30:39    ↩︎ respuesta al punto: OK|LANUBIA|75|CR-0077
+18:30:50 🟡 CR-0078  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 13  [LANUBIA #76, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:30:50    ↩︎ respuesta al punto: OK|LANUBIA|76|CR-0078
+18:31:01 🟡 CR-0079  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 14  [LANUBIA #77, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:01    ↩︎ respuesta al punto: OK|LANUBIA|77|CR-0079
+18:31:11 🟡 CR-0080  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 15  [LANUBIA #78, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:11    ↩︎ respuesta al punto: OK|LANUBIA|78|CR-0080
+18:31:22 🟡 CR-0081  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 16  [LANUBIA #79, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:22    ↩︎ respuesta al punto: OK|LANUBIA|79|CR-0081
+18:31:33 🟡 CR-0082  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 17  [LANUBIA #80, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:33    ↩︎ respuesta al punto: OK|LANUBIA|80|CR-0082
+18:31:44 🟡 CR-0083  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 18  [LANUBIA #81, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:44    ↩︎ respuesta al punto: OK|LANUBIA|81|CR-0083
+18:31:55 🟡 CR-0084  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 19  [LANUBIA #82, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:31:55    ↩︎ respuesta al punto: OK|LANUBIA|82|CR-0084
+18:32:06 🟡 CR-0085  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-05 rafaga 20  [LANUBIA #83, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:32:06    ↩︎ respuesta al punto: OK|LANUBIA|83|CR-0085
+
+Centro detenido.

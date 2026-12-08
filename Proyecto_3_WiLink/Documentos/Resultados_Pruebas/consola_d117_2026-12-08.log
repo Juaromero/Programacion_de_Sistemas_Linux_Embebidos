@@ -1,0 +1,109 @@
+== consola d117 abierta 2026-12-08 15:39:21
+15:39:23 [Join state: Configure Routing (4)]
+15:39:54 [Join state: Operational (5)]
+15:39:54 
+15:39:54 Addresses:
+15:39:54 [GLOBAL        : fd12:3456::4e97:a1ff:fe68:d117]
+15:39:54 [LINK_LOCAL    : fe80::4e97:a1ff:fe68:d117]
+15:39:54 [BORDER_ROUTER : fd12:3456::b635:22ff:fe98:2361]
+15:39:54 [85 s]
+15:39:55 [UDP Server port: 1234]
+15:39:55 UDP server socket() [3] done.
+15:39:55 UDP server bind() [0] done.
+15:39:55 [TCP Server port: 4567]
+15:39:55 TCP server socket() [4] done.
+15:39:55 TCP server bind() [0] done.
+15:39:55 TCP server listen() [0] done.
+15:39:55 [Waiting for connection request]
+== consola abierta 2026-12-08 15:40:12
+15:40:23 [Join state: Configure Routing (4)]
+15:40:34 
+15:40:34 Wi-SUN Sockets Application
+15:40:34 * Wi-SUN Stack version: 2.13.1
+15:40:34 > [WILINK] PAN timeout = 10 min: OK (0x0000)
+15:40:34 [WILINK] reutilizar padre anterior = 0: OK (0x0000)
+15:40:34 [WILINK] registro con el padre = 300 s: OK (0x0000)
+15:40:34 [Join state: Acquire PAN Config (3)]
+15:40:34 
+15:40:34 [Connecting to "WILINK"]
+15:41:35 [Join state: Configure Routing (4)]
+15:41:56 [Join state: Operational (5)]
+15:41:56 
+15:41:56 Addresses:
+15:41:56 [GLOBAL        : fd12:3456::4e97:a1ff:fe68:d117]
+15:41:56 [LINK_LOCAL    : fe80::4e97:a1ff:fe68:d117]
+15:41:56 [BORDER_ROUTER : fd12:3456::b635:22ff:fe98:2361]
+15:41:56 [82 s]
+15:41:57 [UDP Server port: 1234]
+15:41:57 UDP server socket() [3] done.
+15:41:57 UDP server bind() [0] done.
+15:41:57 [TCP Server port: 4567]
+15:41:57 TCP server socket() [4] done.
+15:41:57 TCP server bind() [0] done.
+15:41:57 TCP server listen() [0] done.
+15:41:57 [Waiting for connection request]
+15:48:00 wisun get wisun
+15:48:00 wisun.network_name = WILINK
+15:48:00 wisun.phy_config_type = FAN 1.1 (1)
+15:48:00 wisun.network_size = automatic (0)
+15:48:00 wisun.tx_power = 20.0
+15:48:00 wisun.tx_power_ddbm = 200
+15:48:00 wisun.regulatory_domain = NA (1)
+15:48:00 wisun.operating_class = 0 (unused)
+15:48:00 wisun.operating_mode = 0x0 (unused)
+15:48:00 wisun.chan_plan_id = 1
+15:48:00 wisun.phy_mode_id = 2
+15:48:00 wisun.ch0_frequency = 0 (unused)
+15:48:00 wisun.number_of_channels = 0 (unused)
+15:48:00 wisun.channel_spacing = 100kHz (0) (unused)
+15:48:00 wisun.join_state = Operational (5)
+15:48:01 wisun.ip_address_global = fd12:3456::4e97:a1ff:fe68:d117
+15:48:01 wisun.ip_address_link_local = fe80::4e97:a1ff:fe68:d117
+15:48:01 wisun.ip_address_border_router = fd12:3456::b635:22ff:fe98:2361
+15:48:01 wisun.ip_address_primary_parent = fd12:3456::b635:22ff:fe98:2361
+15:48:01 wisun.regulation = none (0)
+15:48:01 wisun.regulation_warning_threshold = 85
+15:48:01 wisun.regulation_alert_threshold = 95
+15:48:01 wisun.mac_address = 4c:97:a1:ff:fe:68:d1:17
+15:48:01 wisun.device_type = FFN (0)
+15:48:01 wisun.lfn_profile = automatic (3)
+15:48:07 > wisun disconnect
+15:48:07 [Disconnecting]
+15:48:08 > [Disconnected]
+15:48:11 wisun join_fan11
+15:48:11 [Join state: Acquire PAN Config (3)]
+15:48:11 
+15:48:11 [Connecting to "WILINK"]
+15:48:43 > [Join state: Configure Routing (4)]
+15:49:34 [Join state: Operational (5)]
+15:49:34 
+15:49:34 Addresses:
+15:49:34 [GLOBAL        : fd12:3456::4e97:a1ff:fe68:d117]
+15:49:34 [LINK_LOCAL    : fe80::4e97:a1ff:fe68:d117]
+15:49:34 [BORDER_ROUTER : fd12:3456::b635:22ff:fe98:2361]
+15:49:34 [541 s]
+16:24:17 wisun get wisun
+16:24:17 wisun.network_name = WILINK
+16:24:17 wisun.phy_config_type = FAN 1.1 (1)
+16:24:17 wisun.network_size = automatic (0)
+16:24:17 wisun.tx_power = 20.0
+16:24:17 wisun.tx_power_ddbm = 200
+16:24:17 wisun.regulatory_domain = NA (1)
+16:24:17 wisun.operating_class = 0 (unused)
+16:24:17 wisun.operating_mode = 0x0 (unused)
+16:24:17 wisun.chan_plan_id = 1
+16:24:17 wisun.phy_mode_id = 2
+16:24:17 wisun.ch0_frequency = 0 (unused)
+16:24:17 wisun.number_of_channels = 0 (unused)
+16:24:17 wisun.channel_spacing = 100kHz (0) (unused)
+16:24:17 wisun.join_state = Operational (5)
+16:24:17 wisun.ip_address_global = fd12:3456::4e97:a1ff:fe68:d117
+16:24:17 wisun.ip_address_link_local = fe80::4e97:a1ff:fe68:d117
+16:24:17 wisun.ip_address_border_router = fd12:3456::b635:22ff:fe98:2361
+16:24:17 wisun.ip_address_primary_parent = fd12:3456::b635:22ff:fe98:2361
+16:24:17 wisun.regulation = none (0)
+16:24:17 wisun.regulation_warning_threshold = 85
+16:24:17 wisun.regulation_alert_threshold = 95
+16:24:17 wisun.mac_address = 4c:97:a1:ff:fe:68:d1:17
+16:24:17 wisun.device_type = FFN (0)
+16:24:17 wisun.lfn_profile = automatic (3)

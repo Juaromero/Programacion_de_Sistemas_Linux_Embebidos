@@ -1,0 +1,10 @@
+lun 07 dic 2026 17:49:21 -05
+== d0df
+5 packets transmitted, 5 received, 0% packet loss, time 4004ms
+rtt min/avg/max/mdev = 367.038/376.340/387.153/8.599 ms
+== d117
+5 packets transmitted, 5 received, 0% packet loss, time 4052ms
+rtt min/avg/max/mdev = 110.467/628.009/1429.329/440.477 ms, pipe 2
+== d0de
+5 packets transmitted, 5 received, 0% packet loss, time 4001ms
+rtt min/avg/max/mdev = 104.330/110.339/131.226/10.465 ms

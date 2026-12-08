@@ -1,0 +1,33 @@
+# journalctl -u gt-mesh en la Pi (reloj de la Pi atrasado: 03:46:24 Pi = 17:02:32 centro, +13:16:08)
+Dec 06 03:30:05 WiLink python[1211]: gt-mesh: socket UDP 11 abierto
+Dec 06 03:30:48 WiLink python[1211]: gt-mesh: NUBIA-000040 enviado, intento 4 (58 bytes)
+Dec 06 03:30:52 WiLink python[1211]: gt-mesh: NUBIA-000040 confirmado por el centro (CR-0042)
+Dec 06 03:32:34 WiLink python[1211]: gt-mesh: socket 11 cerrado
+Dec 06 03:32:39 WiLink python[1211]: gt-mesh: socket UDP 12 abierto
+Dec 06 03:35:02 WiLink python[1211]: gt-mesh: socket 12 cerrado
+Dec 06 03:35:08 WiLink python[1211]: gt-mesh: socket UDP 13 abierto
+Dec 06 03:37:31 WiLink python[1211]: gt-mesh: socket 13 cerrado
+Dec 06 03:37:37 WiLink python[1211]: gt-mesh: socket UDP 14 abierto
+Dec 06 03:38:20 WiLink python[1211]: gt-mesh: NUBIA-000041 enviado, intento 1 (61 bytes)
+Dec 06 03:39:00 WiLink python[1211]: gt-mesh: NUBIA-000041 sin respuesta en 40 s; reintento en 1 min
+Dec 06 03:39:25 WiLink python[1211]: gt-mesh: NUBIA-000041 enviado, intento 2 (61 bytes)
+Dec 06 03:40:05 WiLink python[1211]: gt-mesh: NUBIA-000041 sin respuesta en 40 s; reintento en 2 min
+Dec 06 03:41:22 WiLink python[1211]: gt-mesh: socket 14 cerrado
+Dec 06 03:41:28 WiLink python[1211]: gt-mesh: socket UDP 15 abierto
+Dec 06 03:41:29 WiLink python[1211]: gt-mesh: NUBIA-000041 enviado, intento 3 (61 bytes)
+Dec 06 03:42:10 WiLink python[1211]: gt-mesh: NUBIA-000041 sin respuesta en 40 s; reintento en 4 min
+Dec 06 03:44:32 WiLink python[1211]: gt-mesh: socket 15 cerrado
+Dec 06 03:44:38 WiLink python[1211]: gt-mesh: socket UDP 16 abierto
+Dec 06 03:45:33 WiLink python[1211]: gt-mesh: NUBIA-000041 enviado, intento 4 (61 bytes)
+Dec 06 03:46:13 WiLink python[1211]: gt-mesh: NUBIA-000041 sin respuesta en 40 s; reintento en 8 min
+Dec 06 03:46:24 WiLink python[1211]: gt-mesh: VIGILANTE: 8 min enviando sin ningun OK del centro; el radio sale de la red y vuelve a unirse
+Dec 06 03:46:25 WiLink python[1211]: gt-mesh: socket 16 cerrado
+Dec 06 03:46:25 WiLink python[1211]: gt-mesh: disconnect -> '[Disconnecting]\n>'
+Dec 06 03:46:29 WiLink python[1211]: gt-mesh: join_fan11 -> '[Join state: Acquire PAN Config (3)]\n\n[Connecting to "WILINK"]\n>'
+Dec 06 03:46:34 WiLink python[1211]: gt-mesh: nodo en 'Acquire PAN Config' (paso 3); no se envia todavia
+Dec 06 03:46:51 WiLink python[1211]: gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+Dec 06 03:47:18 WiLink python[1211]: gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+Dec 06 03:47:24 WiLink python[1211]: gt-mesh: socket UDP 19 abierto
+Dec 06 03:53:35 WiLink python[1211]: gt-mesh: NUBIA-000041 enviado, intento 5 (61 bytes)
+Dec 06 03:53:40 WiLink python[1211]: gt-mesh: NUBIA-000041 confirmado por el centro (CR-0043)
+# (se omitieron líneas repetidas de 'paso 3/4' y de apertura/cierre periódico del socket)

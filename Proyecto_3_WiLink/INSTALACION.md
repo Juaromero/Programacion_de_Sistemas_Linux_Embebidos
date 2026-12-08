@@ -99,7 +99,7 @@ cpc_instance = cpcd_0
 ipv6_prefix = fd12:3456::/64
 user = wisun
 group = wisun
-network_name = Wi-SUN\x20Network
+network_name = WILINK
 domain = NA
 chan_plan_id = 1
 phy_mode_id = 0x02
@@ -111,6 +111,8 @@ rcp_trace = mac
 ```
 
 > Los certificados son los de ejemplo de Silicon Labs: sirven para el laboratorio, no para un despliegue real.
+
+> **Nombre de la red:** `WILINK`, igual en el centro y en **todos** los radios (`wisun set wisun.network_name WILINK` + `wisun save` en la consola de cada uno). Con el nombre de ejemplo `Wi-SUN Network` los radios se unían a otra red cercana. Detalles en [`Codigo/Configuracion/`](Codigo/Configuracion/README.md#nombre-de-la-red-wilink).
 
 ### 3.4 Programa del centro
 

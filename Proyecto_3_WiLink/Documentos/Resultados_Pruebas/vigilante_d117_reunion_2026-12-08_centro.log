@@ -1,0 +1,24 @@
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: 1796762887.496090: rx-icmp rpl-dao       src=fd12:3456::4e97:a1ff:fe68:d117
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: 1796762887.496102: rpl: target  update prefix=fd12:3456::4e97:a1ff:fe68:d117/128 path-seq=245
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: 1796762887.496107: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: 1796762887.496235: rpl: transit expire target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: 1796762887.496238: rpl: target  remove prefix=fd12:3456::4e97:a1ff:fe68:d117/128
+dic 08 15:48:07 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'RPL DAO SR' id:0 lifetime:infinite
+dic 08 15:48:08 PCdeJUAN wsbrd[8567]: 1796762888.109839: rx-icmp rpl-dio       src=fe80::4e97:a1ff:fe68:d117
+dic 08 15:48:08 PCdeJUAN wsbrd[8567]: 1796762888.383016: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d117
+dic 08 15:48:54 PCdeJUAN wsbrd[8567]: 1796762934.284290: rx-icmp rpl-dis       src=fe80::4e97:a1ff:fe68:d117
+dic 08 15:48:54 PCdeJUAN wsbrd[8567]: 1796762934.284350: tx-icmp rpl-dio       dst=fe80::4e97:a1ff:fe68:d117
+dic 08 15:49:08 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:0
+dic 08 15:49:08 PCdeJUAN wsbrd[8567]: [DBG ][rout]:      next-hop fd12:3456::4e97:a1ff:fe68:d117 (met 32)
+dic 08 15:49:23 PCdeJUAN wsbrd[8567]: 1796762963.218272: rx-icmp ns        src:fe80::4e97:a1ff:fe68:d117
+dic 08 15:49:25 PCdeJUAN wsbrd[8567]: 1796762965.215293: rx-icmp ns        src:fe80::4e97:a1ff:fe68:d117
+dic 08 15:49:30 PCdeJUAN wsbrd[8567]: 1796762970.699391: dhcp: rx sol       src=fe80::4e97:a1ff:fe68:d117
+dic 08 15:49:30 PCdeJUAN wsbrd[8567]: 1796762970.699411: dhcp: tx rply      dst=fe80::4e97:a1ff:fe68:d117
+dic 08 15:49:32 PCdeJUAN wsbrd[8567]: 1796762972.031162: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d117
+dic 08 15:49:32 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'ARO' id:0 lifetime:2220
+dic 08 15:49:32 PCdeJUAN wsbrd[8567]: [DBG ][rout]:      next-hop fd12:3456::4e97:a1ff:fe68:d117 (met 32)
+dic 08 15:49:34 PCdeJUAN wsbrd[8567]: 1796762974.085550: rx-icmp rpl-dao       src=fd12:3456::4e97:a1ff:fe68:d117
+dic 08 15:49:34 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d117/128 if:1 src:'RPL DAO SR' id:0 lifetime:infinite
+dic 08 15:49:34 PCdeJUAN wsbrd[8567]: 1796762974.085596: rpl: target  new    prefix=fd12:3456::4e97:a1ff:fe68:d117/128 path-seq=246 external=0
+dic 08 15:49:34 PCdeJUAN wsbrd[8567]: 1796762974.085600: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 15:49:34 PCdeJUAN wsbrd[8567]: 1796762974.085820: tx-icmp rpl-dao-ack   dst=fd12:3456::4e97:a1ff:fe68:d117

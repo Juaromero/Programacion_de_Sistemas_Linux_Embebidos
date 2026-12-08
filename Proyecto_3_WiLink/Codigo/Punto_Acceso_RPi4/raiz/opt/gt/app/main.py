@@ -531,6 +531,11 @@ def health():
             "ip": mesh.get("ip"),
             "center": mesh.get("center"),
             "last_error": mesh.get("last_error"),
+            # Ultimo OK del centro y reuniones ordenadas por el vigilante.
+            "last_ok_at": mesh.get("last_ok_at"),
+            "rejoins": mesh.get("rejoins", 0),
+            "last_rejoin_at": mesh.get("last_rejoin_at"),
+            "last_rejoin_reason": mesh.get("last_rejoin_reason"),
         },
     }
 

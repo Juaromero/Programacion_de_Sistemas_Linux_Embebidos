@@ -1,0 +1,108 @@
+lun 07 dic 2026 16:25:43 -05
+Preguntando a cada radio si está encendido ahora (unos segundos)…
+
+=== CONECTADOS AHORA ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro        Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  --------------------------  ------------  -----------  ------------------------------
+Centro (PC + kit Silicon Labs)  2361  Centro (BR)  —        —                           —             —            fd12:3456::b635:22ff:fe98:2361
+
+=== NO RESPONDEN (wsbrd los recuerda de antes) ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro        Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  --------------------------  ------------  -----------  ------------------------------
+Punto de acceso (Juan David)    d0de  Router       sí       directo al centro, 1 salto  -101 dBm      NO responde  fd12:3456::4e97:a1ff:fe68:d0de
+Repetidor 1                     d0df  Router       sí       directo al centro, 1 salto  -71 dBm       NO responde  fd12:3456::4e97:a1ff:fe68:d0df
+Repetidor 2                     d117  Router       sí       directo al centro, 1 salto  -91 dBm       NO responde  fd12:3456::4e97:a1ff:fe68:d117
+
+Radios conectados ahora: 0
+--- congestión del RCP desde 16:00
+dic 07 16:00:34 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 8 sec in RCP
+dic 07 16:00:36 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:00:40 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:00:50 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:02:37 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 7 sec in RCP
+dic 07 16:02:43 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 7 sec in RCP
+dic 07 16:04:30 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:04:30 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:04:36 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:04:36 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:04:40 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:06:32 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:06:32 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:12:32 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 7 sec in RCP
+dic 07 16:12:32 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:12:37 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:12:37 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:12:42 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:14:31 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:14:31 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:14:42 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 7 sec in RCP
+dic 07 16:16:32 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 7 sec in RCP
+dic 07 16:16:36 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:16:41 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:16:41 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:18:30 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:18:30 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:18:39 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:18:47 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 8 sec in RCP
+dic 07 16:19:20 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:20:31 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:22:34 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:22:42 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 8 sec in RCP
+dic 07 16:22:52 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 10 sec in RCP
+dic 07 16:24:31 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+dic 07 16:24:39 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:24:49 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 10 sec in RCP
+dic 07 16:24:59 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:25:04 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 6 sec in RCP
+dic 07 16:25:18 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 9 sec in RCP
+dic 07 16:25:41 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 8 sec in RCP
+dic 07 16:25:46 PCdeJUAN wsbrd[22327]: warning: congestion detected: frame spent 5 sec in RCP
+--- NOACK desde 16:20
+dic 07 16:20:09 PCdeJUAN wsbrd[22327]: 1796678409.134689: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:20:31 PCdeJUAN wsbrd[22327]: 1796678431.183027: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:20:35 PCdeJUAN wsbrd[22327]: 1796678435.753548: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:20:40 PCdeJUAN wsbrd[22327]: 1796678440.365208: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:20:43 PCdeJUAN wsbrd[22327]: 1796678443.827193: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:02 PCdeJUAN wsbrd[22327]: 1796678462.886474: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:13 PCdeJUAN wsbrd[22327]: 1796678473.565436: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:25 PCdeJUAN wsbrd[22327]: 1796678485.227199: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:36 PCdeJUAN wsbrd[22327]: 1796678496.151043: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:47 PCdeJUAN wsbrd[22327]: 1796678507.681887: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:21:58 PCdeJUAN wsbrd[22327]: 1796678518.368910: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:09 PCdeJUAN wsbrd[22327]: 1796678529.345116: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:20 PCdeJUAN wsbrd[22327]: 1796678540.551119: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:29 PCdeJUAN wsbrd[22327]: 1796678549.738035: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:22:34 PCdeJUAN wsbrd[22327]: 1796678554.209354: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:38 PCdeJUAN wsbrd[22327]: 1796678558.144981: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:22:41 PCdeJUAN wsbrd[22327]: 1796678561.731297: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:47 PCdeJUAN wsbrd[22327]: 1796678567.325313: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:22:52 PCdeJUAN wsbrd[22327]: 1796678572.166165: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:22:56 PCdeJUAN wsbrd[22327]: 1796678576.485608: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:00 PCdeJUAN wsbrd[22327]: 1796678580.816760: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:04 PCdeJUAN wsbrd[22327]: 1796678584.609545: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:09 PCdeJUAN wsbrd[22327]: 1796678589.269720: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:15 PCdeJUAN wsbrd[22327]: 1796678595.420836: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:26 PCdeJUAN wsbrd[22327]: 1796678606.244610: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:38 PCdeJUAN wsbrd[22327]: 1796678618.082063: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:49 PCdeJUAN wsbrd[22327]: 1796678629.292126: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:23:59 PCdeJUAN wsbrd[22327]: 1796678639.492916: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:11 PCdeJUAN wsbrd[22327]: 1796678651.527149: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:21 PCdeJUAN wsbrd[22327]: 1796678661.721883: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:29 PCdeJUAN wsbrd[22327]: 1796678669.844594: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:24:34 PCdeJUAN wsbrd[22327]: 1796678674.562450: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:39 PCdeJUAN wsbrd[22327]: 1796678679.024722: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:24:43 PCdeJUAN wsbrd[22327]: 1796678683.730128: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:48 PCdeJUAN wsbrd[22327]: 1796678688.229896: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:24:53 PCdeJUAN wsbrd[22327]: 1796678693.830354: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:24:57 PCdeJUAN wsbrd[22327]: 1796678697.382955: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:03 PCdeJUAN wsbrd[22327]: 1796678703.514765: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:25:09 PCdeJUAN wsbrd[22327]: 1796678709.861377: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:13 PCdeJUAN wsbrd[22327]: 1796678713.727198: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:25:17 PCdeJUAN wsbrd[22327]: 1796678717.808894: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:22 PCdeJUAN wsbrd[22327]: 1796678722.421202: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:25:26 PCdeJUAN wsbrd[22327]: 1796678726.677041: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:30 PCdeJUAN wsbrd[22327]: 1796678730.424326: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:25:33 PCdeJUAN wsbrd[22327]: 1796678733.671077: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:37 PCdeJUAN wsbrd[22327]: 1796678737.422989: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de
+dic 07 16:25:41 PCdeJUAN wsbrd[22327]: 1796678741.878176: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:df
+dic 07 16:25:45 PCdeJUAN wsbrd[22327]: 1796678745.938336: tx-abort: tx failure status=NOACK dst=4c:97:a1:ff:fe:68:d0:de

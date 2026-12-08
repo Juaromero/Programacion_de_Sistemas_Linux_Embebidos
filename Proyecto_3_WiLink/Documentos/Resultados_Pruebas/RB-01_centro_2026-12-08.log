@@ -1,0 +1,32 @@
+18:35:35 Panel de despacho en http://localhost:8080. Ctrl+C para salir.
+18:35:35 Receptor escuchando en UDP 1234 — 85 reportes y 0 personas a salvo en /home/ing_juanvrg/WILINK_V2/03_centro/reportes.db.
+18:35:45 🟡 CR-0086  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-01 centro caido 1  [LANUBIA #84, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:35:45    ↩︎ respuesta al punto: OK|LANUBIA|84|CR-0086
+18:35:55 🟡 CR-0087  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-01 centro caido 3  [LANUBIA #86, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:35:55    ↩︎ respuesta al punto: OK|LANUBIA|86|CR-0087
+18:35:55 ❓ FALTAN de LANUBIA: 85 (se perdieron o vienen en camino)
+18:36:06 🟡 CR-0088  SOLICITUD DE AGUA / ALBERGUE / AYUDA  |  Salon  |  Prueba  |  RB-01 centro caido 2  [LANUBIA #85, desde fd12:3456::4e97:a1ff:fe68:d0de]
+18:36:06    ↩︎ respuesta al punto: OK|LANUBIA|85|CR-0088
+18:36:11 👁  CR-0066 VISTO en el centro
+18:36:11 👁  CR-0067 VISTO en el centro
+18:36:11 👁  CR-0068 VISTO en el centro
+18:36:12 👁  CR-0069 VISTO en el centro
+18:36:12 👁  CR-0070 VISTO en el centro
+18:36:12 👁  CR-0071 VISTO en el centro
+18:36:12 👁  CR-0072 VISTO en el centro
+18:36:12 👁  CR-0073 VISTO en el centro
+18:36:13 👁  CR-0074 VISTO en el centro
+18:36:13 👁  CR-0075 VISTO en el centro
+18:36:13 👁  CR-0076 VISTO en el centro
+18:36:13 👁  CR-0077 VISTO en el centro
+18:36:13 👁  CR-0078 VISTO en el centro
+18:36:14 👁  CR-0079 VISTO en el centro
+18:36:14 👁  CR-0080 VISTO en el centro
+18:36:14 👁  CR-0081 VISTO en el centro
+18:36:14 👁  CR-0082 VISTO en el centro
+18:36:14 👁  CR-0083 VISTO en el centro
+18:36:14 👁  CR-0084 VISTO en el centro
+18:36:15 👁  CR-0085 VISTO en el centro
+18:36:15 👁  CR-0086 VISTO en el centro
+18:36:15 👁  CR-0087 VISTO en el centro
+18:36:15 👁  CR-0088 VISTO en el centro

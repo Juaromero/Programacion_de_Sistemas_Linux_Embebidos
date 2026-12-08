@@ -1,0 +1,57 @@
+== Antes del corte 12:55:08
+{
+    "radios": [
+        {
+            "id": "2361",
+            "nombre": "Centro (PC + kit)",
+            "papel": "Centro",
+            "autenticado": true,
+            "ruta": "",
+            "saltos": 0,
+            "senal": null,
+            "ip": "fd12:3456::b635:22ff:fe98:2361",
+            "en_linea": true,
+            "ping_ms": null,
+            "revisado": 1796752513.010881
+        },
+        {
+            "id": "d0de",
+            "nombre": "Punto de acceso Wi-Fi",
+            "papel": "Router",
+            "autenticado": true,
+            "ruta": "v\u00eda Repetidor 1",
+            "saltos": 2,
+            "senal": -45,
+            "ip": "fd12:3456::4e97:a1ff:fe68:d0de",
+            "revisado": 1796752513.0105882,
+            "ping_ms": 2855,
+            "en_linea": true
+        },
+        {
+            "id": "d0df",
+            "nombre": "Repetidor 1",
+            "papel": "Router",
+            "autenticado": true,
+            "ruta": "directo al centro",
+            "saltos": 1,
+            "senal": -86,
+            "ip": "fd12:3456::4e97:a1ff:fe68:d0df",
+            "revisado": 1796752510.4352973,
+            "ping_ms": 363,
+            "en_linea": true
+        },
+        {
+            "id": "d117",
+            "nombre": "Repetidor 2",
+            "papel": "Router",
+            "autenticado": true,
+            "ruta": "directo al centro",
+            "saltos": 1,
+            "senal": -67,
+            "ip": "fd12:3456::4e97:a1ff:fe68:d117",
+            "revisado": 1796752510.4352887,
+            "ping_ms": 298,
+            "en_linea": true
+        }
+    ]
+}

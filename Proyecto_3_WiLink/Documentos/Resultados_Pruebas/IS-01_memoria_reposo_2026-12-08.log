@@ -1,0 +1,13 @@
+2026-12-08 17:50:10
+cpcd
+VmPeak:	  241408 kB
+VmRSS:	    2936 kB
+wsbrd
+VmPeak:	    9032 kB
+VmRSS:	    6036 kB
+centro.py (pid 18280)
+VmPeak:	  706220 kB
+VmRSS:	   30948 kB
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            15Gi       8,4Gi       1,1Gi       1,4Gi       7,7Gi       7,0Gi
+Inter:         4,0Gi       320Ki       4,0Gi

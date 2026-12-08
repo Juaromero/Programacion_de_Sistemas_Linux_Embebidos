@@ -1,0 +1,12 @@
+lun 07 dic 2026 13:42:35 -05
+Preguntando a cada radio si está encendido ahora (unos segundos)…
+
+=== CONECTADOS AHORA ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro               Última señal  Ping    IPv6                          
+------------------------------  ----  -----------  -------  ---------------------------------  ------------  ------  ------------------------------
+Centro (PC + kit Silicon Labs)  2361  Centro (BR)  —        —                                  —             —       fd12:3456::b635:22ff:fe98:2361
+Punto de acceso (Juan David)    d0de  Router       sí       vía Repetidor 1 (…d0df), 2 saltos  —             773 ms  fd12:3456::4e97:a1ff:fe68:d0de
+Repetidor 1                     d0df  Router       sí       directo al centro, 1 salto         -37 dBm       567 ms  fd12:3456::4e97:a1ff:fe68:d0df
+Repetidor 2                     d117  Router       sí       directo al centro, 1 salto         -14 dBm       351 ms  fd12:3456::4e97:a1ff:fe68:d117
+
+Radios conectados ahora: 3

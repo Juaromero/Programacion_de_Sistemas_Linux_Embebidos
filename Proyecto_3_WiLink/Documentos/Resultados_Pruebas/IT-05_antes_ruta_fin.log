@@ -1,0 +1,16 @@
+lun 07 dic 2026 15:29:57 -05
+Preguntando a cada radio si está encendido ahora (unos segundos)…
+
+=== CONECTADOS AHORA ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro               Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  ---------------------------------  ------------  -----------  ------------------------------
+Centro (PC + kit Silicon Labs)  2361  Centro (BR)  —        —                                  —             —            fd12:3456::b635:22ff:fe98:2361
+Repetidor 1                     d0df  Router       sí       directo al centro, 1 salto         -72 dBm       3206 ms      fd12:3456::4e97:a1ff:fe68:d0df
+Repetidor 2                     d117  Router       sí       vía Repetidor 1 (…d0df), 2 saltos  -90 dBm       2966 ms      fd12:3456::4e97:a1ff:fe68:d117
+
+=== NO RESPONDEN (wsbrd los recuerda de antes) ===
+Nombre                          ID    Papel        Autent.  Cómo llega al centro               Última señal  Ping         IPv6                          
+------------------------------  ----  -----------  -------  ---------------------------------  ------------  -----------  ------------------------------
+Punto de acceso (Juan David)    d0de  Router       sí       vía Repetidor 1 (…d0df), 2 saltos  -100 dBm      NO responde  fd12:3456::4e97:a1ff:fe68:d0de
+
+Radios conectados ahora: 2

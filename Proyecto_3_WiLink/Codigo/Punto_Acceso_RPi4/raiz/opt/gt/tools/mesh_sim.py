@@ -13,6 +13,9 @@ Consola (como el firmware real):
     wisun socket_write N <ipv6> <puerto> <texto>  -> solo el prompt
     wisun socket_read N    -> las respuestas del centro para ese socket
     wisun socket_close N   -> "[Socket closed: N]"
+    wisun disconnect       -> "[Disconnecting]" / "[Disconnected]"
+    wisun join_fan11       -> pasos 3-4 y de nuevo Operational a los
+                              GT_SIM_JOIN_SECONDS (como el radio real, ~1 min)
 
 Centro (contrato 2.4): a `PUNTO|turno|Tn|Cn|sector|nombre|referencia|detalle`
 responde `OK|PUNTO|turno|CR-0001` (mismo turno y contenido -> mismo CR) o
@@ -29,6 +32,13 @@ Variables:
     GT_SIM_FIRST_SOCKET=40  primer numero de socket
     GT_SIM_LOG=ruta      registra cada payload enviado (una linea por envio)
     GT_SIM_CMDLOG=ruta   registra cada comando recibido
+    GT_SIM_JOIN_SECONDS=3   lo que tarda en volver a Operational tras join_fan11
+    GT_SIM_CONTROL=ruta  archivo que se relee en cada comando; palabras:
+                         parent_dead  -> lo enviado se pierde (padre caido, F4)
+                         center_off   -> el centro no responde
+                         stuck_join   -> sin Operational hasta un join_fan11 (F9)
+                         Al volver a unirse, el radio toma un padre sano: se
+                         borra parent_dead y stuck_join del archivo.
 """
 
 import os
@@ -45,6 +55,8 @@ REJECT = os.environ.get("GT_SIM_REJECT", "0") not in ("0", "", "no")
 DELAY = float(os.environ.get("GT_SIM_DELAY", "1.2"))
 LATENCY = float(os.environ.get("GT_SIM_LATENCY", "0.15"))
 CAPACITY = int(os.environ.get("GT_SIM_SOCKETS", "8"))
+JOIN_SECONDS = float(os.environ.get("GT_SIM_JOIN_SECONDS", "3"))
+CONTROL = os.environ.get("GT_SIM_CONTROL", "")
 NODE_IP = os.environ.get("GT_SIM_IP", "fd12:3456::4e97:a1ff:fe68:d0de")
 CENTER_IP = os.environ.get("GT_SIM_CENTER", "fd12:3456::b635:22ff:fe98:2361")
 
@@ -60,7 +72,45 @@ state = {
     "radicados": {},   # (punto, turno, contenido) -> CR
     "seq": 0,
     "dropped": 0,
+    "joined": JOIN_OK,
+    "join_at": None,     # time.time() en que vuelve a Operational
 }
+
+
+def control() -> set:
+    if not CONTROL:
+        return set()
+    try:
+        with open(CONTROL, "r", encoding="utf-8") as handle:
+            return set(handle.read().split())
+    except OSError:
+        return set()
+
+
+def heal_control() -> None:
+    """Tras volver a unirse, el radio tiene un padre sano."""
+    words = control() - {"parent_dead", "stuck_join"}
+    if CONTROL:
+        try:
+            with open(CONTROL, "w", encoding="utf-8") as handle:
+                handle.write(" ".join(sorted(words)))
+        except OSError:
+            pass
+
+
+def join_state() -> str:
+    if state["join_at"] is not None:
+        if time.time() >= state["join_at"]:
+            state["join_at"] = None
+            state["joined"] = True
+            heal_control()
+        else:
+            return "Configure Routing (4)"
+    if not state["joined"]:
+        return "Disconnected (0)" if state.get("disconnected") else "Select PAN (1)"
+    if "stuck_join" in control():
+        return "Configure Routing (4)"
+    return "Operational (5)"
 
 
 def out(master: int, text: str) -> None:
@@ -95,7 +145,7 @@ def center_reply(payload: str):
     _, turno, tn, cn = fields[:4]
     if not turno.isdigit():
         return f"ERR|{punto}|{turno}|turno invalido"
-    if not re.fullmatch(r"T[1-6]", tn):
+    if not re.fullmatch(r"T[1-7]", tn):  # T7 = Seguridad / Policia (centro, 2026-12-05)
         return f"ERR|{punto}|{turno}|situacion invalida: {tn}"
     if not re.fullmatch(r"C[0-4]", cn):
         return f"ERR|{punto}|{turno}|personas invalido: {cn}"
@@ -126,20 +176,38 @@ def handle(master: int, line: str) -> None:
     verb = parts[0].lower() if parts else ""
 
     if verb == "get" and len(parts) >= 2 and parts[1].lower() == "wisun":
-        if JOIN_OK:
+        current = join_state()
+        if current.startswith("Operational"):
             body = (
                 "wisun.network_name = Wi-SUN Network\r\r\n"
-                "wisun.join_state = Operational (5)\r\r\n"
+                f"wisun.join_state = {current}\r\r\n"
                 f"wisun.ip_address_global = {NODE_IP}\r\r\n"
                 f"wisun.ip_address_border_router = {CENTER_IP}\r\r\n"
             )
         else:
             body = (
                 "wisun.network_name = Wi-SUN Network\r\r\n"
-                "wisun.join_state = Select PAN (1)\r\r\n"
+                f"wisun.join_state = {current}\r\r\n"
                 "wisun.ip_address_global = (null)\r\r\n"
             )
         out(master, echo + body + PROMPT)
+        return
+
+    if verb == "disconnect":
+        if not state["joined"] and state["join_at"] is None:
+            out(master, echo + "[Failed: already disconnected]\r\n" + PROMPT)
+            return
+        state["joined"], state["join_at"], state["disconnected"] = False, None, True
+        state["open"].clear()
+        state["inbox"].clear()
+        out(master, echo + "[Disconnecting]\r\n" + PROMPT + "[Disconnected]\r\n")
+        return
+
+    if verb in ("join_fan11", "j11"):
+        state["disconnected"] = False
+        state["join_at"] = time.time() + JOIN_SECONDS
+        out(master, echo + "[Join state: Acquire PAN Config (3)]\r\n\r\n"
+            '[Connecting to "WILINK"]\r\n' + PROMPT)
         return
 
     if verb == "ping":
@@ -181,6 +249,9 @@ def handle(master: int, line: str) -> None:
             return
         log_to("GT_SIM_LOG", payload)
         out(master, echo + PROMPT)
+        if control() & {"parent_dead", "center_off"}:
+            state["dropped"] += 1
+            return
         if DROP and random.random() < DROP:
             state["dropped"] += 1
             return

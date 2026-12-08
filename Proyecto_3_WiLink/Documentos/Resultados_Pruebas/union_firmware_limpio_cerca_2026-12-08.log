@@ -1,0 +1,14 @@
+Firmware nodo_socket_2026-12-08_sin-sensibilidad.s37 (sha256 01994ce0) en d117, d0df, d0de. rpl-fd12* movidos antes de arrancar. BR listo 12:13:21.
+dic 08 12:13:21 PCdeJUAN wsbrd[7985]: Wi-SUN Border Router is ready
+dic 08 12:17:39 PCdeJUAN wsbrd[7985]: 1796750259.055020: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 12:18:53 PCdeJUAN wsbrd[7985]: 1796750333.660796: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 12:19:14 PCdeJUAN wsbrd[7985]: 1796750354.962260: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d117/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+== ping d0de
+5 packets transmitted, 5 received, 0% packet loss, time 4001ms
+rtt min/avg/max/mdev = 208.255/251.823/296.184/33.412 ms
+== ping d0df
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 99.566/103.367/106.035/2.690 ms
+== ping d117
+5 packets transmitted, 5 received, 0% packet loss, time 4004ms
+rtt min/avg/max/mdev = 104.760/176.949/385.679/105.725 ms

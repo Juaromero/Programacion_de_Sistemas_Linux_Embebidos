@@ -1,0 +1,31 @@
+2026-12-08 17:50:05
+Netid State  Recv-Q Send-Q                    Local Address:Port  Peer Address:PortProcess                                
+udp   UNCONN 0      0                               0.0.0.0:53970      0.0.0.0:*    users:(("spotify",pid=10534,fd=200))  
+udp   UNCONN 0      0                           224.0.0.251:5353       0.0.0.0:*    users:(("spotify",pid=10534,fd=330))  
+udp   UNCONN 0      0                               0.0.0.0:5353       0.0.0.0:*    users:(("spotify",pid=10534,fd=202))  
+udp   UNCONN 0      0                           224.0.0.251:5353       0.0.0.0:*    users:(("brave",pid=8735,fd=75))      
+udp   UNCONN 0      0                               0.0.0.0:5353       0.0.0.0:*                                          
+udp   UNCONN 0      0                            127.0.0.54:53         0.0.0.0:*                                          
+udp   UNCONN 0      0                         127.0.0.53%lo:53         0.0.0.0:*                                          
+udp   UNCONN 0      0                               0.0.0.0:57621      0.0.0.0:*    users:(("spotify",pid=10534,fd=89))   
+udp   UNCONN 0      0                               0.0.0.0:8764       0.0.0.0:*    users:(("chat-lan-go",pid=2080,fd=10))
+udp   UNCONN 0      0                               0.0.0.0:50678      0.0.0.0:*                                          
+udp   UNCONN 0      0                               0.0.0.0:1900       0.0.0.0:*    users:(("spotify",pid=10534,fd=201))  
+udp   UNCONN 0      0                                  [::]:5353          [::]:*    users:(("spotify",pid=10534,fd=203))  
+udp   UNCONN 0      0                                  [::]:5353          [::]:*                                          
+udp   UNCONN 0      0                                  [::]:57276         [::]:*                                          
+udp   UNCONN 0      0                                *%tun0:547              *:*                                          
+udp   UNCONN 0      0                                     *:1234             *:*    users:(("python3",pid=18280,fd=3))    
+udp   UNCONN 0      0      [fd12:3456::b635:22ff:fe98:2361]:10253         [::]:*                                          
+tcp   LISTEN 0      4096                          127.0.0.1:631        0.0.0.0:*                                          
+tcp   LISTEN 0      10                              0.0.0.0:57621      0.0.0.0:*    users:(("spotify",pid=10534,fd=140))  
+tcp   LISTEN 0      512                           127.0.0.1:44829      0.0.0.0:*    users:(("claude",pid=4323,fd=29))     
+tcp   LISTEN 0      100                             0.0.0.0:1883       0.0.0.0:*                                          
+tcp   LISTEN 0      5                               0.0.0.0:8080       0.0.0.0:*    users:(("python3",pid=18280,fd=5))    
+tcp   LISTEN 0      512                           127.0.0.1:46497      0.0.0.0:*    users:(("claude",pid=21682,fd=31))    
+tcp   LISTEN 0      4096                         127.0.0.54:53         0.0.0.0:*                                          
+tcp   LISTEN 0      4096                      127.0.0.53%lo:53         0.0.0.0:*                                          
+tcp   LISTEN 0      4096                            0.0.0.0:46939      0.0.0.0:*    users:(("spotify",pid=10534,fd=146))  
+tcp   LISTEN 0      4096                                  *:8765             *:*    users:(("chat-lan-go",pid=2080,fd=9)) 
+tcp   LISTEN 0      100                                [::]:1883          [::]:*                                          
+tcp   LISTEN 0      4096                              [::1]:631           [::]:*                                          

@@ -6,7 +6,7 @@ Firmware de los módulos **WS8858FLS** (EFR32FG25A221F1920IM56): el radio del **
 
 Toda la pila Wi-SUN corre en el chip, así que el radio funciona solo, con una batería:
 
-- **Se une solo** a la red del centro (`Wi-SUN Network`, dominio NA, plan de canales 1, PHY 0x02): se autentica con EAP-TLS, recibe su IPv6 (`fd12:3456::…`) y se registra en el árbol de rutas RPL.
+- **Se une solo** a la red del centro (`WILINK`, dominio NA, plan de canales 1, PHY 0x02): se autentica con EAP-TLS, recibe su IPv6 (`fd12:3456::…`) y se registra en el árbol de rutas RPL.
 - **Enruta** los paquetes de los demás nodos, por eso el mismo firmware sirve de **repetidor**.
 - **Consola de texto** por UART (EUSART0: TX PA08, RX PA09, 115200 baudios, sin control de flujo). La Pi 4 del punto la usa para enviar los reportes al centro.
 - **Servidores de eco:** UDP en el puerto **1234** y TCP en el **4567**. Arrancan solos y devuelven todo lo que reciben (prueba IT-03).
@@ -16,13 +16,15 @@ Toda la pila Wi-SUN corre en el chip, así que el radio funciona solo, con una b
 | Comando | Qué hace |
 |---|---|
 | `wisun get wisun` | Estado del radio; unido = `join_state = Operational (5)` |
+| `wisun get wisun.ip_address_border_router` | Border Router al que está unido; debe ser el centro (`fd12:3456::b635:22ff:fe98:2361`) |
+| `wisun set wisun.network_name WILINK` + `wisun save` | Pone y guarda el nombre de la red |
 | `wisun udp_client` | Abre un socket UDP; responde `[Socket created: N]` |
 | `wisun socket_write <N> <ipv6> <puerto> <texto>` | Envía un datagrama UDP (sin espacios en el texto: se usa `_`) |
 | `wisun socket_read <N>` | Lee lo recibido en el socket (por ejemplo, `OK\|LANUBIA\|7\|CR-0007`) |
 | `wisun socket_close <N>` | Cierra el socket |
 | `wisun disconnect` y `wisun join_fan11` | Sale de la red y vuelve a unirse |
 
-**Nunca usar `wisun reset`:** borra la configuración guardada del radio. El protocolo completo está en el [Documento 3](../../../Documentos/03_Protocolo_Punto_Centro.md).
+**Nunca usar `wisun reset`:** borra la configuración guardada del radio. La imagen `nodo_socket.s37` trae el nombre de ejemplo `Wi-SUN Network`: después de grabar un radio (o de un `wisun reset`) hay que ponerle `WILINK` y guardarlo, o se unirá a otra red cercana (defecto 38 del Documento 2). El protocolo completo está en el [Documento 3](../../../Documentos/03_Protocolo_Punto_Centro.md).
 
 ## Qué se cambió frente a la plantilla
 

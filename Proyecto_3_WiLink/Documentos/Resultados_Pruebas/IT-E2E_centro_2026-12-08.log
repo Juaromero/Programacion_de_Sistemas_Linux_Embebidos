@@ -1,0 +1,10 @@
+12:47:55 Panel de despacho en http://localhost:8080. Ctrl+C para salir.
+12:47:55 Receptor escuchando en UDP 1234 — 37 reportes y 0 personas a salvo en /home/ing_juanvrg/WILINK_V2/03_centro/reportes.db.
+12:50:47 🔴 CR-0038  INCENDIO / FUGA DE GAS  |  Cancha / zona verde  |  Juan Vargas  |  Incendio forestal o de vegetacion: Prueba de distancia bloque Z cancha de cement  [LANUBIA #36, desde fd12:3456::4e97:a1ff:fe68:d0de]
+12:50:47    ↩︎ respuesta al punto: OK|LANUBIA|36|CR-0038
+13:35:11 🔴 CR-0039  INCENDIO / FUGA DE GAS  |  Colegio San Pio X  |  Juan  |  Incendio de vehiculo: Sisisisi  [LANUBIA #38, desde fd12:3456::4e97:a1ff:fe68:d0de]
+13:35:11    ↩︎ respuesta al punto: OK|LANUBIA|38|CR-0039
+13:35:11 ❓ FALTAN de LANUBIA: 37 (se perdieron o vienen en camino)
+13:38:32 🔴 CR-0040  INCENDIO / FUGA DE GAS  |  CAI La Enea  |  Juan Vargas  |  Incendio de vehiculo: Revisar que d0de cambie de padre  [LANUBIA #37, desde fd12:3456::4e97:a1ff:fe68:d0de]
+13:38:32    ↩︎ respuesta al punto: OK|LANUBIA|37|CR-0040
+13:39:34 centro.py detenido (fin de las pruebas del 8-dic)

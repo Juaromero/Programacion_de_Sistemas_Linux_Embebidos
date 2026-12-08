@@ -35,21 +35,21 @@ Se verifica la **arquitectura V2**: kit FG25-PK6011A + PC con Linux en el centro
 
 | Grupo | Requisitos | ✅ | ⚠️ | 🔄 | ⏳ | ❌ |
 |---|---|---|---|---|---|---|
-| Misión | 4 | 1 | 0 | 1 | 2 | 0 |
-| Sistema | 14 | 2 | 2 | 3 | 7 | 0 |
-| Centro de mando | 13 | 8 | 1 | 0 | 4 | 0 |
+| Misión | 4 | 2 | 0 | 1 | 1 | 0 |
+| Sistema | 14 | 7 | 0 | 1 | 6 | 0 |
+| Centro de mando | 13 | 10 | 2 | 0 | 1 | 0 |
 | Punto de acceso | 12 | 11 | 0 | 0 | 0 | 1 |
-| **Total** | **43** | **22** | **3** | **4** | **13** | **1** |
+| **Total** | **43** | **30** | **2** | **2** | **8** | **1** |
 
-En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37). Lo pendiente se concentra en el nivel de sistema: multisalto, recuperación sola de la red, bring-up, factory reset, sensado, instrumentación y carcasa.
+En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37). Lo pendiente se concentra en el nivel de sistema: arranque del centro, uso sin ayuda, bring-up, factory reset, sensado, instrumentación completa y carcasa. El 8-dic quedaron aprobadas la recuperación sola de la red (WL-SIS-04, con el vigilante del punto y desconectando el kit), la unión, la confirmación y la ráfaga de 20 ([4.8](#48-recuperación-y-vigilante-del-punto-8-de-diciembre), [4.9](#49-pruebas-de-sistema-8-de-diciembre)).
 
 ### 2.1 Misión
 
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
 | **WL-MIS-01** Reporte sin internet | Un reporte hecho desde un celular en `RED-EMERGENCIA-GT01` aparece en el panel del centro con el PC sin internet | D | IT-06, IT-14 | — / — | ✅ 05-dic |
-| **WL-MIS-02** Cada reporte, una vez | 100 % de los reportes aceptados por el punto quedan confirmados y el centro guarda uno por reporte | P | IT-12, RB-01, RB-05, RB-06 | — / — | 🔄 Faltan RB |
-| **WL-MIS-03** Atención por prioridad | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | D | IT-07 | — / — | ⏳ |
+| **WL-MIS-02** Cada reporte, una vez | 100 % de los reportes aceptados por el punto quedan confirmados y el centro guarda uno por reporte | P | IT-12, RB-01, RB-05, RB-06 | — / — | 🔄 Falta RB-06 |
+| **WL-MIS-03** Atención por prioridad | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | D | IT-07 | — / — | ✅ 08-dic |
 | **WL-MIS-04** Uso por no expertos | Se cumplen SIS-09, SIS-10 y SIS-11 | D | ME-05, BU-01, FR-01 | — / — | ⏳ |
 
 ### 2.2 Sistema
@@ -57,18 +57,18 @@ En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37)
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
 | **WL-SIS-01** Red y autenticación | `Wi-SUN Border Router is ready`; cada radio pasa por EAPOL antes de recibir dirección | I | UT-RF-01, UT-RF-02, UT-SBC-04, IT-01 | — / — | ✅ 04-dic |
-| **WL-SIS-02** Unión ≤ 5 min | Unión en ≤ 5 min en 3 repeticiones | P | IT-01, ME-03 | — / — | 🔄 1 de 3 |
-| **WL-SIS-03** Directo o multisalto | Directo: < 5 % de pérdida en 100 pings. Multisalto: la ruta pasa por el repetidor | P | IT-02 a IT-05, ME-01 | — / — | ⚠️ Solo directo |
-| **WL-SIS-04** Recuperación sola | Los nodos vuelven solos en ≤ TBD-1 min tras apagar un repetidor o desconectar el kit | P | IT-05, IT-11, ME-03 | — / — | ⚠️ Defecto 33 |
+| **WL-SIS-02** Unión ≤ 5 min | Unión en ≤ 5 min en 3 repeticiones | P | IT-01, ME-03 | — / — | ✅ 08-dic (95, 32 y 76 s) |
+| **WL-SIS-03** Directo o multisalto | Directo: < 5 % de pérdida en 100 pings. Multisalto: la ruta pasa por el repetidor | P | IT-02 a IT-05, ME-01 | — / — | ✅ 08-dic |
+| **WL-SIS-04** Recuperación sola | Los nodos vuelven solos en ≤ TBD-1 min tras apagar un repetidor o desconectar el kit | P | IT-05, IT-11, ME-03 | — / — | ✅ 08-dic |
 | **WL-SIS-05** Arranque del centro | Tras reiniciar el PC con el kit conectado, el panel responde sin intervención | D | IT-10 | — / — | ⏳ |
 | **WL-SIS-06** Arranque del punto | Tras reiniciar la Pi sin cable: firewall → AP → DHCP, y el portal abre en un celular | D | IT-13 | — / — | ✅ 05-dic |
-| **WL-SIS-07** Confirmación ≤ TBD-2 | De «Enviar» a confirmado en ≤ TBD-2 s, en 10 de 10 reportes | P | IT-06, ME-02 | — / — | 🔄 1 medición |
-| **WL-SIS-08** Ráfaga de 20 | 20 de 20 reportes en el centro, sin avisos falsos de turnos faltantes | P | RB-05, ME-04 | — / — | 🔄 5 de 20 |
+| **WL-SIS-07** Confirmación ≤ TBD-2 | De «Enviar» a confirmado en ≤ TBD-2 s, en 10 de 10 reportes | P | IT-06, ME-02 | — / — | ✅ 08-dic (22 de 22 en 6–11 s; TBD-2 por fijar) |
+| **WL-SIS-08** Ráfaga de 20 | 20 de 20 reportes en el centro, sin avisos falsos de turnos faltantes | P | RB-05, ME-04 | — / — | ✅ 08-dic |
 | **WL-SIS-09** Uso sin ayuda | Una persona ajena envía un reporte sola en ≤ TBD-3 min | P | ME-05 | — / — | ⏳ |
 | **WL-SIS-10** Bring-up | Un equipo nuevo queda funcionando solo con el manual | D | BU-01 | — / — | ⏳ |
 | **WL-SIS-11** Factory reset | Vuelve al estado de bring-up y no se activa por accidente | D | FR-01 a FR-03 | — / — | ⏳ |
 | **WL-SIS-12** Sensado o actuación | TBD-4 | P | SE-01 | — / — | ⏳ |
-| **WL-SIS-13** Instrumentación | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | P | IS-01 a IS-04, RB-06 | — / — | ⏳ |
+| **WL-SIS-13** Instrumentación | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | P | IS-01 a IS-04, RB-06 | — / — | 🔄 IS-01 e IS-02 |
 | **WL-SIS-14** Carcasa | RSSI con la caja cerrada ≤ TBD-5 dB peor que abierta; Pi ≤ 80 °C en 30 min | P | CA-01, CA-02 | — / — | ⏳ |
 
 ### 2.3 Centro de mando
@@ -83,10 +83,10 @@ En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37)
 | **WL-CEN-06** Turnos faltantes | Turnos 6, 8 y 11 → aviso «faltan 7, 9, 10» | A | UT-SW-07, UT-SW-03 | — / — | ✅ 05-dic |
 | **WL-CEN-07** Mensajes inválidos | Binario, `LANUBIA\|abc`, vacío o > 256 bytes → `ERR` o mensaje libre, y el receptor sigue | A, P | UT-SW-07, RB-03, RB-04 | — / — | ✅ 05-dic |
 | **WL-CEN-08** Panel: visto e historial | El reporte pasa a «Ya vistas» y queda una fila en `historial` | A, D | UT-SW-07, IT-07 | — / — | ⚠️ Defecto 32 |
-| **WL-CEN-09** Radios en línea | Solo aparecen los radios que responden al ping | D | IT-08 | — / — | ⏳ |
+| **WL-CEN-09** Radios en línea | Solo aparecen los radios que responden al ping | D | IT-08 | — / — | ⚠️ Defecto 42 |
 | **WL-CEN-10** Panel sin internet | El panel abre desde un celular de la red local del centro sin internet | D | IT-09 | — / — | ⏳ |
-| **WL-CEN-11** Texto sin ejecutar | Con `<script>alert(1)</script>` en el detalle se ve el texto literal y no se abre ninguna ventana | D | UT-SW-05 | — / — | ⏳ |
-| **WL-CEN-12** Un solo receptor | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | D | UT-SW-06 | — / — | ⏳ |
+| **WL-CEN-11** Texto sin ejecutar | Con `<script>alert(1)</script>` en el detalle se ve el texto literal y no se abre ninguna ventana | D | UT-SW-05 | — / — | ✅ 07-dic |
+| **WL-CEN-12** Un solo receptor | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | D | UT-SW-06 | — / — | ✅ 07-dic |
 | **WL-CEN-13** Sin dependencias | `Centro_PC` solo importa módulos de la biblioteca estándar de Python y sus propios archivos | I | — | — / — | ✅ 06-dic |
 
 ### 2.4 Punto de acceso
@@ -97,7 +97,7 @@ En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37)
 | **WL-PUN-02** Formato del contrato | 8 campos, ASCII, sin espacios ni `;`, ≤ 180 bytes, y el centro lo acepta | A | UT-PA-02, UT-PA-04, RB-03 | — / — | ✅ 05-dic |
 | **WL-PUN-03** Código Tn | Las 26 situaciones del portal dan su Tn; Policía llega al panel como «Seguridad / Policía» | A, D | UT-PA-01, UT-PA-04, IT-14 | — / — | ✅ 05-dic |
 | **WL-PUN-04** Situación en el detalle | Con textos largos el mensaje mide ≤ 180 bytes y conserva el nombre de la situación | A | UT-PA-02 | — / — | ✅ 05-dic |
-| **WL-PUN-05** Reenvío sin abandono | Esperas de 1, 1, 2, 4, 8, 10… min; el reporte sigue en cola tras el tope; el texto se reenvía idéntico | A, P | UT-PA-02, IT-12 | — / — | ✅ 05-dic |
+| **WL-PUN-05** Reenvío sin abandono | Esperas de 1 min y luego cada 2 min (antes 1, 2, 4, 8, 10 min; cambiado el 8-dic); el reporte sigue en cola tras el tope; el texto se reenvía idéntico; con un OK o con el radio de vuelta en Operational, lo pendiente sale de inmediato | A, P | UT-PA-02, IT-12 | — / — | ✅ 08-dic |
 | **WL-PUN-06** OK / ERR en el punto | `OK` → confirmado con radicado; `ERR` → rechazado sin reintento; el eco y otros puntos no cuentan | A, P | UT-PA-02, UT-PT-02 | — / — | ✅ 05-dic |
 | **WL-PUN-07** Límite de reportes | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar | A, P | UT-PA-03, SG-02 | — / — | ✅ 05-dic |
 | **WL-PUN-08** Validación | Los 6 casos inválidos → 422 | A | UT-PA-03 | — / — | ✅ 05-dic |
@@ -224,8 +224,11 @@ Cada prueba tiene un identificador, un objetivo y un criterio de aprobación. Lo
 | 05-dic | V2, punto en campo | IT-13, SG-01 a 03, IT-14, IT-15 | Todo aprobado; reportes confirmados hasta CR-0022 ([4.3](#43-punto-de-acceso-en-campo-5-de-diciembre)) | [Resumen de campo 05-dic](../Codigo/Punto_Acceso_RPi4/RESUMEN-campo-20261205.md) |
 | 05 y 06-dic | Software | UT-SW-07, UT-PA-01 a 04 | Centro 53 OK + 1 fallo esperado; punto 59 OK ([4.4](#44-pruebas-automáticas)) | [`UT-SW-07_unittest.log`](Resultados_Pruebas/UT-SW-07_unittest.log), [`UT-PA_unittest.log`](Resultados_Pruebas/UT-PA_unittest.log) |
 | 06-dic | Software, punto | SG-04 | 21/24: fallan las 3 comprobaciones de privacidad (defecto 37) | [`SG-04_probar_organismos.log`](Resultados_Pruebas/SG-04_probar_organismos.log) |
-
-> En [`Resultados_Pruebas/`](Resultados_Pruebas/) están los registros de las pruebas automáticas y de SG-04 (6-dic). Faltan los registros de consola de las pruebas con radios y de campo.
+| 07-dic | V2, red | Diagnóstico y cambio a la red `WILINK` | Los radios estaban en otra red cercana (defecto 38). Con el nombre `WILINK`: d0df a 1 salto y d0de a **2 saltos por d0df**; CR-0029 y CR-0030 recibidos antes del cambio; d117 a 1 salto ([4.7](#47-cambio-a-la-red-wilink-7-de-diciembre)) | Registro de `wsbrd` del PC; *sin registro guardado en el repositorio* |
+| 07-dic | V2, centro y red | UT-SW-05, UT-SW-06, IT-02, IT-05 | `<script>alert(1)</script>` en el detalle se muestra como texto (CR-0032); el segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» y el primero sigue respondiendo; 100 pings del centro a d0df, d117 y d0de con 0 % de pérdida; d0df a 2 saltos por d117 | [`Resultados_Pruebas/`](Resultados_Pruebas/): `UT-SW-05_*`, `UT-SW-06_*`, `IT-02_*`, `IT-05_d0df_via_d117.log` |
+| 08-dic | V2, red y punto | IT-05 (multisalto y recuperación), vigilante del punto | d0de a 2 saltos por d0df (CR-0038) y por d117 (CR-0041 a 0043). En el salón, el radio cambió solo de padre en ~4 min (prueba A) y, sin OK del centro, el vigilante lo reunió a los 8 min en 53 s (prueba B). **En campo, con el d0de en su punto y su padre desconectado, el punto se recuperó solo** ([4.8](#48-recuperación-y-vigilante-del-punto-8-de-diciembre)) | Registros del salón en [`Resultados_Pruebas/`](Resultados_Pruebas/) (`IT-05_salon_*`, `vigilante_*`, `Registro_fallas_2026-12-08.md`). Prueba en campo hecha por el equipo desde otro PC: *sin registro guardado* |
+| 08-dic | V2, sistema | IT-01, IT-07, IT-08, IT-11, SIS-07, RB-01, RB-05, IS-01, IS-02 | Unión en 95, 32 y 76 s; 22 de 22 reportes confirmados en 6–11 s; ráfaga de 20 sin avisos falsos; con el centro caído, 3 de 3 reportes llegan al volver; al desconectar el kit todo vuelve solo en ≤ 104 s; panel de radios con falsos negativos (defecto 42) ([4.9](#49-pruebas-de-sistema-8-de-diciembre)) | [`Resultados_Pruebas/`](Resultados_Pruebas/): `IT-01_*`, `IT-07_*`, `IT-08_*`, `IT-11_*`, `SIS-07_*`, `SIS-08_RB-05_IS_*`, `RB-01_*`, `IS-0*` |
+> En [`Resultados_Pruebas/`](Resultados_Pruebas/) están los registros de las pruebas automáticas, de SG-04 y de las pruebas con radios del 7 y 8-dic. Faltan los de campo del 4 y 5-dic.
 
 ### 4.2 Punto → centro (4 de diciembre)
 
@@ -280,7 +283,7 @@ Falta ejecutarlas en la Pi (Python 3.13.5).
 | Medición | V1 (Pi 5 + HAT) | V2 (kit + PC) |
 |---|---|---|
 | Ping, 1 salto | 136–240 ms | d0df: 150–365 ms; punto d0de (−91/−96 dBm): ~2,3 s (0,1–5,7 s) |
-| Ping, 2 saltos | ~477 ms | Por medir (el punto no tomó la ruta por d0df) |
+| Ping, 2 saltos | ~477 ms | d0de por d0df (07-dic): 0,2 a 3,2 s en 4 lecturas sueltas. 08-dic: 10 de 10, 0 % de pérdida, 0,5–5,2 s (promedio 2,3 s) |
 | RSSI en el centro, con antena | −42 a −57 dBm | d0df: −17 dBm (al lado) y −67/−73 dBm (lejos); d0de: −91 a −96 dBm |
 | Tiempo de unión | 2 a 5 min | 82–108 s; 60–140 s tras reiniciar el router de borde |
 | Tiempo hasta la confirmación | — | ~72 s (NUBIA-000007) |
@@ -292,6 +295,57 @@ Falta ejecutarlas en la Pi (Python 3.13.5).
 
 Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del equipo. Con el mismo `wsbrd` y el mismo `centro.py`: los nodos se unieron, el primer reporte real llegó el 20-nov a las 23:35 (sus 13 repeticiones se reconocieron como duplicados), y el 21-nov un repetidor llegó al centro a 2 saltos y se recuperó a 1 salto al quitar el radio intermedio. Estas pruebas se repiten en V2.
 
+### 4.7 Cambio a la red WILINK (7 de diciembre)
+
+**Síntoma.** La Pi mostraba los reportes como enviados, pero al centro no llegaba ninguno. En `reportes.db` el último era del 5-dic. El centro (`cpcd`, `wsbrd`, `centro.py`) funcionaba. El registro de `wsbrd` mostraba que d0de dejó de responder hacia las 11:27 y que, después de cada reinicio del router de borde, casi ningún radio terminaba de unirse.
+
+**Causa.** Por la consola de d0df se vio que estaba unido (`Operational`) a **otra red**: su router de borde era `fd12:3456::da7a:3bff:fe3d:ca94`, no el centro, y su padre un radio ajeno (`…d05e`). Esa red usa la misma configuración de ejemplo que WiLink: nombre `Wi-SUN Network` y los certificados de ejemplo de Silicon Labs. Para los radios las dos redes eran iguales.
+
+**Qué se hizo.**
+
+| Equipo | Cambio | Resultado |
+|---|---|---|
+| Centro (PC + kit) | `network_name = WILINK` en `wsbrd.conf`. wsbrd no arrancaba (`Network Name out-of-date in storage`), así que se apartó `/var/lib/wsbrd` y se creó vacía | Listo a las 12:10:58 con el nombre `WILINK` y una PAN nueva (`cc87`). La dirección del centro no cambia |
+| d0df (repetidor 1) | Nombre `WILINK` guardado por consola (adaptador USB-UART en el PC) y nueva unión | Junto al kit (−2 dBm) se autenticó pero no terminó de unirse. Al alejarlo se unió a las 12:42 (DHCP y DAO), a 1 salto, −24 dBm |
+| d0de (punto de acceso) | Con `gt-mesh` detenido, nombre `WILINK` guardado por la consola de la Pi y nueva unión; luego `gt-mesh` arrancó de nuevo. La configuración de la Pi no cambió | Unido a las 13:25, **a 2 saltos por d0df** (−44 dBm) |
+| d117 (repetidor 2) | Nombre `WILINK` guardado por consola y nueva unión | Autenticado (13:30) y con dirección por DHCP (13:31). El router de borde se reinició a las 13:31:48; después d117 respondió al ping a 1 salto (−11 dBm, muy cerca del kit) |
+
+Al cierre, `wisun_nodos.py` mostró los tres radios conectados: d0df y d117 a 1 salto y d0de a 2 saltos por d0df.
+
+**Pendiente:** un reporte de prueba desde el punto a través de 2 saltos y guardar los registros de este día en `Resultados_Pruebas/`.
+
+### 4.8 Recuperación y vigilante del punto (8 de diciembre)
+
+**Problema.** Con d0df (padre del punto) apagado, el radio del punto, d0de, seguía en `Operational` pegado al padre caído y no se pasaba a otro repetidor. En campo pasó 36 min sin entregar (defecto 40). A veces también se quedaba en los pasos 3 o 4 de la unión hasta reiniciar la Pi (defecto 41). Bajar en el firmware el tiempo de registro con el padre (`REGISTRATION_LIFETIME_S` de 2220 a 300 s) no sirvió: el radio acepta la opción, pero el centro sigue recibiendo 2220 s.
+
+**Solución: vigilante en `gt-mesh` (`mesh.py`).** Si el radio pasa 8 min fuera de `Operational` (20 min si está buscando red o autenticándose) o 8 min enviando sin ningún OK del centro, la Pi le ordena `wisun disconnect` y `wisun join_fan11`. Las claves quedan en el radio, así que no repite la autenticación. Entre dos reuniones pasan al menos 10 min, y luego 20 y 40 si siguen sin llegar OK. `/api/health` muestra `rejoins`, `last_rejoin_at`, `last_rejoin_reason` y `last_ok_at`. Además, los reintentos pasaron a 1 min y luego cada 2 min, y lo pendiente sale de inmediato cuando llega un OK o cuando el radio vuelve a `Operational`.
+
+| Prueba | Montaje | Resultado |
+|---|---|---|
+| Reunión manual | d117 por consola: `wisun disconnect` + `wisun join_fan11` | De vuelta en `Operational` en 1 min 27 s, con la misma dirección |
+| A (salón) | Todos en el mismo salón; se desconecta d0df, padre del punto | El radio cambió solo al centro en ~4 min; reporte CR-0042 a los ~8 min del corte (4 de ellos esperando el reintento, lo que llevó al cambio de reintentos) |
+| B (salón) | Centro detenido: nadie responde OK | El vigilante actuó a los 8 min 4 s; d0de de nuevo unido 53 s después, por d117; reporte CR-0043 confirmado al volver el centro, sin duplicados |
+| Campo | d0de en su punto; se desconecta su padre | El punto se recuperó solo y el reporte llegó (prueba hecha por el equipo desde otro PC; sin registro guardado) |
+| Software | 81 pruebas unitarias, escenarios con reloj simulado y prueba de extremo a extremo con `mesh.py` real contra el simulador | Todas en OK. Con la versión final: radio pegado → reporte en ~9,5 min; ruta que vuelve sola → ≤ 2 min más |
+
+**Pendiente:** repetir la prueba B con la versión final de los reintentos. RB-01 (abajo) ya comprobó que con la versión final lo pendiente sale apenas vuelve el centro.
+
+### 4.9 Pruebas de sistema (8 de diciembre)
+
+| Prueba | Montaje | Resultado |
+|---|---|---|
+| IT-01 | Se desconecta y reconecta d0df, 3 veces | Unido en 95, 32 y 76 s, sin repetir EAPOL (claves guardadas) |
+| IT-07 | Panel del centro: pasar reportes a «visto» | Historial `nuevo → visto` de CR-0038 a CR-0043 |
+| IT-08 | d0df apagado y luego encendido | Apagado: sale de la lista con nota; encendido: vuelve. Justo tras el apagado, los tres radios aparecieron 3 min como «NO responde» (defecto 42) |
+| IT-11 | Desconectar y reconectar el USB del kit | `cpcd` y `wsbrd` arrancan solos 2 s después; d117, d0df y d0de vuelven sin tocarlos en 68, 84 y 104 s, sin reiniciarse |
+| SIS-07 | Reportes desde la Pi, midiendo hasta el confirmado | 22 de 22 confirmados en 6–11 s (promedio 8 s) |
+| RB-05 | Ráfaga de 20 reportes | 20 de 20 (CR-0066 a CR-0085), sin avisos falsos de turnos faltantes |
+| RB-01 | Centro detenido; 3 reportes; centro de vuelta | 3 de 3 llegan en 31 s; llegan en orden 1, 3, 2 con un aviso «faltan» temporal y correcto |
+| IS-01 | `top` y memoria en reposo y con carga | `cpcd` ~0,03 % y 2,9 MB; `wsbrd` ~0,05 % y 6 MB; `centro.py` ~0,35 % (máx. 5 %) y ~31 MB; estables |
+| IS-02 | Puertos y bytes de `tun0` antes y después | Solo 1234/UDP y 8080/TCP; los bytes de `tun0` cuadran con los reportes |
+
+**Pendiente:** RB-06 (1 h, un reporte por minuto), IS-03 e IS-04 (`gt-mesh` en la Pi), IT-09 e IT-10.
+
 ---
 
 ## 5. Defectos
@@ -301,7 +355,7 @@ Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del e
 | # | Problema | Causa | Propuesta |
 |---|---|---|---|
 | 26 | Enlace punto → centro en −93 dBm, con pérdidas y latencias de hasta 5,7 s | Distancia u obstáculos | Mitigado con reintentos. Mejorar la antena o la ubicación, o que el punto use d0df |
-| 27 | El punto no usa el repetidor d0df | RPL prefiere el enlace directo | Acercar d0df, probar `wisun mac_deny` sin `save`, o subir la sensibilidad mínima del radio |
+| 27 | El punto no usa el repetidor d0df | RPL prefiere el enlace directo | Acercar d0df, probar `wisun mac_deny` sin `save`, o subir la sensibilidad mínima del radio. El 7-dic, con d0df en otro lugar, d0de tomó la ruta por d0df (2 saltos): falta confirmar que se repita |
 | 28 | El reloj de la Pi se atrasa | Sin RTC, y en modo AP sin NTP ni ruta IP a la malla | Módulo RTC DS3231 |
 | 30 | Contraseñas del panel de la Pi (cerrado en parte) | Prototipo | Ya cambiadas en la Pi (tarea 4). `main.py` conserva las de prueba para instalaciones nuevas. El Wi-Fi es abierto por diseño |
 | 31 | Con la cola vacía, `gt-mesh` reabre su socket cada ~2 min | `GT_MESH_REOPEN_AFTER=25` | Inofensivo; solo llena el registro |
@@ -311,6 +365,8 @@ Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del e
 | 35 | El portal dice «Reporte enviado a Policía Nacional», pero todo va a un único centro | No hay ruteo por organismo | Cambiar el texto o implementar el ruteo |
 | 36 | La prioridad que elige el ciudadano no viaja al centro | El contrato no tiene ese campo | Decidir si se agrega al Documento 3 |
 | 37 | Cualquier celular en la Wi-Fi abierta puede leer, sin iniciar sesión, el sector y la descripción de los reportes (`/api/reports/public` y `/api/reports/{id}`, con ID consecutivos), y `/api/stats` muestra a cada organismo los totales de todos | Rutas públicas del backend de la Pi | Plan en [`tarea-pi-privacidad-panel-2026-12-05.md`](../Codigo/Punto_Acceso_RPi4/docs/tarea-pi-privacidad-panel-2026-12-05.md) (hallazgos 8 a 10 del estado de la Pi). Sin confirmar si ya se aplicó en la Pi |
+| 42 | Justo después de apagar un repetidor, el panel mostró los tres radios como «NO responde» durante ~3 min, aunque seguían en la red | `red.py` hace ping con espera de 3 s y guarda el resultado 60 s; con la malla lenta tras el corte, el ping no alcanza | Subir la espera (`-W`) y marcar «NO responde» solo tras 2 fallos seguidos |
+| 39 | Un radio recién grabado (o tras `wisun reset`) vuelve al nombre de ejemplo, y los certificados siguen siendo los de ejemplo: otra red con el nombre `WILINK` podría aceptar nuestros radios | `nodo_socket.s37` y `wsbrd.conf` usan los valores de ejemplo de Silicon Labs | Poner `WILINK` por consola después de cada grabación. A futuro, compilar el firmware con `WILINK` y usar certificados propios |
 
 ### 5.2 Corregidos
 
@@ -342,3 +398,6 @@ Arquitectura del 20 al 25 de noviembre, que se dejó porque la Pi 5 no era del e
 | 24 | V2, punto | El tipo B se convertía en T5 | En el centro `B` es «a salvo» | B o desconocido → T6 |
 | 25 | V2, punto | Respuestas sin detectar | Se descartaba lo que llegaba entre comandos | Se lee todo; `OK`/`ERR` solo cuentan al inicio de una línea |
 | 29 | V2, punto | El panel de la Pi no mostraba los clientes del AP | Consultaba `SoftAp0`, no `wlan0` | `GT_AP_IFACE=wlan0` (tarea 6) |
+| 40 | V2, punto | Con el padre caído, el radio del punto seguía en `Operational` y no cambiaba de padre (36 min en campo) | El stack del radio no detecta la caída a tiempo | Vigilante en `gt-mesh`: 8 min sin OK → `wisun disconnect` + `wisun join_fan11` ([4.8](#48-recuperación-y-vigilante-del-punto-8-de-diciembre)) |
+| 41 | V2, punto | El radio del punto se quedaba en los pasos 3 o 4 de la unión hasta reiniciar la Pi | Stack del radio | El mismo vigilante: 8 min fuera de `Operational` → reunión |
+| 38 | V2, red | Los reportes no llegaban al centro y los radios no se unían o se caían | Otra red Wi-SUN cercana con el mismo nombre de ejemplo (`Wi-SUN Network`) y los mismos certificados; los radios se unían a ella | Nombre propio `WILINK` en el centro y en los radios ([4.7](#47-cambio-a-la-red-wilink-7-de-diciembre)) |

@@ -1,0 +1,7 @@
+inicio vigilancia 16:39:56
+dic 08 16:42:55 PCdeJUAN wsbrd[8567]: 1796766175.393257: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0de
+dic 08 16:42:55 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'ARO' id:0 lifetime:2220
+dic 08 16:42:56 PCdeJUAN wsbrd[8567]: 1796766176.983026: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 16:42:56 PCdeJUAN wsbrd[8567]: 1796766176.983030: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=1
+dic 08 16:42:56 PCdeJUAN wsbrd[8567]: 1796766176.983192: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=2
+fin 16:47:01

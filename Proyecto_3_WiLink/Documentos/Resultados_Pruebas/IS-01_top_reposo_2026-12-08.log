@@ -1,0 +1,659 @@
+top - 17:50:11 up  2:55,  1 user,  load average: 4,74, 5,01, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 46,0 us,  5,2 sy,  0,0 ni, 48,9 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1170,1 libre,   8515,0 usado,   7872,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7165,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.46 wsbrd
+  18280 ing_jua+  20   0  706204  30948  12220 S   0,0   0,2   0:01.34 python3
+
+top - 17:50:12 up  2:55,  1 user,  load average: 4,74, 5,01, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 29,1 us,  4,7 sy,  0,0 ni, 66,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1170,1 libre,   8515,0 usado,   7872,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7165,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.46 wsbrd
+  18280 ing_jua+  20   0  706204  30948  12220 S   0,0   0,2   0:01.34 python3
+
+top - 17:50:13 up  2:55,  1 user,  load average: 4,52, 4,96, 4,38
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 15,8 us,  3,8 sy,  0,0 ni, 80,4 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1170,1 libre,   8515,0 usado,   7872,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7165,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.46 wsbrd
+  18280 ing_jua+  20   0  706204  30948  12220 S   0,0   0,2   0:01.34 python3
+
+top - 17:50:14 up  2:55,  1 user,  load average: 4,52, 4,96, 4,38
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,9 us,  4,4 sy,  0,0 ni, 76,7 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1193,0 libre,   8492,0 usado,   7859,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7188,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.46 wsbrd
+  18280 ing_jua+  20   0  706204  30948  12220 S   0,0   0,2   0:01.34 python3
+
+top - 17:50:15 up  2:55,  1 user,  load average: 4,52, 4,96, 4,38
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 21,9 us,  5,4 sy,  0,0 ni, 72,6 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1193,0 libre,   8492,0 usado,   7859,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7188,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8567 wisun     20   0    9032   6036   5476 S   1,0   0,0   0:00.47 wsbrd
+  18280 ing_jua+  20   0  706204  30952  12220 S   1,0   0,2   0:01.35 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+
+top - 17:50:16 up  2:55,  1 user,  load average: 4,52, 4,96, 4,38
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 36,9 us,  6,7 sy,  0,0 ni, 56,3 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1193,0 libre,   8492,0 usado,   7859,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7188,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.47 wsbrd
+  18280 ing_jua+  20   0  706204  30952  12220 S   0,0   0,2   0:01.35 python3
+
+top - 17:50:17 up  2:55,  1 user,  load average: 4,52, 4,96, 4,38
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 22,0 us,  5,9 sy,  0,0 ni, 72,0 id,  0,1 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1094,4 libre,   8590,1 usado,   7898,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7090,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  706204  30952  12220 S   1,0   0,2   0:01.36 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.47 wsbrd
+
+top - 17:50:18 up  2:55,  1 user,  load average: 4,72, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 23,0 us,  5,1 sy,  0,0 ni, 71,7 id,  0,1 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1094,4 libre,   8590,1 usado,   7898,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7090,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.47 wsbrd
+  18280 ing_jua+  20   0  706204  30952  12220 S   0,0   0,2   0:01.36 python3
+
+top - 17:50:19 up  2:55,  1 user,  load average: 4,72, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 23,1 us,  5,5 sy,  0,0 ni, 71,4 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1094,4 libre,   8590,1 usado,   7898,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7090,3 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.47 wsbrd
+  18280 ing_jua+  20   0  706204  30952  12220 S   0,0   0,2   0:01.36 python3
+
+top - 17:50:20 up  2:55,  1 user,  load average: 4,72, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 28,5 us,  7,0 sy,  0,0 ni, 64,5 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1059,7 libre,   8624,7 usado,   7903,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7055,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853716  31028  12220 S   3,0   0,2   0:01.39 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.86 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.47 wsbrd
+
+top - 17:50:21 up  2:55,  1 user,  load average: 4,72, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 21,1 us,  4,6 sy,  0,0 ni, 74,2 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1059,7 libre,   8624,7 usado,   7903,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7055,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8567 wisun     20   0    9032   6036   5476 S   2,0   0,0   0:00.49 wsbrd
+   8559 root      20   0  175872   2936   2576 S   1,0   0,0   0:00.87 cpcd
+  18280 ing_jua+  20   0  853716  31040  12220 S   1,0   0,2   0:01.40 python3
+
+top - 17:50:22 up  2:55,  1 user,  load average: 4,72, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 22,5 us,  4,8 sy,  0,0 ni, 72,7 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1059,7 libre,   8624,7 usado,   7903,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7055,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   1,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853716  31040  12220 S   0,0   0,2   0:01.40 python3
+
+top - 17:50:23 up  2:55,  1 user,  load average: 4,58, 4,96, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 22,8 us,  5,2 sy,  0,0 ni, 72,0 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1030,6 libre,   8653,8 usado,   7885,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7026,6 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31036  12220 S   0,0   0,2   0:01.40 python3
+
+top - 17:50:24 up  2:55,  1 user,  load average: 4,58, 4,96, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,0 us,  5,2 sy,  0,0 ni, 69,8 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1030,6 libre,   8653,8 usado,   7885,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7026,6 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.40 python3
+
+top - 17:50:25 up  2:55,  1 user,  load average: 4,58, 4,96, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,8 us,  4,0 sy,  0,0 ni, 78,3 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1030,6 libre,   8653,8 usado,   7885,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7026,6 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.41 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:26 up  2:55,  1 user,  load average: 4,58, 4,96, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 28,7 us,  5,5 sy,  0,0 ni, 65,7 id,  0,1 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,    965,0 libre,   8719,3 usado,   7892,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6961,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.41 python3
+
+top - 17:50:27 up  2:55,  1 user,  load average: 4,58, 4,96, 4,39
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 46,2 us,  6,3 sy,  0,0 ni, 47,3 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,    965,0 libre,   8719,3 usado,   7892,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6961,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.41 python3
+
+top - 17:50:28 up  2:55,  1 user,  load average: 4,78, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 38,9 us,  6,9 sy,  0,0 ni, 54,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,    965,0 libre,   8719,3 usado,   7892,2 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6961,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.41 python3
+
+top - 17:50:29 up  2:55,  1 user,  load average: 4,78, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 28,8 us,  5,8 sy,  0,0 ni, 65,3 id,  0,1 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1183,9 libre,   8500,3 usado,   7918,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7180,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.41 python3
+
+top - 17:50:30 up  2:55,  1 user,  load average: 4,78, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 27,6 us,  6,4 sy,  0,0 ni, 65,9 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1183,9 libre,   8500,3 usado,   7918,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7180,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.42 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:31 up  2:55,  1 user,  load average: 4,78, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 32,5 us,  6,7 sy,  0,0 ni, 60,7 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1183,9 libre,   8500,3 usado,   7918,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7180,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.42 python3
+
+top - 17:50:32 up  2:55,  1 user,  load average: 4,78, 5,00, 4,40
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 32,5 us,  6,3 sy,  0,0 ni, 61,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1203,2 libre,   8480,9 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7199,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.42 python3
+
+top - 17:50:33 up  2:55,  1 user,  load average: 4,87, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 35,6 us,  7,2 sy,  0,0 ni, 57,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1203,2 libre,   8480,9 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7199,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.42 python3
+
+top - 17:50:34 up  2:55,  1 user,  load average: 4,87, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,2 us,  5,6 sy,  0,0 ni, 69,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1203,2 libre,   8480,9 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7199,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.43 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:35 up  2:55,  1 user,  load average: 4,87, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,5 us,  5,8 sy,  0,0 ni, 68,6 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1166,6 libre,   8517,5 usado,   7924,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7162,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.44 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:36 up  2:55,  1 user,  load average: 4,87, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 24,5 us,  6,2 sy,  0,0 ni, 69,3 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1166,6 libre,   8517,5 usado,   7924,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7162,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.44 python3
+
+top - 17:50:37 up  2:55,  1 user,  load average: 4,87, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,7 us,  6,1 sy,  0,0 ni, 68,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1166,6 libre,   8517,5 usado,   7924,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7162,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.44 python3
+
+top - 17:50:38 up  2:55,  1 user,  load average: 4,88, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 32,1 us,  4,8 sy,  0,0 ni, 63,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1129,7 libre,   8554,4 usado,   7899,1 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7126,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.44 python3
+
+top - 17:50:39 up  2:55,  1 user,  load average: 4,88, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 20,6 us,  4,9 sy,  0,0 ni, 74,4 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1129,7 libre,   8554,4 usado,   7899,1 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7126,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.44 python3
+
+top - 17:50:40 up  2:55,  1 user,  load average: 4,88, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 23,7 us,  5,7 sy,  0,0 ni, 70,6 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1129,7 libre,   8554,4 usado,   7899,1 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7126,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.45 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:41 up  2:55,  1 user,  load average: 4,88, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 21,0 us,  5,8 sy,  0,0 ni, 73,1 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1137,3 libre,   8546,7 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7133,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.45 python3
+
+top - 17:50:42 up  2:55,  1 user,  load average: 4,88, 5,01, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 20,7 us,  4,7 sy,  0,0 ni, 74,5 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1137,3 libre,   8546,7 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7133,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.45 python3
+
+top - 17:50:43 up  2:55,  1 user,  load average: 4,73, 4,98, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 19,8 us,  4,4 sy,  0,0 ni, 75,8 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1137,3 libre,   8546,7 usado,   7883,5 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7133,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.45 python3
+
+top - 17:50:44 up  2:55,  1 user,  load average: 4,73, 4,98, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 21,9 us,  5,2 sy,  0,0 ni, 73,0 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1098,1 libre,   8585,9 usado,   7871,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7094,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.46 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:45 up  2:55,  1 user,  load average: 4,73, 4,98, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,6 us,  5,7 sy,  0,0 ni, 68,7 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1098,1 libre,   8585,9 usado,   7871,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7094,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.46 python3
+
+top - 17:50:46 up  2:55,  1 user,  load average: 4,73, 4,98, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 24,7 us,  5,3 sy,  0,0 ni, 69,8 id,  0,1 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1098,1 libre,   8585,9 usado,   7871,3 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7094,5 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.47 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:47 up  2:55,  1 user,  load average: 4,73, 4,98, 4,41
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 25,9 us,  6,2 sy,  0,0 ni, 67,9 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1043,4 libre,   8640,6 usado,   7890,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7039,8 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.47 python3
+
+top - 17:50:48 up  2:55,  1 user,  load average: 5,07, 5,05, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 27,3 us,  6,3 sy,  0,0 ni, 66,3 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1043,4 libre,   8640,6 usado,   7890,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7039,8 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.47 python3
+
+top - 17:50:49 up  2:55,  1 user,  load average: 5,07, 5,05, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 19,4 us,  4,3 sy,  0,0 ni, 76,3 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1043,4 libre,   8640,6 usado,   7890,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7039,8 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.47 python3
+
+top - 17:50:50 up  2:55,  1 user,  load average: 5,07, 5,05, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 20,6 us,  4,8 sy,  0,0 ni, 74,5 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1003,4 libre,   8680,5 usado,   7892,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6999,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.48 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:51 up  2:55,  1 user,  load average: 5,07, 5,05, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 22,3 us,  5,2 sy,  0,0 ni, 72,5 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1003,4 libre,   8680,5 usado,   7892,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6999,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.48 python3
+
+top - 17:50:52 up  2:55,  1 user,  load average: 5,07, 5,05, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 21,7 us,  5,0 sy,  0,0 ni, 73,2 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1003,4 libre,   8680,5 usado,   7892,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   6999,9 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.48 python3
+
+top - 17:50:53 up  2:55,  1 user,  load average: 4,99, 5,03, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,7 us,  3,5 sy,  0,0 ni, 78,7 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1244,3 libre,   8439,7 usado,   7866,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7240,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.48 python3
+
+top - 17:50:54 up  2:55,  1 user,  load average: 4,99, 5,03, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,8 us,  3,9 sy,  0,0 ni, 78,3 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1244,3 libre,   8439,7 usado,   7866,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7240,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.48 python3
+
+top - 17:50:55 up  2:55,  1 user,  load average: 4,99, 5,03, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,8 us,  4,8 sy,  0,0 ni, 76,4 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1244,3 libre,   8439,7 usado,   7866,7 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7240,7 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   2,0   0,2   0:01.50 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:50:56 up  2:55,  1 user,  load average: 4,99, 5,03, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 19,8 us,  4,4 sy,  0,0 ni, 75,7 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1251,7 libre,   8432,3 usado,   7879,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7248,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.50 python3
+
+top - 17:50:57 up  2:55,  1 user,  load average: 4,99, 5,03, 4,43
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,8 us,  3,9 sy,  0,0 ni, 78,4 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1251,7 libre,   8432,3 usado,   7879,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7248,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.50 python3
+
+top - 17:50:58 up  2:55,  1 user,  load average: 4,83, 4,99, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,7 us,  4,6 sy,  0,0 ni, 76,6 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1251,7 libre,   8432,3 usado,   7879,9 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7248,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.50 python3
+
+top - 17:50:59 up  2:55,  1 user,  load average: 4,83, 4,99, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,1 us,  4,2 sy,  0,0 ni, 77,6 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1232,6 libre,   8451,3 usado,   7857,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7229,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.50 python3
+
+top - 17:51:00 up  2:55,  1 user,  load average: 4,83, 4,99, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,2 us,  4,2 sy,  0,0 ni, 77,6 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1232,6 libre,   8451,3 usado,   7857,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7229,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.51 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:51:01 up  2:56,  1 user,  load average: 4,83, 4,99, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 30,4 us,  5,9 sy,  0,0 ni, 63,7 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1232,6 libre,   8451,3 usado,   7857,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7229,1 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.51 python3
+
+top - 17:51:02 up  2:56,  1 user,  load average: 4,83, 4,99, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,9 us,  4,2 sy,  0,0 ni, 76,9 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1143,8 libre,   8540,0 usado,   7881,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7140,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.51 python3
+
+top - 17:51:03 up  2:56,  1 user,  load average: 4,76, 4,98, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 16,2 us,  3,4 sy,  0,0 ni, 80,4 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1143,8 libre,   8540,0 usado,   7881,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7140,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.51 python3
+
+top - 17:51:04 up  2:56,  1 user,  load average: 4,76, 4,98, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,7 us,  4,2 sy,  0,0 ni, 77,1 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1143,8 libre,   8540,0 usado,   7881,8 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7140,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.51 python3
+
+top - 17:51:05 up  2:56,  1 user,  load average: 4,76, 4,98, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 18,5 us,  4,2 sy,  0,0 ni, 77,3 id,  0,0 wa,  0,0 hi,  0,1 si,  0,0 st 
+MiB Mem :  15680,4 total,   1100,8 libre,   8582,9 usado,   7861,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7097,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.52 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+
+top - 17:51:06 up  2:56,  1 user,  load average: 4,76, 4,98, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 19,0 us,  4,5 sy,  0,0 ni, 76,5 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1100,8 libre,   8582,9 usado,   7861,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7097,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.52 python3
+
+top - 17:51:07 up  2:56,  1 user,  load average: 4,76, 4,98, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 16,9 us,  3,5 sy,  0,0 ni, 79,7 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1100,8 libre,   8582,9 usado,   7861,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7097,4 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.52 python3
+
+top - 17:51:08 up  2:56,  1 user,  load average: 4,70, 4,96, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 19,8 us,  4,6 sy,  0,0 ni, 75,5 id,  0,1 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1038,3 libre,   8645,4 usado,   7879,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7035,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.52 python3
+
+top - 17:51:09 up  2:56,  1 user,  load average: 4,70, 4,96, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,7 us,  4,3 sy,  0,0 ni, 78,0 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1038,3 libre,   8645,4 usado,   7879,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7035,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd
+  18280 ing_jua+  20   0  853668  31040  12220 S   0,0   0,2   0:01.52 python3
+
+top - 17:51:10 up  2:56,  1 user,  load average: 4,70, 4,96, 4,42
+Tareas:   3 total,   0 ejecutar,    3 hibernar,    0 detener,    0 zombie
+%Cpu(s): 17,9 us,  4,0 sy,  0,0 ni, 78,1 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :  15680,4 total,   1038,3 libre,   8645,4 usado,   7879,0 búf/caché    
+MiB Intercambio:   4096,0 total,   4095,7 libre,      0,3 usado.   7035,0 dispon
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  18280 ing_jua+  20   0  853668  31040  12220 S   1,0   0,2   0:01.53 python3
+   8559 root      20   0  175872   2936   2576 S   0,0   0,0   0:00.88 cpcd
+   8567 wisun     20   0    9032   6036   5476 S   0,0   0,0   0:00.49 wsbrd

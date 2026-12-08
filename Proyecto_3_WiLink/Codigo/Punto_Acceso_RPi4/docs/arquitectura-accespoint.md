@@ -152,7 +152,9 @@ Si no aparece en el socket cliente, prueba también `socket_read` en los otros s
   cerrar solo los sockets que la propia Pi abrió (guardar sus números) y nunca el servidor UDP del radio.
 
 ### Tarea 5 — Reintentos que nunca abandonan y no saturan la malla
-- Sin confirmación: esperas crecientes **1, 2, 4, 8 y 10 min** (tope 10 min), para siempre. Nunca dejar de transmitir por número de intentos.
+- Sin confirmación: reintento a **1 min y luego cada 2 min**, para siempre. Nunca dejar de transmitir por número de intentos. (Antes, 1, 2, 4, 8 y 10 min. Se acortó el 8-dic-2026 porque, cuando volvía la ruta, el reporte esperaba hasta 6 min más. El tráfico sigue limitado por el reporte único en vuelo).
+- Con un OK del centro, o cuando el radio vuelve a Operational, los reportes que esperaban su reintento salen de inmediato.
+- **Vigilante del enlace** (defectos 40 y 41 del Documento 2, 8-dic-2026): si el radio pasa 8 min fuera de Operational (20 min en los pasos 1–2) o 8 min enviando sin ningún OK del centro, la Pi le ordena `wisun disconnect` + `wisun join_fan11`. Mínimo 10 min entre reuniones, y luego 20 y 40 min si siguen sin llegar OK. `/api/health` muestra `rejoins`, `last_rejoin_at`, `last_rejoin_reason` y `last_ok_at`.
 - `MAX_ATTEMPTS` solo cambia la etiqueta (p. ej. "sin confirmación tras muchos intentos"), **no** impide el envío.
 - Como máximo **1 reporte en vuelo** a la vez (enviar, esperar respuesta hasta ~20 s, luego el siguiente). El enlace es lento (2–4 s por paquete).
 - Orden de envío: más antiguo primero; los nuevos no deben quedar detrás de uno que nunca confirma (alternar).

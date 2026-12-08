@@ -93,7 +93,7 @@ Todo lo demás (autenticación, direcciones IPv6, rutas) lo hace `wsbrd` en el P
 | `config/sl_cli_config.h` | **Cambio propio:** consola de **256 caracteres** por comando (la plantilla trae 128). Así caben reportes más largos |
 | `config/sl_iostream_eusart_vcom_config.h` | UART de la consola: 115200, TX = PA08, RX = PA09, sin control de flujo |
 | `config/sl_wisun_udp_server_config.h`, `sl_wisun_tcp_server_config.h` | Puertos de eco 1234 (UDP) y 4567 (TCP) |
-| `config/wisun/wisun_settings.wisunconf` | Parámetros de la red: nombre (`Wi-SUN Network`), tipo de dispositivo (router), PHY 0x02, y el certificado y la llave del nodo para EAP-TLS. **Deben coincidir con `wsbrd.conf`**, o el nodo nunca entra a la red. La llave y el certificado son los **de ejemplo públicos de Silicon Labs** ("Wi-SUN Demo Device", los mismos de `wisun-br-linux/examples/node_key.pem`): sirven para el laboratorio, no para un despliegue real |
+| `config/wisun/wisun_settings.wisunconf` | Parámetros de la red: nombre de ejemplo (`Wi-SUN Network`; en cada radio se cambia a `WILINK` por consola y queda guardado, ver [`Configuracion/`](Configuracion/README.md#nombre-de-la-red-wilink)), tipo de dispositivo (router), PHY 0x02, y el certificado y la llave del nodo para EAP-TLS. **Deben coincidir con `wsbrd.conf`**, o el nodo nunca entra a la red. La llave y el certificado son los **de ejemplo públicos de Silicon Labs** ("Wi-SUN Demo Device", los mismos de `wisun-br-linux/examples/node_key.pem`): sirven para el laboratorio, no para un despliegue real |
 | `config/*.h` (resto) | Configuración de cada componente con los valores de la plantilla |
 
 ### 3.3 `imagenes/` — firmwares listos para grabar
@@ -117,7 +117,7 @@ Archivos que convierten el PC con Linux en el **Border Router** de la red. No so
 | Archivo | Programa | Papel en la red |
 |---|---|---|
 | `cpcd.conf` | **cpcd** (CPC daemon) | Abre el USB del kit (ruta fija `/dev/serial/by-id/…`) a 921600 con RTS/CTS y **cifra el enlace** PC ↔ radio con la clave de vinculación ECDH. Ofrece la instancia `cpcd_0` |
-| `wsbrd.conf` | **wsbrd** (Wi-SUN Border Router) | Es **el cerebro de la red**: anuncia la PAN (nombre `Wi-SUN Network`, dominio NA, plan 1, PHY 0x02), **autentica** los nodos con EAP-TLS y les entrega las llaves, **reparte las IPv6** (`fd12:3456::/64`) y es la **raíz del árbol de rutas RPL**. Crea la interfaz `tun0`, por la que el PC ve la red como una red IPv6 más |
+| `wsbrd.conf` | **wsbrd** (Wi-SUN Border Router) | Es **el cerebro de la red**: anuncia la PAN (nombre `WILINK`, dominio NA, plan 1, PHY 0x02), **autentica** los nodos con EAP-TLS y les entrega las llaves, **reparte las IPv6** (`fd12:3456::/64`) y es la **raíz del árbol de rutas RPL**. Crea la interfaz `tun0`, por la que el PC ve la red como una red IPv6 más |
 | `cpcd.service` | systemd | Arranca `cpcd` como servicio. Queda atado al USB del kit: si se desconecta, cpcd se detiene limpio |
 | `wisun-borderrouter.service.d/wilink.conf` | systemd | Complemento del servicio oficial de wsbrd: lo hace **depender de cpcd** (primero cpcd, luego wsbrd) y espera 5 s entre reintentos |
 

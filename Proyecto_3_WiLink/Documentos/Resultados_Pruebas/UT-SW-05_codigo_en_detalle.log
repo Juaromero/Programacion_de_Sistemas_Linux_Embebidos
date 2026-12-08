@@ -1,0 +1,5 @@
+lun 07 dic 2026 13:37:28 -05
+envío: PRUEBA_XSS|1|T1|C1|S1|Prueba|x|<script>alert(1)</script>
+respuesta: OK|PRUEBA_XSS|1|CR-0032
+--- /api/estado (lo que recibe el panel):
+{'n': 32, 'punto': 'PRUEBA_XSS', 'numero': 1, 'huella': 'S|S1 — x|Prueba|1 persona|<script>alert(1)</script>', 'tipo': 'S', 'categoria': 'Health', 'prioridad': 1, 'ubicacion': 'S1 — x', 'nombre': 'Prueba', 'situacion': 'Personas heridas / atención médica', 'cantidad': '1 persona', 'sector': 'S1', 'referencia': 'x', 'detalle': '<script>alert(1)</script>', 'recibido_en': 1796668648.3847969, 'origen': '::1', 'recepciones': 1, 'aviso': '', 'estado': 'nuevo', 'atendido_por': '', 'notas': '', 'cambiado_en': None, 'nombre_tipo': 'Salud', 'radicado': 'CR-0032'}

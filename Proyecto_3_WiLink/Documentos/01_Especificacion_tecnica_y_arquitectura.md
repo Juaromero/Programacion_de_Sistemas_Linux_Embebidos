@@ -220,6 +220,8 @@ Cada requisito dice **qué** debe cumplir WiLink, en una sola frase con «debe»
 | Espacios | La consola separa los argumentos por espacios, así que el punto envía `_` y el centro los convierte en espacios |
 | Estabilidad del USB del kit | Si el USB se desconecta, `cpcd` termina con un error de E/S y `wsbrd` cae con él: toda la red se reinicia. No conectar nada a los pines del kit mientras funciona |
 | El kit tiene dos roles | El mismo kit es Border Router y programador. Para programar un módulo hay que detener la red y retirar la BRD4270B |
+| Otras redes Wi-SUN cercanas | Los radios se unen a la primera red que acepte su nombre y su certificado. Todos deben tener el nombre `WILINK`; un radio recién grabado trae el de ejemplo |
+| Radios pegados al kit | El 7-dic, d0df junto al kit (señal de −2 dBm) se autenticó pero no terminó de unirse; al alejarlo (−24 dBm) se unió. No dejar los radios pegados al kit |
 | Tiempo de unión | Tras encender o reiniciar `wsbrd`, los radios tardan de 2 a 5 minutos en unirse (EAPOL → DHCPv6 → RPL DAO). Cada reinicio sube la versión de la PAN |
 | La red solo existe en el PC del centro | `fd12:3456::/64` se ve solo desde `tun0` en ese PC |
 | Banda | 902–928 MHz (plan NA), uso libre. Pendiente revisar la normativa de la ANE |
@@ -231,7 +233,7 @@ Cada requisito dice **qué** debe cumplir WiLink, en una sola frase con «debe»
 
 | Parámetro | Valor |
 |---|---|
-| Nombre de la red | `Wi-SUN Network` |
+| Nombre de la red | `WILINK` (desde el 7-dic; antes, el de ejemplo `Wi-SUN Network`) |
 | Dominio / plan de canales / PHY | NA / 1 / 0x02 (FSK, 50 kbps); canal 0 = 902,2 MHz; separación de 200 kHz; 129 canales |
 | Prefijo IPv6 | `fd12:3456::/64` (privado) |
 | Seguridad | EAP-TLS / 802.1X con los certificados de ejemplo de `wsbrd` + AES-CCM en el aire |
@@ -239,6 +241,8 @@ Cada requisito dice **qué** debe cumplir WiLink, en una sola frase con «debe»
 | IPv6 de un radio | `fd12:3456::` + EUI-64 con el bit 0x02 del primer byte invertido (`4c` → `4e`, `b4` → `b6`) |
 
 > Los nodos deben tener **los mismos** nombre de red, dominio, plan de canales y PHY. Si alguno difiere, el nodo nunca encuentra la red.
+
+> Con el nombre y los certificados de ejemplo, un radio puede unirse a **cualquier** red Wi-SUN cercana que también los use. Por eso la red usa un nombre propio, `WILINK`, que se guarda en cada radio. Los certificados siguen siendo los de ejemplo, así que otro Border Router con el mismo nombre aún podría aceptar nuestros radios.
 
 ### 4.1 Radios de la red V2
 

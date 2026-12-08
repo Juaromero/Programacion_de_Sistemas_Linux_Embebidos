@@ -33,4 +33,22 @@ sudo systemctl stop wisun-borderrouter cpcd
 
 No se habilitan al encender el PC (sin `enable`), porque el kit no siempre está conectado. `centro.py` todavía se arranca a mano.
 
+## Nombre de la red: `WILINK`
+
+Desde el 7-dic-2026 la red se llama **`WILINK`** (antes, el nombre de ejemplo `Wi-SUN Network`). Cerca del laboratorio hay otra red Wi-SUN con la configuración de ejemplo: mismo nombre y mismos certificados. Por eso los radios se unían a ella y los reportes no llegaban al centro (defecto 38 del Documento 2).
+
+- **Todos los radios** deben tener el mismo nombre que `wsbrd.conf`. En la consola de cada radio:
+
+  ```text
+  wisun set wisun.network_name WILINK
+  wisun save
+  wisun disconnect
+  wisun join_fan11
+  ```
+
+  `wisun reset` **no** reinicia el radio: borra sus ajustes y vuelve al nombre de ejemplo.
+- Un radio recién grabado con `nodo_socket.s37` trae el nombre de ejemplo: hay que ponerle `WILINK` antes de usarlo.
+- Para saber a qué red está unido un radio: `wisun get wisun.ip_address_border_router` debe dar la dirección del centro (`fd12:3456::b635:22ff:fe98:2361`).
+- **Al cambiar el nombre en el centro**, wsbrd no arranca y muestra `Network Name out-of-date in storage`. Hay que apartar su almacenamiento: con el servicio detenido, mover `/var/lib/wsbrd` a otra carpeta y crearla vacía con dueño `wisun:wisun`. La PAN cambia de identificador y todos los radios se vuelven a unir.
+
 No subir `binding.key`, llaves privadas ni contraseñas. Los certificados de `wsbrd.conf` son los de ejemplo de Silicon Labs.

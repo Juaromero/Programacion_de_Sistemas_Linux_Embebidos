@@ -360,8 +360,13 @@ El portal consulta `GET /api/reports/{id}` cada 2 segundos y muestra
 
 - Un solo reporte en vuelo a la vez; se esperan **40 s** la respuesta
   (`GT_MESH_ACK_WAIT=40` en `/etc/gt/gt.env`).
-- Sin respuesta, se reintenta a **1, 2, 4, 8 y 10 min**, y luego cada 10 min
-  **para siempre**. Se alternan reportes nuevos y reintentos.
+- Sin respuesta, se reintenta a **1 min y luego cada 2 min**, **para siempre**.
+  Se alternan reportes nuevos y reintentos. Con un OK del centro o cuando el
+  radio vuelve a Operational, lo que esperaba sale de inmediato.
+- **Vigilante:** si el radio pasa 8 min fuera de Operational (20 min buscando
+  red o autenticándose) o 8 min enviando sin ningún OK, la Pi lo saca de la red
+  y lo vuelve a unir (`wisun disconnect` + `wisun join_fan11`), sin reiniciar
+  nada. `/api/health` lo muestra en `rejoins` y `last_rejoin_reason`.
 - `GT_MESH_MAX_ATTEMPTS` (12) **solo cambia la etiqueta** del reporte
   ("sin confirmación tras muchos intentos"); **no** detiene el envío.
 - Cada reintento manda el **mismo texto** guardado en `reports.payload`, así el

@@ -1,0 +1,8 @@
+lun 07 dic 2026 13:36:44 -05
+$ python3 centro.py --db /tmp/claude-1000/s/359993916801/scratchpad/prueba.db  (con el primero PID 22387 escuchando en UDP 1234)
+
+❌ El puerto UDP 1234 ya está en uso: probablemente el centro (o el buzón de prueba) sigue corriendo en otra terminal.
+   Ciérralo con Ctrl+C, o detenlo con:  sudo pkill -f centro.py
+   ([Errno 98] Address already in use)
+código de salida: 1
+panel del primero: HTTP 200

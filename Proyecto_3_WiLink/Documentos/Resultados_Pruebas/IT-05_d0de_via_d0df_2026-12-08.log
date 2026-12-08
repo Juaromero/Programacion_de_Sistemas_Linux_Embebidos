@@ -1,0 +1,12 @@
+mar 08 dic 2026 12:43:44 -05
+dic 08 12:38:10 PCdeJUAN wsbrd[7985]: 1796751490.902529: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 12:38:10 PCdeJUAN wsbrd[7985]: 1796751490.902532: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=1
+dic 08 12:38:10 PCdeJUAN wsbrd[7985]: 1796751490.902602: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0df/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=2
+dic 08 12:43:02 PCdeJUAN wsbrd[7985]: 1796751782.665192: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d0df path-ctl-bit=0
+== ping d0de (2 saltos)
+--- fd12:3456::4e97:a1ff:fe68:d0de ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 18163ms
+rtt min/avg/max/mdev = 524.609/2348.192/5188.611/1364.841 ms, pipe 3
+== ping d0df
+5 packets transmitted, 5 received, 0% packet loss, time 8008ms
+rtt min/avg/max/mdev = 99.628/207.613/535.480/165.273 ms

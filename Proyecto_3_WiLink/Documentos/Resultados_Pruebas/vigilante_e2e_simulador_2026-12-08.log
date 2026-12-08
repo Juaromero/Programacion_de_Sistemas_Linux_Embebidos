@@ -1,0 +1,55 @@
+gt-mesh: puerto=/dev/pts/2 baud=115200 centro=fd12:3456::b635:22ff:fe98:2361:1234
+gt-mesh: /dev/pts/2 abierto
+gt-mesh: socket UDP 40 abierto
+gt-mesh: NUBIA-000001 enviado, intento 1 (36 bytes)
+gt-mesh: NUBIA-000001 confirmado por el centro (CR-0001)
+gt-mesh: NUBIA-000002 enviado, intento 1 (36 bytes)
+gt-mesh: NUBIA-000002 confirmado por el centro (CR-0002)
+gt-mesh: NUBIA-000003 enviado, intento 1 (36 bytes)
+gt-mesh: NUBIA-000003 sin respuesta en 2 s; reintento en 1 min
+gt-mesh: VIGILANTE: 0 min enviando sin ningun OK del centro; el radio sale de la red y vuelve a unirse
+gt-mesh: socket 40 cerrado
+gt-mesh: disconnect -> '[Disconnecting]\n> [Disconnected]'
+gt-mesh: join_fan11 -> '[Join state: Acquire PAN Config (3)]\n\n[Connecting to "WILINK"]\n>'
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: radio en Operational; 1 reporte(s) en espera se envian ya
+gt-mesh: socket UDP 41 abierto
+gt-mesh: NUBIA-000003 enviado, intento 2 (36 bytes)
+gt-mesh: NUBIA-000003 confirmado por el centro (CR-0003)
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: socket 41 cerrado
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: VIGILANTE: 0 min en 'Configure Routing' sin llegar a Operational; el radio sale de la red y vuelve a unirse
+gt-mesh: disconnect -> '[Disconnecting]\n> [Disconnected]'
+gt-mesh: join_fan11 -> '[Join state: Acquire PAN Config (3)]\n\n[Connecting to "WILINK"]\n>'
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: socket UDP 42 abierto
+gt-mesh: NUBIA-000004 enviado, intento 1 (36 bytes)
+gt-mesh: NUBIA-000004 confirmado por el centro (CR-0004)
+gt-mesh: NUBIA-000005 enviado, intento 1 (36 bytes)
+gt-mesh: NUBIA-000005 sin respuesta en 2 s; reintento en 1 min
+gt-mesh: VIGILANTE: 0 min enviando sin ningun OK del centro; el radio sale de la red y vuelve a unirse
+gt-mesh: socket 42 cerrado
+gt-mesh: disconnect -> '[Disconnecting]\n> [Disconnected]'
+gt-mesh: join_fan11 -> '[Join state: Acquire PAN Config (3)]\n\n[Connecting to "WILINK"]\n>'
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: nodo en 'Configure Routing' (paso 4); no se envia todavia
+gt-mesh: radio en Operational; 1 reporte(s) en espera se envian ya
+gt-mesh: socket UDP 43 abierto
+gt-mesh: NUBIA-000005 enviado, intento 2 (36 bytes)
+gt-mesh: NUBIA-000005 confirmado por el centro (CR-0005)
+gt-mesh: deteniendo
+gt-mesh: socket 43 cerrado

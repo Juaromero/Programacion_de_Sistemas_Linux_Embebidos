@@ -1,0 +1,18 @@
+centro detenido 16:48:13; inicio vigilancia 16:48:18
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.035512: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.035526: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=1
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.036171: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=2
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.036569: rpl: transit expire target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=0
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.036589: rpl: transit expire target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::b635:22ff:fe98:2361 path-ctl-bit=1
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: 1796767352.036602: rpl: transit expire target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=2
+dic 08 17:02:32 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'RPL DAO SR' id:0 lifetime:infinite
+dic 08 17:02:33 PCdeJUAN wsbrd[8567]: 1796767353.052586: rx-icmp ns w/ aro src:fd12:3456::4e97:a1ff:fe68:d0de
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'RPL DAO SR' id:0 lifetime:infinite
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: 1796767405.326333: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=0
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'ARO' id:0 lifetime:7
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'RPL DAO SR' id:0 lifetime:infinite
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: 1796767405.326333: rpl: transit new    target=fd12:3456::4e97:a1ff:fe68:d0de/128 parent=fd12:3456::4e97:a1ff:fe68:d117 path-ctl-bit=0
+dic 08 17:03:25 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fd12:3456::4e97:a1ff:fe68:d0de/128 if:1 src:'ARO' id:0 lifetime:7
+dic 08 17:03:33 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fe80::4e97:a1ff:fe68:d0de/128 if:1 src:'ARO' id:0 lifetime:2158
+dic 08 17:03:33 PCdeJUAN wsbrd[8567]: [DBG ][rout]:  fe80::4e97:a1ff:fe68:d0de/128 if:1 src:'ARO' id:0 lifetime:2158
+fin 17:08:32

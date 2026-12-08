@@ -1,0 +1,7 @@
+2026-12-08 18:27:19
+4: tun0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 10
+    link/none 
+    RX:  bytes packets errors dropped  missed   mcast           
+         49241     478      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+         58454     554      0       0       0       0 

@@ -51,8 +51,22 @@ POLL_SECONDS = float(os.environ.get("GT_MESH_POLL_SECONDS", "5"))
 # vuelo a la vez; el enlace tarda 2-4 s por paquete).
 ACK_WAIT = float(os.environ.get("GT_MESH_ACK_WAIT", "20"))
 ACK_POLL = float(os.environ.get("GT_MESH_ACK_POLL", "4"))
-# Sin confirmacion: reintentos a 1, 2, 4, 8 y 10 min (tope), para siempre.
-BACKOFF_MINUTES = (1, 2, 4, 8, 10)
+# Sin confirmacion: reintentos a 1 y luego cada 2 min, para siempre. Solo se
+# reintenta con el radio en Operational y con un reporte en vuelo a la vez
+# (ACK_WAIT s cada uno), asi que el trafico ya esta limitado; una espera mas
+# larga solo retrasa la entrega cuando la ruta vuelve (pruebas A y B del
+# 8-dic-2026: hasta 6 min de espera con la ruta ya lista). Si el centro no
+# responde, el vigilante (abajo) se encarga.
+def _backoff_from_env() -> tuple:
+    raw = os.environ.get("GT_MESH_BACKOFF_MINUTES", "1,2")
+    try:
+        values = tuple(max(1, int(x)) for x in raw.split(",") if x.strip())
+    except ValueError:
+        values = ()
+    return values or (1, 2)
+
+
+BACKOFF_MINUTES = _backoff_from_env()
 # Solo cambia la etiqueta del error; NUNCA impide transmitir.
 MAX_ATTEMPTS = int(os.environ.get("GT_MESH_MAX_ATTEMPTS", "12"))
 REOPEN_SOCKET_AFTER = int(os.environ.get("GT_MESH_REOPEN_AFTER", "25"))
@@ -65,6 +79,29 @@ SOCKETS_PATH = os.environ.get(
 LOCK_PATH = os.environ.get("GT_MESH_LOCK", "/run/gt/gt-mesh.lock")
 ENABLED = os.environ.get("GT_MESH_ENABLED", "1") not in ("0", "", "no", "false")
 PERMIT_JOIN = ("Operational",)
+# Vigilante del enlace (falla F4/F9 del 8-dic-2026): el stack del radio puede
+# quedarse pegado a un padre caido o atascado en la union (pasos 3-4) por
+# decenas de minutos. Si pasa esto, la Pi le ordena salir de la red y volver a
+# unirse (`wisun disconnect` + `wisun join_fan11`), como hacen las redes de
+# medidores: sin noticias del centro -> separarse y volver a unirse.
+#   - fuera de 'Operational' mas de WATCHDOG_JOIN_MIN minutos seguidos
+#     (WATCHDOG_AUTH_MIN si esta en los pasos 1-2, buscando red o
+#     autenticandose), o
+#   - en 'Operational' con reportes enviados y sin ningun OK del centro
+#     durante WATCHDOG_NO_ACK_MIN minutos.
+# Entre dos reuniones hay al menos WATCHDOG_GAP_MIN minutos; si siguen sin
+# llegar OK, la espera se duplica hasta WATCHDOG_GAP_MAX_MIN (centro apagado:
+# no tiene sentido reunir cada 10 min toda la noche). Un OK lo reinicia todo.
+WATCHDOG_ENABLED = os.environ.get("GT_MESH_WATCHDOG", "1") not in ("0", "", "no", "false")
+WATCHDOG_JOIN_MIN = float(os.environ.get("GT_MESH_WATCHDOG_JOIN_MIN", "8"))
+# Pasos 1 (Select PAN) y 2 (Authenticate): la primera autenticacion lejos del
+# centro puede tardar mas (falla F8); cortarla a los 8 min la reiniciaria.
+WATCHDOG_AUTH_MIN = float(os.environ.get("GT_MESH_WATCHDOG_AUTH_MIN", "20"))
+WATCHDOG_NO_ACK_MIN = float(os.environ.get("GT_MESH_WATCHDOG_NO_ACK_MIN", "8"))
+WATCHDOG_GAP_MIN = float(os.environ.get("GT_MESH_WATCHDOG_GAP_MIN", "10"))
+WATCHDOG_GAP_MAX_MIN = float(os.environ.get("GT_MESH_WATCHDOG_GAP_MAX_MIN", "40"))
+# Pausa entre `wisun disconnect` y `wisun join_fan11`.
+WATCHDOG_PAUSE_S = float(os.environ.get("GT_MESH_WATCHDOG_PAUSE_S", "3"))
 DEBUG = os.environ.get("GT_MESH_DEBUG", "0") not in ("0", "", "no", "false")
 
 STATUS = {
@@ -82,6 +119,9 @@ STATUS = {
     "rejected": 0,
     "last_error": None,
     "last_ok_at": None,
+    "rejoins": 0,
+    "last_rejoin_at": None,
+    "last_rejoin_reason": None,
     "updated_at": None,
 }
 
@@ -515,7 +555,7 @@ def is_error(text: str) -> bool:
 # --------------------------------------------------------------------------
 
 def backoff_minutes(attempts: int) -> int:
-    """Espera antes del proximo intento: 1, 2, 4, 8, 10, 10, ... min."""
+    """Espera antes del proximo intento: 1, 2, 2, 2, ... min (GT_MESH_BACKOFF_MINUTES)."""
     index = max(0, min(attempts, len(BACKOFF_MINUTES)) - 1)
     return BACKOFF_MINUTES[index]
 
@@ -615,7 +655,27 @@ def mark_synced(report_id: str, remote_id: Optional[str]) -> bool:
     if cur.rowcount:
         STATUS["delivered"] = STATUS.get("delivered", 0) + 1
         STATUS["last_ok_at"] = now_iso()
+        LINK_EVENTS["ok"] = time.monotonic()
     return bool(cur.rowcount)
+
+
+def retry_now_after_ok() -> int:
+    """Los reportes que esperaban su reintento pasan a enviarse ya, uno por
+    ciclo. Se llama cuando hay prueba de que la ruta funciona: un OK del
+    centro, o el radio que vuelve a Operational (tras una reunion, un cambio
+    de padre que paso por la union o un reinicio). Devuelve cuantos se
+    adelantaron."""
+    now = now_iso()
+    conn = db()
+    cur = conn.execute(
+        """UPDATE reports SET sync_after=?
+           WHERE sync_state IN ('sent','failed')
+             AND sync_after IS NOT NULL AND sync_after > ?""",
+        (now, now),
+    )
+    conn.commit()
+    conn.close()
+    return cur.rowcount
 
 
 def mark_rejected(report_id: str, reason: str) -> bool:
@@ -632,6 +692,8 @@ def mark_rejected(report_id: str, reason: str) -> bool:
     conn.close()
     if cur.rowcount:
         STATUS["rejected"] = STATUS.get("rejected", 0) + 1
+        # Un ERR tambien prueba que la ruta hasta el centro funciona.
+        LINK_EVENTS["ok"] = time.monotonic()
     return bool(cur.rowcount)
 
 
@@ -719,6 +781,9 @@ def handle_incoming(text: str) -> None:
         if kind == "ok":
             if mark_synced(report_id, value):
                 log(f"gt-mesh: {report_id} confirmado por el centro ({value})")
+                moved = retry_now_after_ok()
+                if moved:
+                    log(f"gt-mesh: {moved} reporte(s) en espera se envian ya")
         else:
             if mark_rejected(report_id, value):
                 log(f"gt-mesh: {report_id} RECHAZADO por el centro: {value}")
@@ -727,6 +792,118 @@ def handle_incoming(text: str) -> None:
 def scan_confirmations(console: Console, socket_id: int) -> None:
     """Lee el socket cliente; el detector procesa lo que llegue."""
     console.command(f"wisun socket_read {socket_id}")
+
+
+# --------------------------------------------------------------------------
+# Vigilante del enlace
+# --------------------------------------------------------------------------
+
+# Momentos (time.monotonic) que alimentan al vigilante. "ok": ultimo OK del
+# centro; lo actualiza mark_synced, venga de donde venga la respuesta.
+LINK_EVENTS = {"ok": None}
+
+
+def is_operational(join: Optional[str]) -> bool:
+    return join is not None and any(word in join for word in PERMIT_JOIN)
+
+
+def watchdog_reason(
+    state: dict, join: Optional[str], now: float, step: Optional[str] = None
+) -> Optional[str]:
+    """Motivo para reunir el radio ahora, o None. No toca el radio.
+
+    `state` guarda (en segundos de time.monotonic):
+      not_operational_since  desde cuando el radio no esta en Operational
+      waiting_since          primer envio aun sin OK (None si nada espera)
+      last_rejoin            ultima reunion ordenada por el vigilante
+      gap_min                espera minima actual entre reuniones
+    """
+    if not WATCHDOG_ENABLED:
+        return None
+    last = state.get("last_rejoin")
+    gap = state.get("gap_min", WATCHDOG_GAP_MIN)
+    if last is not None and now - last < gap * 60:
+        return None
+
+    if join is not None and not is_operational(join):
+        since = state.get("not_operational_since")
+        limit = WATCHDOG_AUTH_MIN if step in ("1", "2") else WATCHDOG_JOIN_MIN
+        if since is not None and now - since >= limit * 60:
+            return f"{(now - since) / 60:.0f} min en '{join}' sin llegar a Operational"
+        return None
+
+    waiting = state.get("waiting_since")
+    if join is not None and waiting is not None and now - waiting >= WATCHDOG_NO_ACK_MIN * 60:
+        return f"{(now - waiting) / 60:.0f} min enviando sin ningun OK del centro"
+    return None
+
+
+def watchdog_observe(state: dict, join: Optional[str], now: float) -> None:
+    """Actualiza los relojes del vigilante con lo que se ve en este ciclo."""
+    operational = is_operational(join)
+    if join is None:
+        pass  # consola sin respuesta: no se sabe nada del radio
+    elif operational:
+        if state.get("not_operational_since") is not None:
+            # Acaba de volver a Operational: la cuenta de "sin OK" empieza de
+            # nuevo con el proximo envio (si no, podria reunirlo en seguida
+            # por minutos que paso fuera de la red).
+            state["waiting_since"] = None
+        state["not_operational_since"] = None
+    elif state.get("not_operational_since") is None:
+        state["not_operational_since"] = now
+
+    ok = LINK_EVENTS.get("ok")
+    if ok is not None and ok != state.get("seen_ok"):
+        # Llego un OK: la ruta funciona. Todo vuelve a cero.
+        state["seen_ok"] = ok
+        state["waiting_since"] = None
+        state["gap_min"] = WATCHDOG_GAP_MIN
+        state["rejoined_without_ok"] = False
+
+
+def watchdog_sent(state: dict, now: float) -> None:
+    """Se transmitio un reporte: si nada esperaba OK, empieza la cuenta."""
+    if state.get("waiting_since") is None:
+        state["waiting_since"] = now
+
+
+def watchdog_idle(state: dict) -> None:
+    """No queda nada por confirmar: no hay de que preocuparse."""
+    state["waiting_since"] = None
+
+
+def rejoin(console: "Console", state: dict, reason: str, now: float) -> None:
+    """Saca el radio de la red y lo vuelve a unir. Las claves quedan
+    guardadas en el radio, asi que la union no repite la autenticacion."""
+    log(f"gt-mesh: VIGILANTE: {reason}; el radio sale de la red y vuelve a unirse")
+    close_socket(console, state.get("socket"))
+    state["socket"] = None
+    state["was_operational"] = False
+    STATUS["socket"] = None
+    out = console.command("wisun disconnect", quiet=0.5, total=4.0)
+    log(f"gt-mesh: disconnect -> {strip_echo(out).strip()[:80]!r}")
+    time.sleep(WATCHDOG_PAUSE_S)
+    out = console.command("wisun join_fan11", quiet=0.5, total=4.0)
+    log(f"gt-mesh: join_fan11 -> {strip_echo(out).strip()[:80]!r}")
+
+    state["last_rejoin"] = now
+    # Si la proxima vez tampoco hubo OK, esperar el doble (tope GAP_MAX).
+    state["gap_min"] = min(
+        state.get("gap_min", WATCHDOG_GAP_MIN) * (2 if state.get("rejoined_without_ok") else 1),
+        WATCHDOG_GAP_MAX_MIN,
+    )
+    state["rejoined_without_ok"] = True
+    # Las cuentas empiezan de nuevo desde la reunion.
+    state["not_operational_since"] = now
+    if state.get("waiting_since") is not None:
+        state["waiting_since"] = now
+    STATUS["rejoins"] = STATUS.get("rejoins", 0) + 1
+    STATUS["last_rejoin_at"] = now_iso()
+    STATUS["last_rejoin_reason"] = reason
+    STATUS["link"] = "joining"
+    STATUS["last_error"] = f"vigilante: {reason}"
+    write_status()
 
 
 # --------------------------------------------------------------------------
@@ -741,13 +918,21 @@ def run_once(console: Console, state: dict) -> None:
     STATUS["join_step"] = step
     STATUS["ip"] = ip
 
+    now = time.monotonic()
+    watchdog_observe(state, join, now)
+    reason = watchdog_reason(state, join, now, step)
+    if reason:
+        rejoin(console, state, reason, now)
+        return
+
     if join is None:
         STATUS["link"] = "degraded"
         STATUS["last_error"] = "sin respuesta de la consola del modulo"
         write_status()
         return
 
-    if not any(word in join for word in PERMIT_JOIN):
+    if not is_operational(join):
+        state["was_operational"] = False
         STATUS["link"] = "joining"
         STATUS["last_error"] = f"nodo en '{join}', esperando red"
         write_status()
@@ -756,6 +941,14 @@ def run_once(console: Console, state: dict) -> None:
 
     STATUS["link"] = "up"
     STATUS["last_error"] = None
+
+    # El radio acaba de (re)llegar a Operational: lo que esperaba su
+    # reintento sale ya, en lugar de esperar hasta 2 min mas.
+    if not state.get("was_operational"):
+        moved = retry_now_after_ok()
+        if moved:
+            log(f"gt-mesh: radio en Operational; {moved} reporte(s) en espera se envian ya")
+    state["was_operational"] = True
 
     # Socket UDP reutilizable.
     if not state.get("socket"):
@@ -774,11 +967,18 @@ def run_once(console: Console, state: dict) -> None:
     # Confirmaciones que llegaron tarde.
     scan_confirmations(console, socket_id)
 
+    if pending_count() == 0:
+        watchdog_idle(state)
+
     # Un solo reporte en vuelo por ciclo.
     row = pick_next(state)
     if row is None:
         return
-    if send_one(console, socket_id, row) == "socket_lost":
+    result = send_one(console, socket_id, row)
+    if result is not None:
+        # Intento sin OK (sin respuesta o error del radio): cuenta el tiempo.
+        watchdog_sent(state, now)
+    if result == "socket_lost":
         # El radio ya no reconoce el socket (p. ej. se reinicio): abrir otro.
         forget_socket(socket_id)
         state["socket"] = None
@@ -791,7 +991,9 @@ SOCKET_LOST_RE = re.compile(r"invalid socket|socket\s+\d*\s*not found|no such so
 
 def send_one(console: Console, socket_id: int, row: sqlite3.Row) -> Optional[str]:
     """Envia un reporte y espera su respuesta hasta ACK_WAIT segundos.
-    Devuelve 'socket_lost' si el radio no reconoce el socket."""
+    Devuelve None si el centro respondio; si no: 'sent' (transmitido sin
+    respuesta a tiempo), 'radio_error' o 'socket_lost' (el radio no reconoce
+    el socket). Todo lo que no es None cuenta para el vigilante."""
     report_id = row["id"]
     payload = payload_for(row)
     command = f"wisun socket_write {socket_id} {CENTER_IP} {CENTER_PORT} {payload}"
@@ -805,7 +1007,7 @@ def send_one(console: Console, socket_id: int, row: sqlite3.Row) -> Optional[str
         reason = " ".join(lines)[:200] or "error sin detalle"
         mark_failed(report_id, f"radio: {reason}")
         log(f"gt-mesh: {report_id} rechazado por el radio: {reason[:120]}")
-        return "socket_lost" if SOCKET_LOST_RE.search(reason) else None
+        return "socket_lost" if SOCKET_LOST_RE.search(reason) else "radio_error"
     attempts = mark_sent(report_id)
     STATUS["sent"] = STATUS.get("sent", 0) + 1
     log(f"gt-mesh: {report_id} enviado, intento {attempts} ({len(payload.encode())} bytes)")
@@ -817,11 +1019,12 @@ def send_one(console: Console, socket_id: int, row: sqlite3.Row) -> Optional[str
         if report_state(report_id) in ("synced", "rejected"):
             return None
     note_no_ack(report_id, attempts)
+    result = "sent"
     log(
         f"gt-mesh: {report_id} sin respuesta en {ACK_WAIT:.0f} s; "
         f"reintento en {backoff_minutes(attempts)} min"
     )
-    return None
+    return result
 
 
 def main() -> int:
