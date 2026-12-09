@@ -39,9 +39,9 @@ flowchart LR
 
 | # | Integrante | Rol técnico |
 |---|---|---|
-| 1 | Juan David Romero Calderón | *Por definir* |
-| 2 | Sebastián Tovar Jiménez | *Por definir* |
-| 3 | Juan Pablo Vargas Córdoba | *Por definir* |
+| 1 | Juan David Romero Calderón | Arquitectura de red y software del centro de mando |
+| 2 | Sebastián Tovar Jiménez | Diseño de red, puesta en marcha y documentación de hardware |
+| 3 | Juan Pablo Vargas Córdoba | Verificación, pruebas de campo y gestión del repositorio |
 
 Actividades de cada uno en la [declaración de participación](Documentos/04_Declaracion_participacion.md).
 

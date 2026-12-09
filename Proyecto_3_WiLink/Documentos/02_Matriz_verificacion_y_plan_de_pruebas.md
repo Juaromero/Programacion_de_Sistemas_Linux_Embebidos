@@ -27,7 +27,7 @@ Se verifica la **arquitectura V2**: kit FG25-PK6011A + PC con Linux en el centro
 | **P** — Prueba | Se hace funcionar midiendo contra un umbral |
 
 **Estados:** ✅ verificado · ⚠️ parcial · 🔄 en progreso (hay datos, falta completar) · ⏳ por ejecutar · ❌ no cumple.
-**Responsables:** quien implementó la función / quien la probó (deben ser personas distintas). *Pendiente de completar con el equipo.*
+**Responsables:** quien implementó la función / quien la probó (deben ser personas distintas). En las tablas: **JDR** = Juan David Romero Calderón, **STJ** = Sebastián Tovar Jiménez, **JPV** = Juan Pablo Vargas Córdoba.
 
 ---
 
@@ -47,64 +47,64 @@ En el punto de acceso solo falla la privacidad de la API (WL-PUN-10, defecto 37)
 
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
-| **WL-MIS-01** Reporte sin internet | Un reporte hecho desde un celular en `RED-EMERGENCIA-GT01` aparece en el panel del centro con el PC sin internet | D | IT-06, IT-14 | — / — | ✅ 05-dic |
-| **WL-MIS-02** Cada reporte, una vez | 100 % de los reportes aceptados por el punto quedan confirmados y el centro guarda uno por reporte | P | IT-12, RB-01, RB-05, RB-06 | — / — | 🔄 Falta RB-06 |
-| **WL-MIS-03** Atención por prioridad | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | D | IT-07 | — / — | ✅ 08-dic |
-| **WL-MIS-04** Uso por no expertos | Se cumplen SIS-09, SIS-10 y SIS-11 | D | ME-05, BU-01, FR-01 | — / — | ⏳ |
+| **WL-MIS-01** Reporte sin internet | Un reporte hecho desde un celular en `RED-EMERGENCIA-GT01` aparece en el panel del centro con el PC sin internet | D | IT-06, IT-14 | JDR, STJ / JPV | ✅ 05-dic |
+| **WL-MIS-02** Cada reporte, una vez | 100 % de los reportes aceptados por el punto quedan confirmados y el centro guarda uno por reporte | P | IT-12, RB-01, RB-05, RB-06 | JDR, STJ / JPV | 🔄 Falta RB-06 |
+| **WL-MIS-03** Atención por prioridad | Bomberos ve el reporte nuevo en «sin ver» con su prioridad y lo pasa a «visto» | D | IT-07 | JDR / JPV | ✅ 08-dic |
+| **WL-MIS-04** Uso por no expertos | Se cumplen SIS-09, SIS-10 y SIS-11 | D | ME-05, BU-01, FR-01 | STJ / JPV | ⏳ |
 
 ### 2.2 Sistema
 
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
-| **WL-SIS-01** Red y autenticación | `Wi-SUN Border Router is ready`; cada radio pasa por EAPOL antes de recibir dirección | I | UT-RF-01, UT-RF-02, UT-SBC-04, IT-01 | — / — | ✅ 04-dic |
-| **WL-SIS-02** Unión ≤ 5 min | Unión en ≤ 5 min en 3 repeticiones | P | IT-01, ME-03 | — / — | ✅ 08-dic (95, 32 y 76 s) |
-| **WL-SIS-03** Directo o multisalto | Directo: < 5 % de pérdida en 100 pings. Multisalto: la ruta pasa por el repetidor | P | IT-02 a IT-05, ME-01 | — / — | ✅ 08-dic |
-| **WL-SIS-04** Recuperación sola | Los nodos vuelven solos en ≤ TBD-1 min tras apagar un repetidor o desconectar el kit | P | IT-05, IT-11, ME-03 | — / — | ✅ 08-dic |
-| **WL-SIS-05** Arranque del centro | Tras reiniciar el PC con el kit conectado, el panel responde sin intervención | D | IT-10 | — / — | ⏳ |
-| **WL-SIS-06** Arranque del punto | Tras reiniciar la Pi sin cable: firewall → AP → DHCP, y el portal abre en un celular | D | IT-13 | — / — | ✅ 05-dic |
-| **WL-SIS-07** Confirmación ≤ TBD-2 | De «Enviar» a confirmado en ≤ TBD-2 s, en 10 de 10 reportes | P | IT-06, ME-02 | — / — | ✅ 08-dic (22 de 22 en 6–11 s; TBD-2 por fijar) |
-| **WL-SIS-08** Ráfaga de 20 | 20 de 20 reportes en el centro, sin avisos falsos de turnos faltantes | P | RB-05, ME-04 | — / — | ✅ 08-dic |
-| **WL-SIS-09** Uso sin ayuda | Una persona ajena envía un reporte sola en ≤ TBD-3 min | P | ME-05 | — / — | ⏳ |
-| **WL-SIS-10** Bring-up | Un equipo nuevo queda funcionando solo con el manual | D | BU-01 | — / — | ⏳ |
-| **WL-SIS-11** Factory reset | Vuelve al estado de bring-up y no se activa por accidente | D | FR-01 a FR-03 | — / — | ⏳ |
-| **WL-SIS-12** Sensado o actuación | TBD-4 | P | SE-01 | — / — | ⏳ |
-| **WL-SIS-13** Instrumentación | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | P | IS-01 a IS-04, RB-06 | — / — | 🔄 IS-01 e IS-02 |
-| **WL-SIS-14** Carcasa | RSSI con la caja cerrada ≤ TBD-5 dB peor que abierta; Pi ≤ 80 °C en 30 min | P | CA-01, CA-02 | — / — | ⏳ |
+| **WL-SIS-01** Red y autenticación | `Wi-SUN Border Router is ready`; cada radio pasa por EAPOL antes de recibir dirección | I | UT-RF-01, UT-RF-02, UT-SBC-04, IT-01 | JDR / JPV | ✅ 04-dic |
+| **WL-SIS-02** Unión ≤ 5 min | Unión en ≤ 5 min en 3 repeticiones | P | IT-01, ME-03 | JDR / JPV | ✅ 08-dic (95, 32 y 76 s) |
+| **WL-SIS-03** Directo o multisalto | Directo: < 5 % de pérdida en 100 pings. Multisalto: la ruta pasa por el repetidor | P | IT-02 a IT-05, ME-01 | JDR / JPV | ✅ 08-dic |
+| **WL-SIS-04** Recuperación sola | Los nodos vuelven solos en ≤ TBD-1 min tras apagar un repetidor o desconectar el kit | P | IT-05, IT-11, ME-03 | JDR, STJ / JPV | ✅ 08-dic |
+| **WL-SIS-05** Arranque del centro | Tras reiniciar el PC con el kit conectado, el panel responde sin intervención | D | IT-10 | JDR / JPV | ⏳ |
+| **WL-SIS-06** Arranque del punto | Tras reiniciar la Pi sin cable: firewall → AP → DHCP, y el portal abre en un celular | D | IT-13 | STJ / JPV | ✅ 05-dic |
+| **WL-SIS-07** Confirmación ≤ TBD-2 | De «Enviar» a confirmado en ≤ TBD-2 s, en 10 de 10 reportes | P | IT-06, ME-02 | JDR, STJ / JPV | ✅ 08-dic (22 de 22 en 6–11 s; TBD-2 por fijar) |
+| **WL-SIS-08** Ráfaga de 20 | 20 de 20 reportes en el centro, sin avisos falsos de turnos faltantes | P | RB-05, ME-04 | JDR, STJ / JPV | ✅ 08-dic |
+| **WL-SIS-09** Uso sin ayuda | Una persona ajena envía un reporte sola en ≤ TBD-3 min | P | ME-05 | STJ / JPV | ⏳ |
+| **WL-SIS-10** Bring-up | Un equipo nuevo queda funcionando solo con el manual | D | BU-01 | STJ / JPV | ⏳ |
+| **WL-SIS-11** Factory reset | Vuelve al estado de bring-up y no se activa por accidente | D | FR-01 a FR-03 | STJ / JPV | ⏳ |
+| **WL-SIS-12** Sensado o actuación | TBD-4 | P | SE-01 | STJ / JPV | ⏳ |
+| **WL-SIS-13** Instrumentación | Se registran memoria, CPU, puertos y bytes por interfaz de cpcd, wsbrd, centro.py y gt-mesh | P | IS-01 a IS-04, RB-06 | JDR / JPV | 🔄 IS-01 e IS-02 |
+| **WL-SIS-14** Carcasa | RSSI con la caja cerrada ≤ TBD-5 dB peor que abierta; Pi ≤ 80 °C en 30 min | P | CA-01, CA-02 | STJ / JPV | ⏳ |
 
 ### 2.3 Centro de mando
 
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
-| **WL-CEN-01** Enlace CPC cifrado | `cpcd.conf` a 921600 con `hardflow true`; `Binding successful`; sin errores de E/S | I, D | UT-SBC-01 a UT-SBC-03 | — / — | ✅ 04-dic |
-| **WL-CEN-02** Formatos aceptados | Pruebas automáticas en OK; los 11 mensajes de `probar.py` reciben la respuesta esperada | A, D | UT-SW-07, UT-SW-01 | — / — | ✅ 05-dic |
-| **WL-CEN-03** Radicado y prioridad | `CR-0001…` consecutivos, `AS-…` para «a salvo»; T7 → prioridad 2; C3/C4 suben un nivel sin pasar de 1 | A | UT-SW-07, UT-SW-04 | — / — | ✅ 05-dic |
-| **WL-CEN-04** Respuesta OK / ERR | `OK\|LANUBIA\|21\|CR-0022` vuelve a la IPv6 del radio del punto; `ERR` solo con punto y turno | A, D | UT-SW-07, IT-04, IT-06 | — / — | ✅ 05-dic |
-| **WL-CEN-05** Reenvíos | Reenvío idéntico → mismo radicado; mismo turno con otro contenido → reporte nuevo con aviso | A, P | UT-SW-07, UT-SW-02, IT-12 | — / — | ✅ 05-dic |
-| **WL-CEN-06** Turnos faltantes | Turnos 6, 8 y 11 → aviso «faltan 7, 9, 10» | A | UT-SW-07, UT-SW-03 | — / — | ✅ 05-dic |
-| **WL-CEN-07** Mensajes inválidos | Binario, `LANUBIA\|abc`, vacío o > 256 bytes → `ERR` o mensaje libre, y el receptor sigue | A, P | UT-SW-07, RB-03, RB-04 | — / — | ✅ 05-dic |
-| **WL-CEN-08** Panel: visto e historial | El reporte pasa a «Ya vistas» y queda una fila en `historial` | A, D | UT-SW-07, IT-07 | — / — | ⚠️ Defecto 32 |
-| **WL-CEN-09** Radios en línea | Solo aparecen los radios que responden al ping | D | IT-08 | — / — | ⚠️ Defecto 42 |
-| **WL-CEN-10** Panel sin internet | El panel abre desde un celular de la red local del centro sin internet | D | IT-09 | — / — | ⏳ |
-| **WL-CEN-11** Texto sin ejecutar | Con `<script>alert(1)</script>` en el detalle se ve el texto literal y no se abre ninguna ventana | D | UT-SW-05 | — / — | ✅ 07-dic |
-| **WL-CEN-12** Un solo receptor | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | D | UT-SW-06 | — / — | ✅ 07-dic |
-| **WL-CEN-13** Sin dependencias | `Centro_PC` solo importa módulos de la biblioteca estándar de Python y sus propios archivos | I | — | — / — | ✅ 06-dic |
+| **WL-CEN-01** Enlace CPC cifrado | `cpcd.conf` a 921600 con `hardflow true`; `Binding successful`; sin errores de E/S | I, D | UT-SBC-01 a UT-SBC-03 | JDR / JPV | ✅ 04-dic |
+| **WL-CEN-02** Formatos aceptados | Pruebas automáticas en OK; los 11 mensajes de `probar.py` reciben la respuesta esperada | A, D | UT-SW-07, UT-SW-01 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-03** Radicado y prioridad | `CR-0001…` consecutivos, `AS-…` para «a salvo»; T7 → prioridad 2; C3/C4 suben un nivel sin pasar de 1 | A | UT-SW-07, UT-SW-04 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-04** Respuesta OK / ERR | `OK\|LANUBIA\|21\|CR-0022` vuelve a la IPv6 del radio del punto; `ERR` solo con punto y turno | A, D | UT-SW-07, IT-04, IT-06 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-05** Reenvíos | Reenvío idéntico → mismo radicado; mismo turno con otro contenido → reporte nuevo con aviso | A, P | UT-SW-07, UT-SW-02, IT-12 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-06** Turnos faltantes | Turnos 6, 8 y 11 → aviso «faltan 7, 9, 10» | A | UT-SW-07, UT-SW-03 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-07** Mensajes inválidos | Binario, `LANUBIA\|abc`, vacío o > 256 bytes → `ERR` o mensaje libre, y el receptor sigue | A, P | UT-SW-07, RB-03, RB-04 | JDR / JPV | ✅ 05-dic |
+| **WL-CEN-08** Panel: visto e historial | El reporte pasa a «Ya vistas» y queda una fila en `historial` | A, D | UT-SW-07, IT-07 | JDR / JPV | ⚠️ Defecto 32 |
+| **WL-CEN-09** Radios en línea | Solo aparecen los radios que responden al ping | D | IT-08 | JDR / JPV | ⚠️ Defecto 42 |
+| **WL-CEN-10** Panel sin internet | El panel abre desde un celular de la red local del centro sin internet | D | IT-09 | JDR / JPV | ⏳ |
+| **WL-CEN-11** Texto sin ejecutar | Con `<script>alert(1)</script>` en el detalle se ve el texto literal y no se abre ninguna ventana | D | UT-SW-05 | JDR / JPV | ✅ 07-dic |
+| **WL-CEN-12** Un solo receptor | El segundo `centro.py` termina con «El puerto UDP 1234 ya está en uso» | D | UT-SW-06 | JDR / JPV | ✅ 07-dic |
+| **WL-CEN-13** Sin dependencias | `Centro_PC` solo importa módulos de la biblioteca estándar de Python y sus propios archivos | I | — | JDR / JPV | ✅ 06-dic |
 
 ### 2.4 Punto de acceso
 
 | Requisito | Criterio de aceptación | Mét. | Pruebas | Responsables | Estado |
 |---|---|---|---|---|---|
-| **WL-PUN-01** Consola del radio | Lee `Operational (5)`, la IPv6 y `[Socket created: N]`; con `gt-mesh` activo abre su socket | A, D | UT-PA-02, UT-RF-03, UT-SBC-05, UT-PT-01, RB-02 | — / — | ✅ 05-dic |
-| **WL-PUN-02** Formato del contrato | 8 campos, ASCII, sin espacios ni `;`, ≤ 180 bytes, y el centro lo acepta | A | UT-PA-02, UT-PA-04, RB-03 | — / — | ✅ 05-dic |
-| **WL-PUN-03** Código Tn | Las 26 situaciones del portal dan su Tn; Policía llega al panel como «Seguridad / Policía» | A, D | UT-PA-01, UT-PA-04, IT-14 | — / — | ✅ 05-dic |
-| **WL-PUN-04** Situación en el detalle | Con textos largos el mensaje mide ≤ 180 bytes y conserva el nombre de la situación | A | UT-PA-02 | — / — | ✅ 05-dic |
-| **WL-PUN-05** Reenvío sin abandono | Esperas de 1 min y luego cada 2 min (antes 1, 2, 4, 8, 10 min; cambiado el 8-dic); el reporte sigue en cola tras el tope; el texto se reenvía idéntico; con un OK o con el radio de vuelta en Operational, lo pendiente sale de inmediato | A, P | UT-PA-02, IT-12 | — / — | ✅ 08-dic |
-| **WL-PUN-06** OK / ERR en el punto | `OK` → confirmado con radicado; `ERR` → rechazado sin reintento; el eco y otros puntos no cuentan | A, P | UT-PA-02, UT-PT-02 | — / — | ✅ 05-dic |
-| **WL-PUN-07** Límite de reportes | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar | A, P | UT-PA-03, SG-02 | — / — | ✅ 05-dic |
-| **WL-PUN-08** Validación | Los 6 casos inválidos → 422 | A | UT-PA-03 | — / — | ✅ 05-dic |
-| **WL-PUN-09** Inicio de sesión | 6.º fallo → 429; la clave correcta entra desde otra IP; sesión > 12 h → 401 | A, P | UT-PA-03, SG-03 | — / — | ✅ 05-dic |
-| **WL-PUN-10** Privacidad | Sin sesión, `/api/reports/public` no existe y `/api/reports/{id}` solo da el estado de entrega; Policía solo ve sus reportes y sus estadísticas | A, P | UT-PA-03, SG-04 | — / — | ❌ Defecto 37 |
-| **WL-PUN-11** Firewall | El firewall carga antes que `hostapd`; desde el AP, SSH (22) y 111 no responden y el portal sí | I, P | SG-01 | — / — | ✅ 05-dic |
-| **WL-PUN-12** Estado del punto | `/api/health` muestra 0 clientes sin celulares y 1 con un celular conectado | D | IT-15 | — / — | ✅ 05-dic |
+| **WL-PUN-01** Consola del radio | Lee `Operational (5)`, la IPv6 y `[Socket created: N]`; con `gt-mesh` activo abre su socket | A, D | UT-PA-02, UT-RF-03, UT-SBC-05, UT-PT-01, RB-02 | STJ, JDR / JPV | ✅ 05-dic |
+| **WL-PUN-02** Formato del contrato | 8 campos, ASCII, sin espacios ni `;`, ≤ 180 bytes, y el centro lo acepta | A | UT-PA-02, UT-PA-04, RB-03 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-03** Código Tn | Las 26 situaciones del portal dan su Tn; Policía llega al panel como «Seguridad / Policía» | A, D | UT-PA-01, UT-PA-04, IT-14 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-04** Situación en el detalle | Con textos largos el mensaje mide ≤ 180 bytes y conserva el nombre de la situación | A | UT-PA-02 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-05** Reenvío sin abandono | Esperas de 1 min y luego cada 2 min (antes 1, 2, 4, 8, 10 min; cambiado el 8-dic); el reporte sigue en cola tras el tope; el texto se reenvía idéntico; con un OK o con el radio de vuelta en Operational, lo pendiente sale de inmediato | A, P | UT-PA-02, IT-12 | JDR / JPV | ✅ 08-dic |
+| **WL-PUN-06** OK / ERR en el punto | `OK` → confirmado con radicado; `ERR` → rechazado sin reintento; el eco y otros puntos no cuentan | A, P | UT-PA-02, UT-PT-02 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-07** Límite de reportes | 5 × 201 y luego 429 con `Retry-After`; otro celular sí puede enviar | A, P | UT-PA-03, SG-02 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-08** Validación | Los 6 casos inválidos → 422 | A | UT-PA-03 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-09** Inicio de sesión | 6.º fallo → 429; la clave correcta entra desde otra IP; sesión > 12 h → 401 | A, P | UT-PA-03, SG-03 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-10** Privacidad | Sin sesión, `/api/reports/public` no existe y `/api/reports/{id}` solo da el estado de entrega; Policía solo ve sus reportes y sus estadísticas | A, P | UT-PA-03, SG-04 | JDR / JPV | ❌ Defecto 37 |
+| **WL-PUN-11** Firewall | El firewall carga antes que `hostapd`; desde el AP, SSH (22) y 111 no responden y el portal sí | I, P | SG-01 | JDR / JPV | ✅ 05-dic |
+| **WL-PUN-12** Estado del punto | `/api/health` muestra 0 clientes sin celulares y 1 con un celular conectado | D | IT-15 | JDR / JPV | ✅ 05-dic |
 
 ---
 
