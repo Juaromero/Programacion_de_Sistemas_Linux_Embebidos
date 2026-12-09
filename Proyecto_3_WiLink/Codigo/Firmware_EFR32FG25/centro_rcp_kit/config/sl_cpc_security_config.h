@@ -36,7 +36,7 @@
 // <h>CPC Security Configuration
 
 // <q SL_CPC_SECURITY_ENABLED> Enable encryption using the security endpoint
-// <i> Default: 0
+// <i> Default: 0 — [T10] WILINK: 1 = CPC cifrado
 #define SL_CPC_SECURITY_ENABLED    1
 
 // <o SL_CPC_SECURITY_BINDING_KEY_METHOD> Binding key method
@@ -45,7 +45,7 @@
 // <SL_CPC_SECURITY_BINDING_KEY_ECDH=> The key is exchanged using the Elliptic-curve Diffie-Hellman algorithm
 // <SL_CPC_SECURITY_BINDING_KEY_PLAINTEXT_SHARE=> The key is plaintext key share. The host sends its encryption key to the secondary
 // <SL_CPC_SECURITY_BINDING_KEY_NONE=> No binding key is provided
-// <i> Default: SL_CPC_SECURITY_BINDING_KEY_ECDH
+// <i> Default: SL_CPC_SECURITY_BINDING_KEY_ECDH — [T10] binding por ECDH
 #define SL_CPC_SECURITY_BINDING_KEY_METHOD SL_CPC_SECURITY_BINDING_KEY_ECDH
 
 // </h>

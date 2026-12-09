@@ -62,13 +62,13 @@
 #define SL_CPC_DRV_UART_VCOM_TX_QUEUE_SIZE            2
 
 // <o SL_CPC_DRV_UART_VCOM_BAUDRATE> EUSART Baudrate
-// <i> Default: 115200
+// <i> Default: 115200 — [T9] WILINK usa 921600 (igual que cpcd.conf). Pines: TX PA08, RX PA09, CTS PA10, RTS PA00
 #define SL_CPC_DRV_UART_VCOM_BAUDRATE              921600
 
 // <o SL_CPC_DRV_UART_VCOM_FLOW_CONTROL_TYPE> Flow control
 // <eusartHwFlowControlNone=> None
 // <eusartHwFlowControlCtsAndRts=> CTS/RTS
-// <i> Default: eusartHwFlowControlCtsAndRts
+// <i> Default: eusartHwFlowControlCtsAndRts — [T9] CTS/RTS (cpcd.conf: uart_hardflow: true)
 #define SL_CPC_DRV_UART_VCOM_FLOW_CONTROL_TYPE eusartHwFlowControlCtsAndRts
 // </h>
 

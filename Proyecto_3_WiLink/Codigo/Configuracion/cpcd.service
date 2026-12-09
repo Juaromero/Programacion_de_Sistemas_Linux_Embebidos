@@ -1,10 +1,10 @@
-# WILINK v2 — cpcd: habla con el kit Silicon Labs (RCP) por USB.
+# WILINK v2 — cpcd: habla con el kit Silicon Labs (RCP) por USB.  [T10/T12]
 # Se instala en /etc/systemd/system/cpcd.service
 # No se arranca solo: lo levanta wisun-borderrouter.service cuando se inicia la red.
 
 [Unit]
 Description=CPC daemon (kit Silicon Labs RCP) - WILINK v2
-# Atado al kit: si se desconecta el USB, cpcd se detiene limpio (y con él wsbrd).
+# Atado al kit: si se desconecta el USB, cpcd se detiene limpio (y con él wsbrd).  [T9/T12]
 BindsTo=dev-serial-by\x2did-usb\x2dSilicon_Labs_J\x2dLink_Pro_OB_border_router_000440331480\x2dif00.device
 After=dev-serial-by\x2did-usb\x2dSilicon_Labs_J\x2dLink_Pro_OB_border_router_000440331480\x2dif00.device
 
@@ -12,9 +12,9 @@ After=dev-serial-by\x2did-usb\x2dSilicon_Labs_J\x2dLink_Pro_OB_border_router_000
 Type=simple
 ExecStart=/usr/local/bin/cpcd --conf /usr/local/etc/cpcd.conf
 # cpcd tarda ~0.4 s en conectarse al kit; sin esta espera wsbrd arranca antes y falla
-# la primera vez ("cpc_init: Connection refused"). systemd no da cpcd por listo hasta que pase.
+# la primera vez ("cpc_init: Connection refused"). systemd no da cpcd por listo hasta que pase.  [T12]
 ExecStartPost=/bin/sleep 2
-# cpcd.conf usa ~/.cpcd/binding.key: como root, ~ = /root (igual que con sudo)
+# cpcd.conf usa ~/.cpcd/binding.key: como root, ~ = /root (igual que con sudo)  [T10]
 Environment=HOME=/root
 Restart=on-failure
 RestartSec=3

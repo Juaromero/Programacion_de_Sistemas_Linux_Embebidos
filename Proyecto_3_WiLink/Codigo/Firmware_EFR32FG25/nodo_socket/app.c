@@ -46,18 +46,18 @@
 // es la ubicación de los equipos (margen de señal por salto), no un filtro.
 
 // Minutos sin contacto con el centro antes de buscar otra red (por defecto 60).
-#define WILINK_PAN_TIMEOUT_M          10
+#define WILINK_PAN_TIMEOUT_M          10  // [T7] 10 min sin oír su PAN → vuelve a buscar red
 // 0 = al arrancar, volver a buscar padre en vez de reutilizar el de la
 // conexión anterior; además el stack no carga de NVM los padres viejos
 // (7-dic: tras reiniciarlo, d0de volvió a su padre viejo sin evaluar a los
 // repetidores).
-#define WILINK_ALLOW_DISCOVERY_SKIP   0
+#define WILINK_ALLOW_DISCOVERY_SKIP   0  // [T7] al arrancar, busca padre de nuevo (no reutiliza el viejo)
 // Segundos que el padre guarda el registro de la dirección del radio (por
 // defecto 2220 s = 37 min). El radio renueva el registro antes de que venza
 // y así comprueba que su padre sigue vivo: con 37 min, al caer el padre el
 // radio tardaba ~36 min en notarlo (8-dic, IT-05). Con 300 s debería notarlo
 // en minutos y escoger otro padre por RPL («refresco agresivo» de ruta).
-#define WILINK_REGISTRATION_LIFETIME_S 300
+#define WILINK_REGISTRATION_LIFETIME_S 300  // [T7/T11] registro con el padre 300 s (defecto 2220 s, falla F4)
 
 // -----------------------------------------------------------------------------
 //                          Static Function Declarations
@@ -82,10 +82,10 @@ void app_task(void *args)
 
   // ajustes de WILINK antes de unirse (no se guardan en NVM: se aplican en
   // cada arranque)
-  wilink_ajustes_padre();
+  wilink_ajustes_padre();  // [T7] ajustes propios ANTES de unirse a la red
 
   // connect to the wisun network
-  sl_wisun_app_core_util_connect_and_wait();
+  sl_wisun_app_core_util_connect_and_wait();  // [T6/T11] se une a la red (descubrir → EAPOL → DHCPv6 → RPL)
 
   while (1) {
     ///////////////////////////////////////////////////////////////////////////
@@ -105,17 +105,17 @@ static void wilink_ajustes_padre(void)
   uint8_t discovery_skip = WILINK_ALLOW_DISCOVERY_SKIP;
   uint16_t registration_lifetime = WILINK_REGISTRATION_LIFETIME_S;
 
-  ret = sl_wisun_set_option(SL_WISUN_OPTION_PAN_TIMEOUT_M,
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_PAN_TIMEOUT_M,  // [T7] aplica el PAN timeout
                             &pan_timeout, sizeof(pan_timeout));
   printf("[WILINK] PAN timeout = %u min: %s (0x%04" PRIx32 ")\n",
          pan_timeout, ret == SL_STATUS_OK ? "OK" : "ERROR", (uint32_t) ret);
 
-  ret = sl_wisun_set_option(SL_WISUN_OPTION_ALLOW_DISCOVERY_SKIP,
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_ALLOW_DISCOVERY_SKIP,  // [T7] aplica la búsqueda de padre nueva
                             &discovery_skip, sizeof(discovery_skip));
   printf("[WILINK] reutilizar padre anterior = %u: %s (0x%04" PRIx32 ")\n",
          discovery_skip, ret == SL_STATUS_OK ? "OK" : "ERROR", (uint32_t) ret);
 
-  ret = sl_wisun_set_option(SL_WISUN_OPTION_REGISTRATION_LIFETIME_S,
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_REGISTRATION_LIFETIME_S,  // [T7] aplica el tiempo de registro
                             &registration_lifetime,
                             sizeof(registration_lifetime));
   printf("[WILINK] registro con el padre = %u s: %s (0x%04" PRIx32 ")\n",

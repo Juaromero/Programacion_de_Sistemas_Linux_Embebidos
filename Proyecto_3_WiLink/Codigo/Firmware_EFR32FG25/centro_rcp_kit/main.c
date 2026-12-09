@@ -33,11 +33,11 @@
 int main(void)
 {
   // Initialize Silicon Labs device, system, service(s) and protocol stack(s).
-  sl_main_second_stage_init();
+  sl_main_second_stage_init();  // [T8] RCP: inicia radio, MAC y CPC secundario (todo viene de los componentes del .slcp, sin código propio)
 
   app_init();
 
   while (sl_main_start_task_should_continue()) {
-    app_process_action();
+    app_process_action();  // [T8] el RCP solo atiende órdenes de wsbrd que llegan por CPC
   }
 }

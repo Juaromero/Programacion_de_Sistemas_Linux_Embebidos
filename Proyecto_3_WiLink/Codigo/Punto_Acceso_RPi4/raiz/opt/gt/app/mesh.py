@@ -8,8 +8,8 @@ Protocolo del firmware (115200 8N1, sin control de flujo):
 
     wisun get wisun                                   -> estado y IPv6 del nodo
     wisun ping <ipv6>                                 -> prueba de ruta
-    wisun udp_client                                  -> abre socket, muestra <id>
-    wisun socket_write <id> <ipv6> <puerto> <texto>    -> envia
+    wisun udp_client                                  -> abre socket, muestra <id>  [T13]
+    wisun socket_write <id> <ipv6> <puerto> <texto>    -> envia  [T13]
     wisun socket_read <id>                            -> lee respuestas
 
 Estados de entrega en la columna `sync_state`:
@@ -38,9 +38,9 @@ PORT = os.environ.get("GT_MESH_PORT", "/dev/ttyUSB0")
 BAUD = int(os.environ.get("GT_MESH_BAUD", "115200"))
 # La direccion real vive en /etc/gt/gt.env; esto es solo el respaldo.
 CENTER_IP = os.environ.get(
-    "GT_MESH_CENTER_IP", "fd12:3456::b635:22ff:fe98:2361"
+    "GT_MESH_CENTER_IP", "fd12:3456::b635:22ff:fe98:2361"  # [T2/T13] IPv6 del centro (tun0 del PC, termina en el EUI-64 del kit …2361)
 )
-CENTER_PORT = int(os.environ.get("GT_MESH_CENTER_PORT", "1234"))
+CENTER_PORT = int(os.environ.get("GT_MESH_CENTER_PORT", "1234"))  # [T13/T14] puerto UDP del receptor del centro
 POINT_NAME = os.environ.get("GT_POINT_NAME", "LaNubia")
 # Contrato con el centro: mensaje <= 180 bytes (la linea de consola admite 256
 # y "wisun socket_write N <ipv6> 1234 " ya ocupa ~60).

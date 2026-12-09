@@ -31,10 +31,10 @@ from wisun_nodos import NOMBRES
 
 ETAPAS = ["oído", "pide cfg", "autentic.", "dhcp", "registro", "datos", "CONECTADO"]
 
-RE_MAC = re.compile(r"rx-15\.4 (\S+)\s+src:((?:[0-9a-f]{2}:){7}[0-9a-f]{2})")
-RE_DHCP = re.compile(r"dhcp: rx \S+\s+src=\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})$")
-RE_ARO = re.compile(r"rx-icmp ns w/ aro src:fd12:\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})$")
-RE_DAO = re.compile(r"rpl: transit new\s+target=fd12:\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})/128")
+RE_MAC = re.compile(r"rx-15\.4 (\S+)\s+src:((?:[0-9a-f]{2}:){7}[0-9a-f]{2})")  # [T11] «oído»: primera trama 802.15.4 del radio
+RE_DHCP = re.compile(r"dhcp: rx \S+\s+src=\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})$")  # [T11] DHCPv6: pide su IPv6
+RE_ARO = re.compile(r"rx-icmp ns w/ aro src:fd12:\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})$")  # [T11] registro ARO de su dirección con el padre
+RE_DAO = re.compile(r"rpl: transit new\s+target=fd12:\S*?([0-9a-f]{1,4}:[0-9a-f]{1,4})/128")  # [T11] DAO de RPL: el centro aprendió su ruta
 
 
 def id_de_ip(cola):
@@ -64,7 +64,7 @@ def main():
                                        datetime.time.fromisoformat(args.desde)).timestamp()
         lineas = []
         for l in leer_log(args.desde):
-            if l[0] > t0 + 1 and "Wi-SUN Border Router is ready" in l[2]:
+            if l[0] > t0 + 1 and "Wi-SUN Border Router is ready" in l[2]:  # [T11] segundo 0 = wsbrd listo
                 break                        # wsbrd se reinició: lo que sigue es otro arranque
             lineas.append(l)
         origen = f"desde las {args.desde}"

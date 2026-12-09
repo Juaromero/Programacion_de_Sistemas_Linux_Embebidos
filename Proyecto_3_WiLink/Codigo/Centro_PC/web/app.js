@@ -2,10 +2,10 @@
 /* Centro WILINK — panel sencillo: las emergencias llegan "sin ver" y se marcan "Visto" con un clic.
    Sin librerías, sin internet. */
 
-const TARDE_SEG = 2 * 60;
+const TARDE_SEG = 2 * 60;  // [T17] cronómetro en ámbar a los 2 min (rojo a los 5: DEMORA_SEG de centro.py)
 
 const $ = (id) => document.getElementById(id);
-const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>  // [T17] seguridad: escapa el texto del ciudadano (evita XSS)
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let desfase = 0, datos = null, conocidos = null, sonido = false, audio = null;
@@ -58,7 +58,7 @@ function marcarEnlace(estado) {
 
 /* ── Fallas que impiden recibir emergencias: franja roja a todo lo ancho ── */
 const horaSeg = (ms) => new Date(ms).toLocaleTimeString("es-CO", { hour12: false });
-function fallas() {
+function fallas() {  // [T17] alertas: kit desconectado, red apagada, sin conexión con centro.py
   const f = [];
   if (caidoDesde) {
     f.push({ titulo: `Sin conexión con el centro desde las ${horaSeg(caidoDesde)}`,
@@ -91,7 +91,7 @@ function pintarAlertas() {
 
 async function cargarSalud() {
   try {
-    salud = await api("/api/salud");
+    salud = await api("/api/salud");  // [T18] estado de kit, cpcd, wsbrd y tun0
     if (caidoDesde && fuente && fuente.readyState === EventSource.OPEN) marcarEnlace("vivo");
     else pintarAlertas();
   } catch (e) {
@@ -103,18 +103,18 @@ async function cargarSalud() {
 let fuente = null;
 function conectarEventos() {
   if (fuente) fuente.close();
-  fuente = new EventSource(`/api/eventos?pin=${encodeURIComponent(pin())}`);
-  fuente.addEventListener("cambio", () => { marcarEnlace("vivo"); cargar(); });
+  fuente = new EventSource(`/api/eventos?pin=${encodeURIComponent(pin())}`);  // [T16] abre la conexión SSE con centro.py
+  fuente.addEventListener("cambio", () => { marcarEnlace("vivo"); cargar(); });  // [T16] llegó algo nuevo → vuelve a pedir los datos
   fuente.onopen = () => marcarEnlace("vivo");
   // EventSource reintenta solo: un corte de un par de segundos no se anuncia como falla.
-  fuente.onerror = () => setTimeout(() => {
+  fuente.onerror = () => setTimeout(() => {  // [T16] EventSource reconecta solo; tras 4 s se marca «caído»
     if (fuente.readyState !== EventSource.OPEN) marcarEnlace("caido");
   }, 4000);
 }
 
 async function cargar() {
   try {
-    const d = await api("/api/estado");
+    const d = await api("/api/estado");  // [T16] pide todos los datos del panel
     desfase = d.ahora - Date.now() / 1000;
     const llegan = conocidos ? d.sin_ver.filter((r) => !conocidos.has(r.n)) : [];
     datos = d;
@@ -138,7 +138,7 @@ function pintarTodo(previos) {
 }
 
 function espera(r) {
-  const seg = ahora() - r.recibido_en;
+  const seg = ahora() - r.recibido_en;  // [T17] cuánto lleva esperando el reporte
   const clase = seg >= datos.demora_seg ? "vencida" : seg >= TARDE_SEG ? "tarde" : "";
   return { texto: duracion(seg), clase };
 }
@@ -150,10 +150,10 @@ function donde(r) {
 }
 
 // La prioridad se dice con texto además del color (no depender solo del color).
-const NIVEL = { 1: "Crítica", 2: "Alta", 3: "Media", 4: "Baja" };
+const NIVEL = { 1: "Crítica", 2: "Alta", 3: "Media", 4: "Baja" };  // [T17] prioridad escrita, no solo con color
 const MUCHAS = new Set(["6 a 15 personas", "Más de 15 personas"]);   // C3 y C4 (formato.CANTIDADES)
 
-function tarjeta(r, esNueva) {
+function tarjeta(r, esNueva) {  // [T17] dibuja la tarjeta de cada emergencia
   const k = espera(r);
   const que = esc(r.situacion || r.nombre_tipo);
   const personas = r.cantidad
@@ -294,7 +294,7 @@ async function cargarRed() {
 async function cambiar(n, estado, boton) {
   boton.disabled = true;
   try {
-    await api(`/api/reportes/${n}/estado`, { method: "POST", headers: { "Content-Type": "application/json" },
+    await api(`/api/reportes/${n}/estado`, { method: "POST", headers: { "Content-Type": "application/json" },  // [T16] botón «Visto» → POST a la API
       body: JSON.stringify({ estado }) });
   } catch (e) {
     boton.disabled = false;
@@ -313,7 +313,7 @@ $("sin-ver").addEventListener("click", (ev) => {
 });
 
 /* ── Teclado: V = marcar vista la primera (la más urgente) · Z = deshacer la última que marqué ── */
-document.addEventListener("keydown", (ev) => {
+document.addEventListener("keydown", (ev) => {  // [T17] atajos: V = visto, Z = deshacer
   if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
   if (ev.target.closest("input, textarea, select, dialog") || caidoDesde || !datos) return;
   const k = ev.key.toLowerCase();
@@ -340,7 +340,7 @@ $("vistos").addEventListener("click", (ev) => {
 /* ── Sonido ─────────────────────────────────────────────────────
    critica: 3 pitidos agudos · normal: 1 pitido · falla: 2 tonos graves que bajan.
    Mientras haya algo sin ver, se repite un recordatorio (las alarmas no se apagan solas). */
-const SONIDOS = {
+const SONIDOS = {  // [T17] crítica (3 pitidos), normal (1), falla de red (2 tonos)
   critica: [[0, 880], [0.3, 880], [0.6, 880]],
   normal: [[0, 880]],
   falla: [[0, 660], [0.35, 440], [0.9, 660], [1.25, 440]],
@@ -348,7 +348,7 @@ const SONIDOS = {
 let ultimoSonido = 0;
 function pitar(tipo) {
   if (!sonido) return;
-  audio = audio || new AudioContext();
+  audio = audio || new AudioContext();  // [T17] el pitido lo genera el navegador (sin archivos de audio)
   ultimoSonido = Date.now();
   for (const [t, f] of SONIDOS[tipo] || SONIDOS.normal) {
     const o = audio.createOscillator(), g = audio.createGain();
@@ -358,7 +358,7 @@ function pitar(tipo) {
     o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.3);
   }
 }
-function recordar() {
+function recordar() {  // [T17] repite el aviso mientras haya críticas sin ver
   if (!sonido || !datos) return;
   const pasado = (Date.now() - ultimoSonido) / 1000;
   if (fallas().some((a) => !a.ambar)) { if (pasado >= RECORDAR_FALLA_SEG) pitar("falla"); return; }
@@ -379,9 +379,9 @@ $("activar-sonido").addEventListener("click", () => ponerSonido(true));
 $("buscar-salvo").addEventListener("input", () => datos && pintarSalvo());
 
 /* ── Arranque ───────────────────────────────────────────────── */
-setInterval(actualizarRelojes, 1000);
-setInterval(cargarRed, 60000);
-setInterval(cargarSalud, 10000);
+setInterval(actualizarRelojes, 1000);  // [T17] cronómetros cada 1 s
+setInterval(cargarRed, 60000);  // [T18] radios de la malla cada 60 s
+setInterval(cargarSalud, 10000);  // [T18] salud del centro cada 10 s
 setInterval(recordar, 5000);
 conectarEventos();
 cargar();

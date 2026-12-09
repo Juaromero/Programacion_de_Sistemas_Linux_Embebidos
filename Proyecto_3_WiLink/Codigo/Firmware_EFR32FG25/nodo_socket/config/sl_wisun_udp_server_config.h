@@ -35,7 +35,7 @@
 // <h> Wi-SUN UDP Server configuration
 // <o SL_WISUN_UDP_SERVER_PORT> UDP Server port
 // <i> Default: 1234
-// <i> This is the port number where UDP server is listening
+// <i> This is the port number where UDP server is listening — [T6] eco UDP del radio (no es el receptor del centro)
 // <1-65536>
 #define SL_WISUN_UDP_SERVER_PORT                    1234U
 

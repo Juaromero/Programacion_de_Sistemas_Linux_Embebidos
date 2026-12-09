@@ -35,7 +35,7 @@
 // <h> Wi-SUN TCP Server configuration
 // <o SL_WISUN_TCP_SERVER_PORT> TCP Server port
 // <i> Default: 4567
-// <i> This is the port number where TCP server is listening
+// <i> This is the port number where TCP server is listening — [T6] eco TCP del radio
 // <1-65536>
 #define SL_WISUN_TCP_SERVER_PORT                    4567U
 

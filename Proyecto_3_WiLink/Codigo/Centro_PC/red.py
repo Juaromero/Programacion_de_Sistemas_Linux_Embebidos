@@ -15,7 +15,7 @@ NOMBRES = {
     "d0de": "Punto de acceso (Juan David)",
 }
 PREFIJO = "fd12:3456::"
-BUS = ["busctl", "--system", "--json=short", "get-property", "com.silabs.Wisun.BorderRouter",
+BUS = ["busctl", "--system", "--json=short", "get-property", "com.silabs.Wisun.BorderRouter",  # [T18] pregunta a wsbrd por D-Bus (busctl) qué radios conoce
        "/com/silabs/Wisun/BorderRouter", "com.silabs.Wisun.BorderRouter"]
 
 
@@ -28,7 +28,7 @@ _cerrojo = threading.Lock()
 
 
 def _ping(ip):
-    r = subprocess.run(["ping", "-6", "-c", "3", "-i", "0.5", "-W", "3", ip], capture_output=True, text=True)
+    r = subprocess.run(["ping", "-6", "-c", "3", "-i", "0.5", "-W", "3", ip], capture_output=True, text=True)  # [T18] ping IPv6 por tun0 para saber si el radio responde AHORA
     if r.returncode != 0:
         return None
     for linea in r.stdout.splitlines():
@@ -48,7 +48,7 @@ def _revisar(ips):
         return {ip: _vivos[ip] for ip in ips}
 
 
-KIT = "/dev/serial/by-id/usb-Silicon_Labs_J-Link_Pro_OB_border_router_000440331480-if00"
+KIT = "/dev/serial/by-id/usb-Silicon_Labs_J-Link_Pro_OB_border_router_000440331480-if00"  # [T9/T18] nombre fijo del puerto USB del kit
 
 
 def _servicio(nombre):
@@ -60,18 +60,18 @@ def _servicio(nombre):
         return "desconocido"
 
 
-def salud():
+def salud():  # [T18] estado rápido del centro (el panel lo pide cada 10 s)
     """Estado rápido de lo que necesita el centro para recibir reportes. Barato: se consulta cada 10 s."""
     return {
-        "kit": os.path.exists(KIT),                         # kit RCP conectado por USB
+        "kit": os.path.exists(KIT),                         # kit RCP conectado por USB · [T9]
         "cpcd": _servicio("cpcd"),
         "wsbrd": _servicio("wisun-borderrouter"),
-        "tun0": os.path.exists("/sys/class/net/tun0"),      # wsbrd terminó de arrancar
+        "tun0": os.path.exists("/sys/class/net/tun0"),      # wsbrd terminó de arrancar · [T11] existe tun0
     }
 
 
 def _leer(prop):
-    r = subprocess.run(BUS + [prop], capture_output=True, text=True, timeout=5)
+    r = subprocess.run(BUS + [prop], capture_output=True, text=True, timeout=5)  # [T18] lee una propiedad D-Bus de wsbrd (Nodes o RoutingGraph)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip() or "wsbrd no responde")
     return json.loads(r.stdout)["data"]
@@ -83,21 +83,21 @@ def _hex(mac):
 
 def _iid(mac):
     b = list(mac)
-    b[0] ^= 0x02
+    b[0] ^= 0x02  # [T3b] EUI-64 → IPv6: se invierte el bit 0x02 (4c → 4e)
     return bytes(b)
 
 
 def leer():
     """Devuelve {"radios": [...]} o {"error": "..."} si wsbrd no está disponible."""
     # Si wsbrd está apagado NO se consulta su D-Bus: la activación por D-Bus lo volvería a encender solo.
-    if _servicio("wisun-borderrouter") != "active":
+    if _servicio("wisun-borderrouter") != "active":  # [T12/T18] si wsbrd está apagado no se consulta D-Bus (lo volvería a encender)
         return {"error": "la red Wi-SUN (wsbrd) está apagada"}
     try:
-        nodos = _leer("Nodes")
+        nodos = _leer("Nodes")  # [T18] lista de radios que conoce wsbrd
     except Exception as e:                                  # wsbrd apagado, sin permisos, etc.
         return {"error": f"No se pudo leer la red de wsbrd: {e}"}
     try:
-        grafo = _leer("RoutingGraph")
+        grafo = _leer("RoutingGraph")  # [T11/T18] árbol RPL: quién es el padre de quién (saltos)
     except Exception:
         grafo = []
 
@@ -115,7 +115,7 @@ def leer():
         v = lambda k: p.get(k, {}).get("data")
         ident = _hex(mac)[-4:]
         iid = _iid(mac)
-        ip = PREFIJO + ":".join("%x" % (iid[i] << 8 | iid[i + 1]) for i in range(0, 8, 2))
+        ip = PREFIJO + ":".join("%x" % (iid[i] << 8 | iid[i + 1]) for i in range(0, 8, 2))  # [T3b] IPv6 del radio = fd12:3456:: + EUI-64 modificado
         es_br = mac == br
         saltos, actual, vistos = 0, mac, set()
         while _hex(actual) in padre and _hex(actual) not in vistos and padre[_hex(actual)] is not None:
@@ -139,7 +139,7 @@ def leer():
             "senal": v("rsl"),
             "ip": ip,
         })
-    estado = _revisar([r["ip"] for r in radios if r["papel"] != "Centro"])
+    estado = _revisar([r["ip"] for r in radios if r["papel"] != "Centro"])  # [T18] ping a cada radio, como mucho una vez por minuto
     for r in radios:
         if r["papel"] == "Centro":
             r["en_linea"], r["ping_ms"], r["revisado"] = True, None, time.time()

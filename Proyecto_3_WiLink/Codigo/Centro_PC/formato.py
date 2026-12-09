@@ -20,10 +20,10 @@ El centro acepta DOS formatos de reporte (texto UDP, puerto 1234):
 Lo que no cumple ninguno de los dos se guarda como "mensaje libre" (por ejemplo 'Hola_centro').
 """
 
-PUERTO = 1234
+PUERTO = 1234  # [T13/T14] puerto UDP acordado con el punto (mesh.py: CENTER_PORT)
 
 # Tipo interno del centro -> (nombre en pantalla, categoría CAP 1.2, prioridad: 1 = más urgente)
-TIPOS = {
+TIPOS = {  # [T13] tipo → nombre, categoría CAP 1.2 y prioridad (1 = más urgente)
     "R": ("Rescate", "Rescue", 1),
     "S": ("Salud", "Health", 1),
     "F": ("Incendio", "Fire", 1),
@@ -35,7 +35,7 @@ TIPOS = {
 TIPO_A_SALVO = "B"
 
 # Opciones del formulario del punto de encuentro (INTERFAZ_PUNTO_ENCUENTRO.md)
-SITUACIONES = {   # código del formulario -> (tipo interno, texto que vio el ciudadano)
+SITUACIONES = {   # código del formulario -> (tipo interno, texto que vio el ciudadano) · [T13] códigos T1…T7
     "T1": ("S", "Personas heridas / atención médica"),
     "T2": ("R", "Personas atrapadas / rescate"),
     "T3": ("F", "Incendio / fuga de gas"),
@@ -52,7 +52,7 @@ CANTIDADES = {
     "C4": "Más de 15 personas",
 }
 # Con muchas personas afectadas, el reporte sube un nivel de prioridad (nunca por encima de 1).
-CANTIDAD_SUBE_PRIORIDAD = {"C3", "C4"}
+CANTIDAD_SUBE_PRIORIDAD = {"C3", "C4"}  # [T13] C3/C4 (6 o más personas) suben un nivel
 
 # Cada punto de encuentro tiene sus propios sectores (S1..S5). Agregar aquí los puntos nuevos.
 PUNTOS = {
@@ -79,7 +79,7 @@ def es_prueba(punto: str) -> bool:
 
 
 LIMITES = {"punto": 20, "ubicacion": 80, "nombre": 35, "referencia": 40, "detalle": 80}
-MAX_BYTES = 256
+MAX_BYTES = 256  # [T13] mensajes más grandes se rechazan (el punto envía ≤ 180 bytes)
 
 
 class MensajeInvalido(ValueError):
@@ -123,10 +123,10 @@ def _completar(rep: dict) -> dict:
     return rep
 
 
-def _formato_barras(crudo: str) -> dict:
+def _formato_barras(crudo: str) -> dict:  # [T13] EL CORAZÓN DEL PROTOCOLO: parte por '|' y valida cada campo
     """PUNTO|turno|Tn|Cn|Sn|nombre|referencia|detalle (los dos últimos pueden faltar o venir cortados)."""
     sep = "|"
-    p = [x.strip() for x in crudo.split(sep)]
+    p = [x.strip() for x in crudo.split(sep)]  # [T13] separa los campos por '|'
     if len(p) < 6:
         raise MensajeInvalido(f"tiene {len(p)} campos, se esperaban al menos 6 "
                               "(PUNTO|turno|Tn|Cn|Sn|nombre|referencia|detalle)",
@@ -177,7 +177,7 @@ def _formato_punto_y_coma(crudo: str) -> dict:
     })
 
 
-def interpretar(datos: bytes):
+def interpretar(datos: bytes):  # [T13] puerta de entrada: formato '|', ';' o texto libre
     """Devuelve un dict con el reporte, o None si es un mensaje libre.
 
     Lanza MensajeInvalido si tiene forma de reporte pero algo está mal.
@@ -192,17 +192,17 @@ def interpretar(datos: bytes):
     return None
 
 
-def radicado(tabla: str, n: int) -> str:
+def radicado(tabla: str, n: int) -> str:  # [T13] radicado CR-0007 (reportes) o AS-0003 (a salvo)
     """Código del centro que se devuelve al punto y se muestra en el panel."""
     return ("AS-" if tabla == "a_salvo" else "CR-") + f"{n:04d}"
 
 
-def respuesta_ok(rep: dict, codigo: str) -> bytes:
+def respuesta_ok(rep: dict, codigo: str) -> bytes:  # [T13] arma OK|PUNTO|turno|CR-xxxx
     s = rep["separador"]
     return f"OK{s}{rep['punto']}{s}{rep['numero']}{s}{codigo}".encode()
 
 
-def respuesta_error(e: MensajeInvalido) -> bytes | None:
+def respuesta_error(e: MensajeInvalido) -> bytes | None:  # [T13] arma ERR|PUNTO|turno|motivo
     """Solo se responde si se sabe a qué reporte corresponde (punto y turno)."""
     if not e.punto or e.turno is None:
         return None

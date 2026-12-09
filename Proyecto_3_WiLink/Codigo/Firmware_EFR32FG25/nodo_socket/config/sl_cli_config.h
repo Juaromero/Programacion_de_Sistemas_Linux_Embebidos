@@ -57,7 +57,7 @@
 // <o SL_CLI_INPUT_BUFFER_SIZE> Size of input buffer <8-256>
 // <i> Default: 128
 // <i> Define the maximum number of input characters needed by a command,
-// <i> including the arguments.
+// <i> including the arguments. [T6/T13] WILINK: 256 para que quepa socket_write + reporte de 180 bytes
 #define SL_CLI_INPUT_BUFFER_SIZE           256
 
 // <o SL_CLI_OUTPUT_BUFFER_SIZE> Size of output buffer <8-256>

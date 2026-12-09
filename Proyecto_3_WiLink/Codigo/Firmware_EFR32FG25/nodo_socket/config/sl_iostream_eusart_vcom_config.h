@@ -40,7 +40,7 @@
 #define SL_IOSTREAM_EUSART_VCOM_ENABLE_HIGH_FREQUENCY        1
 
 // <o SL_IOSTREAM_EUSART_VCOM_BAUDRATE> Baud rate
-// <i> Default: 115200
+// <i> Default: 115200 — [T6] consola que usa la Pi: 115200, sin flujo, TX PA08 / RX PA09
 #define SL_IOSTREAM_EUSART_VCOM_BAUDRATE              115200
 
 // <o SL_IOSTREAM_EUSART_VCOM_PARITY> Parity mode to use

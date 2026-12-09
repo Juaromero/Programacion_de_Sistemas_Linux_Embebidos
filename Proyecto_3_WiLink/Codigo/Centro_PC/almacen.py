@@ -6,7 +6,7 @@ ejemplo, la Pi del punto se reinició y su contador volvió a 1), se guarda como
 con un aviso, para no perder ninguna emergencia.
 """
 
-import sqlite3
+import sqlite3  # [T15] SQLite viene con Python: un archivo, sin servidor
 import time
 
 from formato import TIPO_A_SALVO
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS secuencia (
     numero       INTEGER NOT NULL,
     huella       TEXT    NOT NULL,                   -- tipo|ubicacion|nombre
     recibido_en  REAL    NOT NULL,
-    PRIMARY KEY (punto, numero, huella)
+    PRIMARY KEY (punto, numero, huella)  -- [T15] la BASE prohíbe repetir punto+turno+huella → así se detectan duplicados
 );
 
 CREATE TABLE IF NOT EXISTS reportes (
@@ -88,7 +88,7 @@ CERRADOS = ("visto", "atendido", "descartado")
 AVISO_REPETIDO = "Número repetido con contenido distinto: puede que el punto se haya reiniciado"
 
 
-def huella(rep: dict) -> str:
+def huella(rep: dict) -> str:  # [T15] «firma» del contenido: tipo|ubicación|nombre|cantidad|detalle
     base = f"{rep['tipo']}|{rep['ubicacion']}|{rep['nombre']}"
     extra = f"{rep.get('cantidad', '')}|{rep.get('detalle', '')}"
     return base if extra == "|" else f"{base}|{extra}"
@@ -142,9 +142,9 @@ def _migrar_v1(con):
 def abrir(ruta: str) -> sqlite3.Connection:
     con = sqlite3.connect(ruta, isolation_level=None)   # autocommit; las transacciones se abren a mano
     con.row_factory = sqlite3.Row
-    con.execute("PRAGMA journal_mode=WAL")       # el panel puede leer mientras el receptor escribe
+    con.execute("PRAGMA journal_mode=WAL")       # el panel puede leer mientras el receptor escribe · [T15] WAL
     con.execute("PRAGMA synchronous=NORMAL")
-    con.execute("PRAGMA busy_timeout=5000")      # panel y receptor escriben a la vez sin chocar
+    con.execute("PRAGMA busy_timeout=5000")      # panel y receptor escriben a la vez sin chocar · [T15] espera hasta 5 s
     existe = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='secuencia'").fetchone()
     if existe and "huella" not in _columnas(con, "secuencia"):
         _migrar_v1(con)
@@ -158,21 +158,21 @@ def guardar_reporte(con, rep: dict, origen: str):
     ahora = time.time()
     tabla = "a_salvo" if rep["tipo"] == TIPO_A_SALVO else "reportes"
     h = huella(rep)
-    con.execute("BEGIN IMMEDIATE")
+    con.execute("BEGIN IMMEDIATE")  # [T15] transacción: se guarda todo o nada
     try:
         try:
-            con.execute("INSERT INTO secuencia (punto, numero, huella, recibido_en) VALUES (?,?,?,?)",
+            con.execute("INSERT INTO secuencia (punto, numero, huella, recibido_en) VALUES (?,?,?,?)",  # [T15] consultas con ? (parámetros): evitan inyección SQL
                         (rep["punto"], rep["numero"], h, ahora))
-        except sqlite3.IntegrityError:
+        except sqlite3.IntegrityError:  # [T15] la base se quejó: es un DUPLICADO
             # Mismo punto + número + contenido: es el mismo reporte que llega otra vez.
             fila = con.execute(f"SELECT n FROM {tabla} WHERE punto=? AND numero=? AND huella=?",
                                (rep["punto"], rep["numero"], h)).fetchone()
             if fila:
-                con.execute(f"UPDATE {tabla} SET recepciones = recepciones + 1 WHERE n=?", (fila["n"],))
+                con.execute(f"UPDATE {tabla} SET recepciones = recepciones + 1 WHERE n=?", (fila["n"],))  # [T15] solo cuenta cuántas veces llegó
             con.execute("COMMIT")
             return tabla, (fila["n"] if fila else None), True, ""
 
-        otro = con.execute("SELECT 1 FROM secuencia WHERE punto=? AND numero=? AND huella<>?",
+        otro = con.execute("SELECT 1 FROM secuencia WHERE punto=? AND numero=? AND huella<>?",  # [T15] mismo turno con otro contenido → nuevo, con aviso de reinicio del punto
                            (rep["punto"], rep["numero"], h)).fetchone()
         aviso = AVISO_REPETIDO if otro else ""
         if tabla == "a_salvo":
@@ -189,10 +189,10 @@ def guardar_reporte(con, rep: dict, origen: str):
                  rep["ubicacion"], rep["nombre"], rep.get("situacion", ""), rep.get("cantidad", ""),
                  rep.get("sector", ""), rep.get("referencia", ""), rep.get("detalle", ""),
                  ahora, origen, aviso))
-        con.execute("COMMIT")
+        con.execute("COMMIT")  # [T15] confirma la transacción
         return tabla, cur.lastrowid, False, aviso
     except Exception:
-        con.execute("ROLLBACK")
+        con.execute("ROLLBACK")  # [T15] si algo falló, se deshace: nunca queda un reporte a medias
         raise
 
 
@@ -202,7 +202,7 @@ def guardar_libre(con, texto: str, origen: str, nota: str = ""):
     return cur.lastrowid
 
 
-def huecos(con):
+def huecos(con):  # [T15] turnos faltantes por punto (llegaron 7 y 9 → [8])
     """Números faltantes por punto: {punto: [8, 12, ...]} (entre el menor y el mayor recibido)."""
     faltan = {}
     for fila in con.execute("SELECT punto, MIN(numero) a, MAX(numero) b, COUNT(DISTINCT numero) c"
@@ -227,7 +227,7 @@ def cambiar_estado(con, n: int, nuevo: str, por: str = "", nota: str = ""):
                     " atendido_por=CASE WHEN ?<>'' THEN ? ELSE atendido_por END,"
                     " notas=CASE WHEN ?<>'' THEN TRIM(notas || char(10) || ?) ELSE notas END WHERE n=?",
                     (nuevo, ahora, por, por, nota, nota, n))
-        con.execute("INSERT INTO historial (n, estado_antes, estado_nuevo, por, nota, en) VALUES (?,?,?,?,?,?)",
+        con.execute("INSERT INTO historial (n, estado_antes, estado_nuevo, por, nota, en) VALUES (?,?,?,?,?,?)",  # [T15] auditoría: quién cambió el estado y cuándo
                     (n, fila["estado"], nuevo, por, nota, ahora))
         con.execute("COMMIT")
     except Exception:

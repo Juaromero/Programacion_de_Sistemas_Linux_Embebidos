@@ -39,7 +39,7 @@ def filas(cursor):
     return [dict(f) for f in cursor.fetchall()]
 
 
-def firma(con):
+def firma(con):  # [T16] SSE: «firma» de la base; si cambia, se avisa al panel
     """Cambia cada vez que llega o cambia algo: sirve para avisar al panel en vivo."""
     a = con.execute("SELECT COUNT(*), COALESCE(MAX(n),0), COALESCE(MAX(cambiado_en),0),"
                     " COALESCE(SUM(recepciones),0) FROM reportes").fetchone()
@@ -57,7 +57,7 @@ PRUEBA = f"UPPER(punto) GLOB '{formato.PREFIJO_PRUEBA}*'"
 def estado_general(con):
     ahora = time.time()
     sin_ver = filas(con.execute(
-        f"SELECT * FROM reportes WHERE estado='nuevo' AND {REAL} ORDER BY prioridad, recibido_en"))
+        f"SELECT * FROM reportes WHERE estado='nuevo' AND {REAL} ORDER BY prioridad, recibido_en"))  # [T17] orden del panel: más urgente primero y, dentro, la más antigua
     vistos = filas(con.execute(
         f"SELECT * FROM reportes WHERE estado<>'nuevo' AND {REAL}"
         " ORDER BY COALESCE(cambiado_en, recibido_en) DESC LIMIT 40"))
@@ -100,12 +100,12 @@ class Panel(BaseHTTPRequestHandler):
         self.wfile.write(datos)
 
     def autorizado(self, consulta):
-        return not self.pin or self.headers.get("X-PIN", "") == self.pin or consulta.get("pin", [""])[0] == self.pin
+        return not self.pin or self.headers.get("X-PIN", "") == self.pin or consulta.get("pin", [""])[0] == self.pin  # [T16] PIN opcional (--pin); vacío = panel abierto a la red local
 
     def archivo(self, ruta):
         rel = "index.html" if ruta in ("/", "/index.html") else ruta.lstrip("/")
         destino = (WEB / rel).resolve()
-        if WEB not in destino.parents or not destino.is_file():
+        if WEB not in destino.parents or not destino.is_file():  # [T16] seguridad: solo sirve archivos de web/ (evita path traversal)
             return self.enviar(404, {"error": "no existe"})
         tipo = mimetypes.guess_type(destino.name)[0] or "application/octet-stream"
         if tipo.startswith("text/") or tipo.endswith("javascript"):
@@ -113,10 +113,10 @@ class Panel(BaseHTTPRequestHandler):
         cache = "public, max-age=86400" if rel.startswith("fonts/") else "no-store"
         return self.enviar(200, destino.read_bytes(), tipo, cache)
 
-    def eventos(self):
+    def eventos(self):  # [T16] SSE: conexión abierta que avisa en vivo al navegador
         """Server-Sent Events: avisa al panel cada vez que cambian los datos."""
         self.send_response(200)
-        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Content-Type", "text/event-stream")  # [T16] le dice al navegador que esto es SSE
         self.send_header("Cache-Control", "no-store")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
@@ -126,7 +126,7 @@ class Panel(BaseHTTPRequestHandler):
             while True:
                 actual = firma(con)
                 if actual != anterior:
-                    self.wfile.write(f"event: cambio\ndata: {json.dumps(actual)}\n\n".encode())
+                    self.wfile.write(f"event: cambio\ndata: {json.dumps(actual)}\n\n".encode())  # [T16] envía «cambio»: el panel pide /api/estado de nuevo
                     self.wfile.flush()
                     anterior = actual
                 if time.time() - ultimo_latido > 15:          # mantiene viva la conexión
@@ -142,19 +142,19 @@ class Panel(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
         consulta = urllib.parse.parse_qs(url.query)
-        if not url.path.startswith("/api/"):
+        if not url.path.startswith("/api/"):  # [T16] lo que no es /api/ son los archivos del panel (web/)
             return self.archivo(url.path)
         if not self.autorizado(consulta):
             return self.enviar(401, {"error": "pin"})
-        if url.path == "/api/eventos":
+        if url.path == "/api/eventos":  # [T16] API: conexión SSE
             return self.eventos()
-        if url.path == "/api/red":
+        if url.path == "/api/red":  # [T18] API: radios de la malla (red.py → D-Bus de wsbrd)
             return self.enviar(200, red.leer())
-        if url.path == "/api/salud":
+        if url.path == "/api/salud":  # [T18] API: kit USB, cpcd, wsbrd y tun0 vivos
             return self.enviar(200, red.salud())
         con = almacen.abrir(self.db)
         try:
-            if url.path == "/api/estado":
+            if url.path == "/api/estado":  # [T16] API: todo lo que muestra el panel (lee SQLite)
                 return self.enviar(200, estado_general(con))
             return self.enviar(404, {"error": "no existe"})
         finally:
@@ -164,7 +164,7 @@ class Panel(BaseHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         if not self.autorizado(urllib.parse.parse_qs(url.query)):
             return self.enviar(401, {"error": "pin"})
-        m = re.fullmatch(r"/api/reportes/(\d+)/estado", url.path)
+        m = re.fullmatch(r"/api/reportes/(\d+)/estado", url.path)  # [T16] API POST: marcar un reporte como «visto» o deshacer
         if not m:
             return self.enviar(404, {"error": "no existe"})
         try:
@@ -179,7 +179,7 @@ class Panel(BaseHTTPRequestHandler):
             return self.enviar(400, {"error": "se espera {\"estado\": \"visto\"} o \"nuevo\""})
         con = almacen.abrir(self.db)
         try:
-            almacen.cambiar_estado(con, int(m.group(1)), nuevo, por, nota)
+            almacen.cambiar_estado(con, int(m.group(1)), nuevo, por, nota)  # [T15] guarda el cambio y lo anota en la tabla historial
         except ValueError as e:
             return self.enviar(400, {"error": str(e)})
         except KeyError as e:
@@ -193,20 +193,20 @@ class Panel(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description="Centro de recepción WILINK: receptor UDP + panel web")
-    ap.add_argument("--db", default=str(AQUI / "reportes.db"), help="archivo SQLite")
-    ap.add_argument("--udp", type=int, default=formato.PUERTO, help="puerto UDP de los reportes (1234)")
-    ap.add_argument("--web", type=int, default=8080, help="puerto del panel (8080)")
+    ap.add_argument("--db", default=str(AQUI / "reportes.db"), help="archivo SQLite")  # [T15] archivo de la base SQLite (reportes.db)
+    ap.add_argument("--udp", type=int, default=formato.PUERTO, help="puerto UDP de los reportes (1234)")  # [T14] puerto UDP donde llegan los reportes (1234)
+    ap.add_argument("--web", type=int, default=8080, help="puerto del panel (8080)")  # [T16] puerto TCP del panel web (8080)
     ap.add_argument("--pin", default="", help="PIN para abrir el panel (vacío = sin PIN)")
     args = ap.parse_args()
     # Que cada línea del registro salga de inmediato aunque la salida vaya a un archivo o a systemd.
     sys.stdout.reconfigure(line_buffering=True)
 
-    sock = receptor.crear_socket(args.udp)
-    threading.Thread(target=lambda: asyncio.run(receptor.escuchar(args.db, sock)), daemon=True).start()
+    sock = receptor.crear_socket(args.udp)  # [T14] CONEXIÓN CON LA MALLA: abre UDP 1234 en IPv6; los reportes llegan por tun0 (wsbrd)
+    threading.Thread(target=lambda: asyncio.run(receptor.escuchar(args.db, sock)), daemon=True).start()  # [T14] el receptor corre en un hilo aparte, en paralelo con el panel
 
     Panel.db, Panel.pin = args.db, args.pin
     try:
-        web = ThreadingHTTPServer(("0.0.0.0", args.web), Panel)
+        web = ThreadingHTTPServer(("0.0.0.0", args.web), Panel)  # [T16] SE EXPONE EL PANEL: HTTP en 0.0.0.0:8080 (este PC y la red local)
     except OSError as e:
         raise SystemExit(f"\n❌ El puerto web {args.web} ya está en uso: probablemente el centro sigue corriendo."
                          f"\n   Ciérralo con Ctrl+C, o detenlo con:  sudo pkill -f centro.py\n   ({e})") from None
@@ -214,7 +214,7 @@ def main():
     print(f"{receptor.hora()} Panel de despacho en http://localhost:{args.web}"
           f"{'  (con PIN)' if args.pin else ''}. Ctrl+C para salir.", flush=True)
     try:
-        web.serve_forever()
+        web.serve_forever()  # [T16] atiende navegadores para siempre (un hilo por conexión)
     except KeyboardInterrupt:
         print("\nCentro detenido.")
 

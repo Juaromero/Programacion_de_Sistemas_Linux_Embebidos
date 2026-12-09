@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="barra">
+<header class="barra">  <!-- [T17] barra: conexión, sonido y reloj -->
   <div class="marca">
     <span class="logo">WILINK</span>
     <span class="lugar-centro">Centro de recepción<br><small>Bomberos Manizales, Estación Fundadores</small></span>
@@ -19,8 +19,8 @@
   </div>
 </header>
 
-<div id="alertas" class="alertas" role="alert" aria-live="assertive"></div>
-<div id="aviso-sonido" class="aviso-sonido">
+<div id="alertas" class="alertas" role="alert" aria-live="assertive"></div>  <!-- [T17] alertas de falla del centro -->
+<div id="aviso-sonido" class="aviso-sonido">  <!-- [T17] el navegador exige un clic para activar el sonido -->
   <span><b>El sonido está apagado.</b> No vas a oír cuando llegue una emergencia.</span>
   <button type="button" id="activar-sonido">Activar sonido</button>
 </div>
@@ -29,7 +29,7 @@
   <section class="principal">
     <div id="aviso-faltantes"></div>
 
-    <h1 class="titulo-sin-ver">Emergencias sin ver <span id="n-sin-ver" class="contador">0</span>
+    <h1 class="titulo-sin-ver">Emergencias sin ver <span id="n-sin-ver" class="contador">0</span>  <!-- [T17] cola principal, ordenada por prioridad -->
       <small class="atajos">Teclado: <kbd>V</kbd> marca la primera · <kbd>Z</kbd> deshace</small></h1>
     <div id="sin-ver" class="sin-ver" aria-live="polite"></div>
 
@@ -38,14 +38,14 @@
   </section>
 
   <aside class="lateral">
-    <section class="bloque">
+    <section class="bloque">  <!-- [T17] personas a salvo, con buscador -->
       <h2>Personas a salvo <span id="n-salvo" class="cuenta-lat">0</span></h2>
       <input type="search" id="buscar-salvo" placeholder="Buscar nombre o lugar" aria-label="Buscar persona a salvo">
       <ul id="lista-salvo" class="lista-salvo"></ul>
     </section>
 
     <section class="bloque">
-      <h2>Radios en la red</h2>
+      <h2>Radios en la red</h2>  <!-- [T18] radios de la malla (/api/red) -->
       <ul id="radios" class="radios"><li class="vacio-chico">Consultando la red…</li></ul>
       <p class="nota-bloque" id="nota-radios"></p>
     </section>
@@ -66,7 +66,7 @@
 
 <button type="button" id="mas-abajo" class="mas-abajo" hidden></button>
 
-<dialog id="dlg-pin" class="dialogo">
+<dialog id="dlg-pin" class="dialogo">  <!-- [T16] ventana del PIN (si centro.py se arranca con --pin) -->
   <form method="dialog" id="form-pin">
     <h2>PIN del centro</h2>
     <p class="dlg-texto">El panel muestra datos de personas. Escribe el PIN para verlo.</p>
