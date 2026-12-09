@@ -146,10 +146,6 @@ Punto **GT01 «LaNubia»**. Código, configuración y pasos de instalación en [
 - Para usar la consola del radio a mano hay que detener antes `gt-mesh` (`sudo systemctl stop gt-mesh`), porque ocupa la UART.
 - La Pi no tiene RTC ni internet: al encenderla, su hora puede estar mal. Ponerla en hora con `sudo date -s "…"`, o darle NTP desde el PC del centro.
 
-![Conexión Raspberry Pi 4 ↔ WS8858FLS por UART3](Imagenes/Conexion_RPi4_WS8858.jpg)
-
-*Conexión Raspberry Pi 4 ↔ WS8858FLS por UART3: pines documentados y su correspondencia en el diagrama. El enlace usa TX, RX, 3V3 y GND; el firmware no usa RTS/CTS.*
-
 ---
 
 ## 5. Bring-up (configuración inicial)
