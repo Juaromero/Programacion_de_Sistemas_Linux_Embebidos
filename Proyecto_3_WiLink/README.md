@@ -41,7 +41,9 @@ flowchart LR
 
 ## Video del funcionamiento
 
-> Pendiente: enlace al video ([Video/](Video/)).
+[▶ Ver el funcionamiento de WiLink en YouTube](https://youtube.com/shorts/Jsyuw-kYXtU?si=V9LVOOR9g2K0ob7B)
+
+*Demostración: celular → portal → malla Wi-SUN → centro de mando.*
 
 ## Integrantes
 
@@ -74,7 +76,7 @@ Actividades de cada uno en la [declaración de participación](Documentos/04_Dec
 | **Repositorio de GitHub con los códigos** | [Código fuente](Codigo/) · [instalación, bring-up y factory reset](INSTALACION.md) | Subidos: firmware, centro, punto de acceso (Pi 4), configuración, scripts y pruebas unitarias |
 | **Reporte de roles, actividades y aportes** | [Documento 4](Documentos/04_Declaracion_participacion.md) | Completo |
 | **Declaración de uso de IA** (momentos, mecanismos, propósitos, chats y verificación) | [Documento 5](Documentos/05_Declaracion_uso_IA.md) · [Documento 6: registro de conversaciones](Documentos/06_Registro_conversaciones.md) | Borrador |
-| **Video explicativo** | [Video/](Video/) | Pendiente |
+| **Video explicativo** | [YouTube](https://youtube.com/shorts/Jsyuw-kYXtU?si=V9LVOOR9g2K0ob7B) | Subido |
 
 ### Elementos mínimos del enunciado
 
