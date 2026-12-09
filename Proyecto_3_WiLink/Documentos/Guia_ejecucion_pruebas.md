@@ -43,7 +43,7 @@ Fecha y hora:   2026-12-05 15:40
 Implementó:     (quien hizo la función)
 Probó:          (quien ejecuta la prueba; distinto de quien la implementó)
 Equipos:        PC + kit 2361 (centro) · Pi 4 + d0de (punto LaNubia) · d0df (repetidor 1) · d117 (repetidor 2)
-Firmware:       wisun_rcp_centro.s37 (SHA256 07166137…) · nodo_socket.s37 (SHA256 d4193ee1…)
+Firmware:       wisun_rcp_centro.s37 (SHA256 07166137…) · nodo_socket.s37 (SHA256 3b9f8941…)
 Resultado:      Aprobada / Fallida / Parcial
 Valores:        (latencia, tiempos, intensidad de señal…)
 Observaciones:  (lo raro, lo que falló, lo que se repitió)

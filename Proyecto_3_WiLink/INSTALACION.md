@@ -112,7 +112,7 @@ rcp_trace = mac
 
 > Los certificados son los de ejemplo de Silicon Labs: sirven para el laboratorio, no para un despliegue real.
 
-> **Nombre de la red:** `WILINK`, igual en el centro y en **todos** los radios (`wisun set wisun.network_name WILINK` + `wisun save` en la consola de cada uno). Con el nombre de ejemplo `Wi-SUN Network` los radios se unían a otra red cercana. Detalles en [`Codigo/Configuracion/`](Codigo/Configuracion/README.md#nombre-de-la-red-wilink).
+> **Nombre de la red:** `WILINK`, igual en el centro y en **todos** los radios (`nodo_socket.s37` del 8-dic ya lo trae; en un radio con otro nombre: `wisun set wisun.network_name WILINK` + `wisun save` en su consola). Con el nombre de ejemplo `Wi-SUN Network` los radios se unían a otra red cercana. Detalles en [`Codigo/Configuracion/`](Codigo/Configuracion/README.md#nombre-de-la-red-wilink).
 
 ### 3.4 Programa del centro
 

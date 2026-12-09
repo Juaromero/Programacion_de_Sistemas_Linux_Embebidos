@@ -24,7 +24,7 @@ Toda la pila Wi-SUN corre en el chip, así que el radio funciona solo, con una b
 | `wisun socket_close <N>` | Cierra el socket |
 | `wisun disconnect` y `wisun join_fan11` | Sale de la red y vuelve a unirse |
 
-**Nunca usar `wisun reset`:** borra la configuración guardada del radio. La imagen `nodo_socket.s37` trae el nombre de ejemplo `Wi-SUN Network`: después de grabar un radio (o de un `wisun reset`) hay que ponerle `WILINK` y guardarlo, o se unirá a otra red cercana (defecto 38 del Documento 2). El protocolo completo está en el [Documento 3](../../../Documentos/03_Protocolo_Punto_Centro.md).
+**Nunca usar `wisun reset`:** borra la configuración guardada del radio. Desde el 8-dic la imagen `nodo_socket.s37` ya trae `WILINK` como nombre de red. Si un radio tiene otro nombre guardado, hay que ponerle `WILINK` y guardarlo, o se unirá a otra red cercana (defecto 38 del Documento 2). El protocolo completo está en el [Documento 3](../../../Documentos/03_Protocolo_Punto_Centro.md).
 
 ## Qué se cambió frente a la plantilla
 
@@ -32,6 +32,8 @@ Toda la pila Wi-SUN corre en el chip, así que el radio funciona solo, con una b
 |---|---|
 | `config/sl_cli_config.h` | Consola de **256 caracteres** por comando (la plantilla trae 128), para que quepan reportes más largos |
 | `config/sl_iostream_eusart_vcom_config.h` | UART de la consola en PA08/PA09, 115200, sin control de flujo |
+| `config/wisun/wisun_settings.wisunconf` | Nombre de red `WILINK` (la plantilla trae `Wi-SUN Network`) |
+| `app.c` (`wilink_ajustes_padre()`) | Ajustes de conexión en cada arranque: 10 min sin contacto con el centro antes de buscar otra red (60 por defecto), buscar padre de nuevo al arrancar en vez de reusar el anterior, y registro con el padre de 300 s (2220 por defecto). El de 300 s no tuvo efecto: el centro sigue recibiendo 2220 s (Documento 2, sección 4.8). Cada ajuste se informa por consola con `[WILINK] …` |
 
 La configuración de la red (`config/wisun/wisun_settings.wisunconf`) debe coincidir con `Codigo/Configuracion/wsbrd.conf`. El certificado y la llave del nodo son los **de ejemplo de Silicon Labs**: sirven para el laboratorio, no para un despliegue real.
 

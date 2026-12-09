@@ -1,5 +1,5 @@
 {
-  "networkName": "Wi-SUN Network",
+  "networkName": "WILINK",
   "networkSize": "SL_WISUN_NETWORK_SIZE_AUTOMATIC",
   "deviceType": "SL_WISUN_ROUTER",
   "deviceProfile": null,

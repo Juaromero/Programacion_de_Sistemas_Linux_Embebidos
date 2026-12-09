@@ -93,7 +93,7 @@ Todo lo demás (autenticación, direcciones IPv6, rutas) lo hace `wsbrd` en el P
 | `config/sl_cli_config.h` | **Cambio propio:** consola de **256 caracteres** por comando (la plantilla trae 128). Así caben reportes más largos |
 | `config/sl_iostream_eusart_vcom_config.h` | UART de la consola: 115200, TX = PA08, RX = PA09, sin control de flujo |
 | `config/sl_wisun_udp_server_config.h`, `sl_wisun_tcp_server_config.h` | Puertos de eco 1234 (UDP) y 4567 (TCP) |
-| `config/wisun/wisun_settings.wisunconf` | Parámetros de la red: nombre de ejemplo (`Wi-SUN Network`; en cada radio se cambia a `WILINK` por consola y queda guardado, ver [`Configuracion/`](Configuracion/README.md#nombre-de-la-red-wilink)), tipo de dispositivo (router), PHY 0x02, y el certificado y la llave del nodo para EAP-TLS. **Deben coincidir con `wsbrd.conf`**, o el nodo nunca entra a la red. La llave y el certificado son los **de ejemplo públicos de Silicon Labs** ("Wi-SUN Demo Device", los mismos de `wisun-br-linux/examples/node_key.pem`): sirven para el laboratorio, no para un despliegue real |
+| `config/wisun/wisun_settings.wisunconf` | Parámetros de la red: nombre `WILINK` (desde el 8-dic; la plantilla trae `Wi-SUN Network`, ver [`Configuracion/`](Configuracion/README.md#nombre-de-la-red-wilink)), tipo de dispositivo (router), PHY 0x02, y el certificado y la llave del nodo para EAP-TLS. **Deben coincidir con `wsbrd.conf`**, o el nodo nunca entra a la red. La llave y el certificado son los **de ejemplo públicos de Silicon Labs** ("Wi-SUN Demo Device", los mismos de `wisun-br-linux/examples/node_key.pem`): sirven para el laboratorio, no para un despliegue real |
 | `config/*.h` (resto) | Configuración de cada componente con los valores de la plantilla |
 
 ### 3.3 `imagenes/` — firmwares listos para grabar
@@ -103,7 +103,7 @@ Archivos `.s37` que se graban con Simplicity Commander sin tener que compilar ([
 | Imagen | Va en | Nota |
 |---|---|---|
 | `wisun_rcp_centro.s37` | Kit del centro (ID …2361) | Compilada de `centro_rcp_kit/` (4-dic-2026) |
-| `nodo_socket.s37` | Punto y repetidores | Compilada de `nodo_socket/` (4-dic-2026), consola de 256 caracteres |
+| `nodo_socket.s37` | Punto y repetidores | Compilada de `nodo_socket/` (8-dic-2026), consola de 256 caracteres y red `WILINK` por defecto |
 | `nodo_soc_socket_uart.s37` | — | *Histórico* (20-nov-2026), consola de 128 caracteres. Ya no está grabada en ningún radio |
 | `centro_rcp_hat.s37` | — | *Histórico* (arquitectura V1 con la HAT de la Raspberry Pi 5, ya no se usa) |
 | `SHA256SUMS` | — | Huellas para comprobar que la imagen no cambió: `sha256sum -c SHA256SUMS` |
@@ -160,6 +160,7 @@ Herramientas para **operar y medir** la red desde el PC del centro. Leen el esta
 |---|---|---|
 | `wisun_nodos.py` | Lista los radios: nombre, ID, papel (centro, router, LFN), si está autenticado, ruta al centro ("directo" o "vía Repetidor 1"), saltos, señal (RSL), ping e IPv6. `--todos` incluye los que no responden; `--sin-ping` es más rápido | Ver **quién está en la red y por dónde se conecta** (pruebas IT-01, IT-02 e IT-05) |
 | `revisar.sh` | Revisión de un vistazo: servicios `cpcd` y `wisun-borderrouter` activos, `tun0` con IPv6, alguien escuchando en UDP 1234, panel respondiendo en 8080 y lista de radios. Solo consulta, no cambia nada | Diagnóstico rápido antes de una demostración |
+| `enlace_vivo.sh` | Ping a un radio cada pocos segundos con su calidad (bueno, regular, débil, perdido), la señal directa al centro según el registro de wsbrd y los últimos 10 resultados | **Acomodar los radios en campo** viendo el enlace en vivo |
 | `tiempo_union.py` | Lee el registro de wsbrd y calcula, para cada radio, en qué segundo pasó por cada etapa de la unión: oído → EAPOL → DHCP → registro (ARO/DAO) → conectado | Medir el **tiempo de unión y de recuperación** (prueba ME-03) |
 | `medir_alcance.py` | Cada 2 s registra ping y señal de un nodo en un CSV (`mediciones/`). Mientras caminas escribes la distancia y Enter, y queda marcada con la hora. Al final muestra un resumen por marca | Pruebas de **alcance** (señal y pérdida según la distancia, prueba ME-01) |
 

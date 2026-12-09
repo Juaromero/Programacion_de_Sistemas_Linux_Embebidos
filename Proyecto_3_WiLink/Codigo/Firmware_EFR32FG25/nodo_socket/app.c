@@ -31,15 +31,38 @@
 //                                   Includes
 // -----------------------------------------------------------------------------
 #include <stdio.h>
+#include <inttypes.h>
 
 #include "app.h"
+#include "sl_wisun_api.h"
 // -----------------------------------------------------------------------------
 //                              Macros and Typedefs
 // -----------------------------------------------------------------------------
 
+// WILINK (8-dic-2026): ajustes de conexión. Se dejan en el valor de fábrica
+// la sensibilidad del radio y las muestras de ETX: en el stack 2.13.1 la
+// sensibilidad actúa como piso de recepción (no como filtro de padres) y la
+// elección de padre se deja a RPL/MRHOF. Lo que ayuda a escoger un repetidor
+// es la ubicación de los equipos (margen de señal por salto), no un filtro.
+
+// Minutos sin contacto con el centro antes de buscar otra red (por defecto 60).
+#define WILINK_PAN_TIMEOUT_M          10
+// 0 = al arrancar, volver a buscar padre en vez de reutilizar el de la
+// conexión anterior; además el stack no carga de NVM los padres viejos
+// (7-dic: tras reiniciarlo, d0de volvió a su padre viejo sin evaluar a los
+// repetidores).
+#define WILINK_ALLOW_DISCOVERY_SKIP   0
+// Segundos que el padre guarda el registro de la dirección del radio (por
+// defecto 2220 s = 37 min). El radio renueva el registro antes de que venza
+// y así comprueba que su padre sigue vivo: con 37 min, al caer el padre el
+// radio tardaba ~36 min en notarlo (8-dic, IT-05). Con 300 s debería notarlo
+// en minutos y escoger otro padre por RPL («refresco agresivo» de ruta).
+#define WILINK_REGISTRATION_LIFETIME_S 300
+
 // -----------------------------------------------------------------------------
 //                          Static Function Declarations
 // -----------------------------------------------------------------------------
+static void wilink_ajustes_padre(void);
 
 // -----------------------------------------------------------------------------
 //                                Global Variables
@@ -57,6 +80,10 @@ void app_task(void *args)
 {
   (void) args;
 
+  // ajustes de WILINK antes de unirse (no se guardan en NVM: se aplican en
+  // cada arranque)
+  wilink_ajustes_padre();
+
   // connect to the wisun network
   sl_wisun_app_core_util_connect_and_wait();
 
@@ -71,3 +98,27 @@ void app_task(void *args)
 // -----------------------------------------------------------------------------
 //                          Static Function Definitions
 // -----------------------------------------------------------------------------
+static void wilink_ajustes_padre(void)
+{
+  sl_status_t ret;
+  uint8_t pan_timeout = WILINK_PAN_TIMEOUT_M;
+  uint8_t discovery_skip = WILINK_ALLOW_DISCOVERY_SKIP;
+  uint16_t registration_lifetime = WILINK_REGISTRATION_LIFETIME_S;
+
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_PAN_TIMEOUT_M,
+                            &pan_timeout, sizeof(pan_timeout));
+  printf("[WILINK] PAN timeout = %u min: %s (0x%04" PRIx32 ")\n",
+         pan_timeout, ret == SL_STATUS_OK ? "OK" : "ERROR", (uint32_t) ret);
+
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_ALLOW_DISCOVERY_SKIP,
+                            &discovery_skip, sizeof(discovery_skip));
+  printf("[WILINK] reutilizar padre anterior = %u: %s (0x%04" PRIx32 ")\n",
+         discovery_skip, ret == SL_STATUS_OK ? "OK" : "ERROR", (uint32_t) ret);
+
+  ret = sl_wisun_set_option(SL_WISUN_OPTION_REGISTRATION_LIFETIME_S,
+                            &registration_lifetime,
+                            sizeof(registration_lifetime));
+  printf("[WILINK] registro con el padre = %u s: %s (0x%04" PRIx32 ")\n",
+         registration_lifetime, ret == SL_STATUS_OK ? "OK" : "ERROR",
+         (uint32_t) ret);
+}

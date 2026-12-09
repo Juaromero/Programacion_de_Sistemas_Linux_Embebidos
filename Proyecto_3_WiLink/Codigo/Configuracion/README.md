@@ -47,7 +47,7 @@ Desde el 7-dic-2026 la red se llama **`WILINK`** (antes, el nombre de ejemplo `W
   ```
 
   `wisun reset` **no** reinicia el radio: borra sus ajustes y vuelve al nombre de ejemplo.
-- Un radio recién grabado con `nodo_socket.s37` trae el nombre de ejemplo: hay que ponerle `WILINK` antes de usarlo.
+- `nodo_socket.s37` (8-dic) ya trae el nombre `WILINK`. Un radio con la imagen anterior trae el nombre de ejemplo: hay que ponerle `WILINK` antes de usarlo.
 - Para saber a qué red está unido un radio: `wisun get wisun.ip_address_border_router` debe dar la dirección del centro (`fd12:3456::b635:22ff:fe98:2361`).
 - **Al cambiar el nombre en el centro**, wsbrd no arranca y muestra `Network Name out-of-date in storage`. Hay que apartar su almacenamiento: con el servicio detenido, mover `/var/lib/wsbrd` a otra carpeta y crearla vacía con dueño `wisun:wisun`. La PAN cambia de identificador y todos los radios se vuelven a unir.
 
