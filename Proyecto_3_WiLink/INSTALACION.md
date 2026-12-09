@@ -59,6 +59,10 @@ El kit es a la vez Border Router y programador:
    ```
 6. Desconectar, **volver a poner la BRD4270B**, conectar y arrancar la red: `sudo systemctl start wisun-borderrouter`.
 
+![Kit BRD4002A cableado como programador del módulo WS8858FLS](Imagenes/Conexion_flasheo_WS8858.jpg)
+
+*Conexión del kit BRD4002A con el módulo WS8858FLS para programarlo (paso 3).*
+
 > Cerrar cualquier `commander rtt connect` antes de programar: bloquea el J-Link y puede dejar el chip a medio grabar (se recupera con `commander device recover`).
 
 > Imágenes `.s37` (con `SHA256SUMS`) y proyectos de Simplicity Studio en [`Codigo/Firmware_EFR32FG25/`](Codigo/Firmware_EFR32FG25/).
@@ -141,6 +145,10 @@ Punto **GT01 «LaNubia»**. Código, configuración y pasos de instalación en [
 - El punto envía los reportes a la IPv6 del centro (`CENTER_IP`): `fd12:3456::b635:22ff:fe98:2361`, puerto 1234.
 - Para usar la consola del radio a mano hay que detener antes `gt-mesh` (`sudo systemctl stop gt-mesh`), porque ocupa la UART.
 - La Pi no tiene RTC ni internet: al encenderla, su hora puede estar mal. Ponerla en hora con `sudo date -s "…"`, o darle NTP desde el PC del centro.
+
+![Conexión Raspberry Pi 4 ↔ WS8858FLS por UART3](Imagenes/Conexion_RPi4_WS8858.jpg)
+
+*Conexión Raspberry Pi 4 ↔ WS8858FLS por UART3: pines documentados y su correspondencia en el diagrama. El enlace usa TX, RX, 3V3 y GND; el firmware no usa RTS/CTS.*
 
 ---
 

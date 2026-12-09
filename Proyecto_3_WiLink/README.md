@@ -33,6 +33,10 @@ flowchart LR
 
 *Montaje del punto de acceso: Raspberry Pi 4 y radio WS8858FLS en la carcasa del prototipo (9-dic-2026).*
 
+![Centro de mando WiLink: kit FG25-PK6011A con la radio board BRD4270B y su antena](Imagenes/Montaje_centro.jpg)
+
+*Centro de mando: kit FG25-PK6011A (mainboard BRD4002A + radio board BRD4270B con antena), con el firmware RCP del Border Router.*
+
 > Pendiente: capturas del panel y del portal ([Imagenes/](Imagenes/)).
 
 ## Video del funcionamiento
